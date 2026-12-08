@@ -79,6 +79,7 @@ export function Header() {
           href="#top"
           className="label-mono inline-flex min-h-11 items-center text-foreground transition-colors hover:text-accent-text"
         >
+          <span aria-hidden="true" className="mr-3 size-2 rotate-45 bg-accent" />
           <span className="hidden sm:inline">Aditya Rai</span>
           <span className="sm:hidden">A. Rai</span>
         </a>

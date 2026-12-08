@@ -11,6 +11,7 @@ export function ExperienceSection() {
         <SectionHeading
           id="experience-heading"
           label="Experience"
+          title="Where I have worked"
           sheet={SHEETS.experience}
           total={SHEET_TOTAL}
         />
@@ -18,15 +19,19 @@ export function ExperienceSection() {
           {experience.map((company, ci) => (
             <div key={company.id}>
               <Reveal delayIndex={ci} step={0.06}>
-                <h3 className="pt-4 text-[20px] md:text-[24px]">{company.name}</h3>
+                <h3 className="pt-4 text-[24px] md:text-[32px]">{company.name}</h3>
                 <p className="label-mono mt-2 text-tertiary-foreground">Revision log</p>
               </Reveal>
-              <ol className="mt-4">
+              <ol className="relative mt-6 border-l border-line-mid">
                 {company.roles.map((role, ri) => (
                   <li
                     key={role.id}
-                    className="grid grid-cols-1 gap-x-8 gap-y-6 border-t border-hairline py-8 lg:grid-cols-[28%_1fr] lg:py-10"
+                    className="relative grid grid-cols-1 gap-x-8 gap-y-6 py-8 pl-6 md:pl-10 lg:grid-cols-[28%_1fr] lg:py-10"
                   >
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-[6px] top-10 size-[11px] rotate-45 border border-accent bg-background lg:top-12"
+                    />
                     <Reveal delayIndex={ri} step={0.06}>
                       <p className="label-mono text-accent-text">{role.rev}</p>
                       <p className="mt-2 text-[16px] font-medium">{role.title}</p>

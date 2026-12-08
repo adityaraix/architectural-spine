@@ -12,10 +12,16 @@ export function AboutSection() {
   return (
     <section id="about" aria-labelledby="about-heading" className="py-16 md:py-20">
       <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-        <SectionHeading id="about-heading" label="About" sheet={SHEETS.about} total={SHEET_TOTAL} />
+        <SectionHeading
+          id="about-heading"
+          label="About"
+          title="About me"
+          sheet={SHEETS.about}
+          total={SHEET_TOTAL}
+        />
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[45%_1fr] lg:gap-16">
           <Reveal>
-            <p className="text-[24px] leading-[1.2] md:text-[32px]">
+            <p className="border-l-2 border-accent pl-6 text-[26px] leading-[1.15] tracking-[-0.02em] md:text-[40px]">
               I turn ideas into working software.
             </p>
           </Reveal>

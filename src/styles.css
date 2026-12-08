@@ -254,3 +254,65 @@ section[id] {
     scroll-margin-top: 4rem;
   }
 }
+
+/* ---- Redesign: display type, cells and hover motion (transform/opacity only) ---- */
+@utility display-hero {
+  font-size: clamp(2.25rem, 1.2rem + 3.8vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+@utility display-section {
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+@utility outline-numeral {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-line-40);
+}
+.lift {
+  transition: transform 0.35s var(--ease-arch);
+}
+.lift:hover,
+.lift:focus-within {
+  transform: translateY(-4px);
+}
+.zoom-img {
+  transition: transform 0.6s var(--ease-arch);
+}
+.lift:hover .zoom-img,
+.lift:focus-within .zoom-img {
+  transform: scale(1.025);
+}
+.cell-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-arch);
+}
+.cell-bar:hover::before,
+.cell-bar:focus-within::before {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lift,
+  .zoom-img,
+  .cell-bar::before {
+    transition: none;
+  }
+  .lift:hover,
+  .lift:focus-within,
+  .lift:hover .zoom-img,
+  .lift:focus-within .zoom-img {
+    transform: none;
+  }
+}

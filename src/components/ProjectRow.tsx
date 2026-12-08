@@ -11,16 +11,19 @@ export function ProjectRow({ project, priority }: { project: Project; priority?:
   return (
     <article
       aria-labelledby={headingId}
-      className="grid grid-cols-1 gap-8 border-t border-hairline py-10 md:py-14 lg:grid-cols-[45%_1fr] lg:items-center"
+      className="lift grid grid-cols-1 gap-8 border-t border-hairline py-12 md:py-16 lg:grid-cols-[42%_1fr] lg:items-center lg:gap-14"
     >
       <div className="order-2 lg:order-1">
+        <p aria-hidden="true" className="outline-numeral mb-4 text-[56px] md:text-[80px]">
+          {project.drawing.replace("DWG-", "")}
+        </p>
         <p className="label-mono flex flex-wrap items-center gap-x-3 gap-y-1 text-tertiary-foreground">
           <span>{project.drawing}</span>
           <span className="border border-hairline px-2 py-0.5 text-secondary-foreground">
             {project.badge}
           </span>
         </p>
-        <h3 id={headingId} className="mt-3 text-[20px] md:text-[24px]">
+        <h3 id={headingId} className="mt-3 text-[24px] leading-[1.1] md:text-[32px]">
           {project.title}
         </h3>
         <p className="mt-3 max-w-[460px] text-[14px] text-secondary-foreground md:text-[16px]">
@@ -89,7 +92,7 @@ export function ProjectRow({ project, priority }: { project: Project; priority?:
               loading={priority ? "eager" : "lazy"}
               decoding="async"
               {...(priority ? { fetchPriority: "high" as const } : {})}
-              className="aspect-video h-auto w-full object-cover"
+              className="zoom-img aspect-video h-auto w-full object-cover"
             />
           </div>
           {/* Dimension lines: purely decorative, hidden from assistive tech. */}

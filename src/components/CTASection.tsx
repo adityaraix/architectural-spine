@@ -15,13 +15,14 @@ export function CTASection() {
         <SectionHeading
           id="contact-heading"
           label="Contact"
+          title="Start a conversation"
           sheet={SHEETS.contact}
           total={SHEET_TOTAL}
         />
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[45%_1fr] lg:gap-16">
+        <div className="reg-marks mt-10 grid grid-cols-1 gap-10 border border-hairline bg-surface p-6 md:p-12 lg:grid-cols-[45%_1fr] lg:gap-16">
           <div>
             <Reveal axis="y">
-              <p className="text-[24px] leading-[1.2] md:text-[32px]">
+              <p className="text-[26px] leading-[1.15] tracking-[-0.02em] md:text-[36px]">
                 Have a problem worth building?
               </p>
             </Reveal>
