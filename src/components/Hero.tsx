@@ -3,13 +3,6 @@ import { HeroDiagram } from "@/components/HeroDiagram";
 import { availability } from "@/data/site";
 import { SHEETS, SHEET_TOTAL } from "@/data/navigation";
 
-const titleBlock: [string, string][] = [
-  ["Project", "Portfolio"],
-  ["Drawn by", "A. Rai"],
-  ["Sheet", `${SHEETS.hero} / ${SHEET_TOTAL}`],
-  ["Rev", "A"],
-];
-
 export function Hero() {
   return (
     <section
@@ -58,23 +51,8 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="hidden flex-col items-center gap-6 lg:flex">
+          <div className="hidden items-center justify-center lg:flex">
             <HeroDiagram />
-            {/* Drawing title block: decorative, the same facts are in the page text. */}
-            <dl
-              aria-hidden="true"
-              className="title-block grid w-full max-w-[360px] grid-cols-2 border border-line-mid text-secondary-foreground"
-            >
-              {titleBlock.map(([k, v], i) => (
-                <div
-                  key={k}
-                  className={`flex flex-col gap-1 px-3 py-2 ${i % 2 === 0 ? "border-r border-line-mid" : ""} ${i > 1 ? "border-t border-line-mid" : ""}`}
-                >
-                  <dt className="text-tertiary-foreground">{k}</dt>
-                  <dd className="text-foreground">{v}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </div>
       </div>
