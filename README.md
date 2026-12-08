@@ -11,22 +11,28 @@ npm run build            # runs scripts/generate-seo.mjs first (robots.txt, site
 
 ### Environment variables
 
-| Variable | Purpose |
-| --- | --- |
-| `VITE_FORM_ENDPOINT` | Formspree endpoint for the contact form. Empty hides the form and shows only the direct links with "Prefer email? Write to me directly." |
-| `VITE_SITE_URL` | Final origin, no trailing slash. Used for canonical, Open Graph URLs, JSON-LD and the sitemap. Until set, those tags are left out. |
+| Variable | Kind | Purpose |
+| --- | --- | --- |
+| `VITE_FORM_ENDPOINT` | public, build time | Where the form posts. Use `/api/contact`. Empty hides the form and shows only the direct links ("Prefer email? Write to me directly."). |
+| `RESEND_API_KEY` | server secret | API key from resend.com. |
+| `CONTACT_TO` | server secret | The address that receives messages. |
+| `CONTACT_FROM` | server, optional | Sender. Default `Portfolio <onboarding@resend.dev>` needs no domain, but Resend then delivers only to your own Resend account email. Verify your domain in Resend to use e.g. `contact@your-domain.com`. |
+| `VITE_SITE_URL` | public, build time | Final origin, no trailing slash. Used for canonical, Open Graph URLs, JSON-LD and the sitemap. |
 
-`VITE_*` values are compiled into the build, so set them in your host **before** building, and rebuild after changing them.
+`VITE_*` values are compiled into the build (rebuild after changing them) and are public. The others are read by the server at run time and must never be given a `VITE_` prefix.
 
-### Connect the contact form (Formspree)
+### The contact form (built-in, no third-party form service)
 
-1. Create a free account at formspree.io and choose **New form**. Set the notification email to the address you want messages sent to.
-2. Copy the form endpoint, which looks like `https://formspree.io/f/abcdwxyz`.
-3. Put it in `.env` as `VITE_FORM_ENDPOINT=...` and set the same variable in your host's environment settings.
-4. Rebuild. Open the site, submit the form, and check the message arrives. Formspree asks you to confirm the first submission by email.
-5. To confirm the fallback, clear the variable and rebuild: the form disappears and the email, LinkedIn and GitHub links remain.
+The form posts to this site's own endpoint, `src/routes/api.contact.ts`, which validates the message and emails it to you through Resend's HTTP API. Nothing is stored. Resend's free tier (about 3,000 emails/month, 100/day at time of writing; check current terms) is far more than a portfolio needs, and you can swap the provider by editing that one file.
 
-The form validates name, email and a message of at least 10 characters, includes a hidden honeypot field, and announces success or failure to screen readers.
+1. Create a Resend account, then **API Keys → Create** and copy the key.
+2. Set `RESEND_API_KEY`, `CONTACT_TO` (your inbox) and `VITE_FORM_ENDPOINT=/api/contact` in your host's environment settings, then rebuild and deploy.
+3. Open the live site, send a test message, and check the inbox (and spam) for it. Replying goes to the visitor, because their address is set as Reply-To.
+4. Optional: verify your domain in Resend and set `CONTACT_FROM`, so mail comes from your own address and deliverability improves.
+
+Protections in the endpoint: same-origin check, size limit, field validation, a hidden honeypot field, and a per-IP limit of 5 messages per 10 minutes (kept in memory per server instance; add your host's rate limiting too if you want a hard guarantee). With no `VITE_FORM_ENDPOINT` the form is hidden; with it set but the Resend variables missing, visitors see "Could not send" and the direct links.
+
+Requires a host that runs the server (Cloudflare, Node, Vercel, Netlify, AWS), not a plain static file host.
 
 ### Editing content
 
