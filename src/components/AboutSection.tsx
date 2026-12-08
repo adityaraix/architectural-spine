@@ -10,8 +10,8 @@ const paragraphs = [
 
 export function AboutSection() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="py-16 md:py-20">
-      <div className="mx-auto max-w-[1200px] px-4 md:px-8">
+    <section id="about" aria-labelledby="about-heading" className="screen">
+      <div className="mx-auto w-full max-w-[1120px] px-6 md:px-12">
         <SectionHeading
           id="about-heading"
           label="About"

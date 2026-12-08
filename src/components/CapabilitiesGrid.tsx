@@ -13,8 +13,8 @@ const icons: Record<string, LucideIcon> = {
 
 export function CapabilitiesGrid() {
   return (
-    <section id="capabilities" aria-labelledby="capabilities-heading" className="py-16 md:py-24">
-      <div className="mx-auto max-w-[1200px] px-4 md:px-8">
+    <section id="capabilities" aria-labelledby="capabilities-heading" className="screen">
+      <div className="mx-auto w-full max-w-[1120px] px-6 md:px-12">
         <SectionHeading
           id="capabilities-heading"
           label="Capabilities"
@@ -30,7 +30,12 @@ export function CapabilitiesGrid() {
                 key={capability.id}
                 className="cell-bar relative border-b border-r border-hairline transition-colors duration-300 hover:bg-surface"
               >
-                <Reveal delayIndex={i} step={0.06} axis="y" className="h-full p-6 md:p-8">
+                <Reveal
+                  delayIndex={i}
+                  step={0.06}
+                  axis="y"
+                  className="flex h-full flex-col p-6 md:p-8"
+                >
                   <div className="flex items-center justify-between">
                     <Icon
                       className="size-6 text-accent-text"
@@ -42,11 +47,11 @@ export function CapabilitiesGrid() {
                     </span>
                   </div>
                   <h3 className="mt-8 text-[20px] leading-[1.15]">{capability.title}</h3>
-                  <p className="mt-3 text-[14px] leading-[1.65] text-secondary-foreground md:text-[15px]">
+                  <p className="mb-6 mt-3 text-[14px] leading-[1.65] text-secondary-foreground md:text-[15px]">
                     {capability.description}
                   </p>
                   {capability.technologies && (
-                    <p className="label-mono mt-6 break-words border-t border-hairline pt-4 text-tertiary-foreground">
+                    <p className="label-mono mt-auto break-words border-t border-hairline pt-4 text-tertiary-foreground">
                       {capability.technologies}
                     </p>
                   )}

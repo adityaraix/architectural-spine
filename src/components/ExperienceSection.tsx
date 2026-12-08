@@ -6,8 +6,8 @@ import { SectionHeading } from "@/components/SectionHeading";
 /** Presented like a drawing revision log: newest revision first. */
 export function ExperienceSection() {
   return (
-    <section id="experience" aria-labelledby="experience-heading" className="py-16 md:py-20">
-      <div className="mx-auto max-w-[1200px] px-4 md:px-8">
+    <section id="experience" aria-labelledby="experience-heading" className="screen">
+      <div className="mx-auto w-full max-w-[1120px] px-6 md:px-12">
         <SectionHeading
           id="experience-heading"
           label="Experience"
@@ -15,22 +15,21 @@ export function ExperienceSection() {
           sheet={SHEETS.experience}
           total={SHEET_TOTAL}
         />
-        <div className="mt-8">
+        <div className="mt-6">
           {experience.map((company, ci) => (
             <div key={company.id}>
               <Reveal delayIndex={ci} step={0.06}>
-                <h3 className="pt-4 text-[24px] md:text-[32px]">{company.name}</h3>
-                <p className="label-mono mt-2 text-tertiary-foreground">Revision log</p>
+                <h3 className="text-[22px] md:text-[26px]">{company.name}</h3>
               </Reveal>
-              <ol className="relative mt-6 border-l border-line-mid">
+              <ol className="relative mt-4 border-l border-line-mid">
                 {company.roles.map((role, ri) => (
                   <li
                     key={role.id}
-                    className="relative grid grid-cols-1 gap-x-8 gap-y-6 py-8 pl-6 md:pl-10 lg:grid-cols-[28%_1fr] lg:py-10"
+                    className="relative grid grid-cols-1 gap-x-8 gap-y-6 py-4 pl-6 md:pl-10 lg:grid-cols-[28%_1fr] lg:py-5"
                   >
                     <span
                       aria-hidden="true"
-                      className="absolute -left-[6px] top-10 size-[11px] rotate-45 border border-accent bg-background lg:top-12"
+                      className="absolute -left-[6px] top-6 size-[11px] rotate-45 border border-accent bg-background lg:top-7"
                     />
                     <Reveal delayIndex={ri} step={0.06}>
                       <p className="label-mono text-accent-text">{role.rev}</p>
@@ -44,7 +43,7 @@ export function ExperienceSection() {
                         {role.projects.map((project) => (
                           <li
                             key={project.name}
-                            className="grid grid-cols-1 gap-x-8 gap-y-2 py-5 md:grid-cols-[34%_1fr]"
+                            className="grid grid-cols-1 gap-x-8 gap-y-2 py-3 md:grid-cols-[34%_1fr]"
                           >
                             <p className="text-[14px] font-medium">{project.name}</p>
                             <div>

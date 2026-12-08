@@ -3,7 +3,7 @@ import { ContactLinks } from "@/components/ContactLinks";
 export function Footer() {
   return (
     <footer className="border-t border-hairline">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 py-10 md:flex-row md:items-center md:justify-between md:px-8">
+      <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-6 px-6 py-8 md:flex-row md:items-center md:justify-between md:px-12">
         <div>
           <ContactLinks inline />
           <p className="label-mono mt-4 text-secondary-foreground">
@@ -20,7 +20,7 @@ export function Footer() {
       <div className="border-t border-hairline">
         <p
           aria-hidden="true"
-          className="label-mono mx-auto flex max-w-[1200px] items-center gap-4 px-4 py-4 text-tertiary-foreground md:px-8"
+          className="label-mono mx-auto flex w-full max-w-[1120px] items-center gap-4 px-6 py-4 text-tertiary-foreground md:px-12"
         >
           <span className="h-px flex-1 bg-line-soft" />
           <span>End of sheet</span>

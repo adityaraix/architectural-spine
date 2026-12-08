@@ -5,12 +5,8 @@ import { SHEETS, SHEET_TOTAL } from "@/data/navigation";
 
 export function Hero() {
   return (
-    <section
-      id="hero"
-      aria-labelledby="hero-title"
-      className="relative flex min-h-[78svh] items-center pt-28 pb-14 md:min-h-[72vh] md:pt-28"
-    >
-      <div className="mx-auto w-full max-w-[1200px] px-4 md:px-8">
+    <section id="hero" aria-labelledby="hero-title" className="screen">
+      <div className="mx-auto w-full max-w-[1120px] px-6 md:px-12">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-8">
           <div>
             <p className="label-mono flex items-center gap-3 text-secondary-foreground">

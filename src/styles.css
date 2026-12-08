@@ -324,3 +324,38 @@ section[id] {
     transform: none;
   }
 }
+
+/* ---- One section per screen ---- */
+.screen {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: center;
+  /* top padding clears the fixed header (and the mobile progress strip), bottom leaves air */
+  padding-top: 7.5rem;
+  padding-bottom: 4rem;
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) {
+  .screen {
+    padding-top: 6rem;
+    padding-bottom: 4.5rem;
+  }
+}
+html {
+  scroll-snap-type: y proximity;
+}
+/* Screens already pad for the header, so anchors land flush. */
+section[id] {
+  scroll-margin-top: 0;
+}
+@media (min-width: 1280px) {
+  section[id] {
+    scroll-margin-top: 0;
+  }
+}
+
+/* The contact screen leaves room for the footer so both fit one screen. */
+.screen-last {
+  min-height: calc(100svh - 13rem);
+}

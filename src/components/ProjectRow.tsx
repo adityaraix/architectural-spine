@@ -11,10 +11,10 @@ export function ProjectRow({ project, priority }: { project: Project; priority?:
   return (
     <article
       aria-labelledby={headingId}
-      className="lift grid grid-cols-1 gap-8 border-t border-hairline py-12 md:py-16 lg:grid-cols-[42%_1fr] lg:items-center lg:gap-14"
+      className="lift grid grid-cols-1 gap-8 py-2 lg:grid-cols-[42%_1fr] lg:items-center lg:gap-16"
     >
       <div className="order-2 lg:order-1">
-        <p aria-hidden="true" className="outline-numeral mb-4 text-[56px] md:text-[80px]">
+        <p aria-hidden="true" className="outline-numeral mb-3 text-[48px] md:text-[64px]">
           {project.drawing.replace("DWG-", "")}
         </p>
         <p className="label-mono flex flex-wrap items-center gap-x-3 gap-y-1 text-tertiary-foreground">
@@ -23,7 +23,7 @@ export function ProjectRow({ project, priority }: { project: Project; priority?:
             {project.badge}
           </span>
         </p>
-        <h3 id={headingId} className="mt-3 text-[24px] leading-[1.1] md:text-[32px]">
+        <h3 id={headingId} className="mt-3 text-[24px] leading-[1.1] md:text-[30px]">
           {project.title}
         </h3>
         <p className="mt-3 max-w-[460px] text-[14px] text-secondary-foreground md:text-[16px]">

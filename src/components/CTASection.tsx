@@ -10,8 +10,8 @@ export function CTASection() {
   const hasForm = contactConfig.formEndpoint !== "";
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="py-16 md:py-24">
-      <div className="mx-auto max-w-[1200px] px-4 md:px-8">
+    <section id="contact" aria-labelledby="contact-heading" className="screen screen-last">
+      <div className="mx-auto w-full max-w-[1120px] px-6 md:px-12">
         <SectionHeading
           id="contact-heading"
           label="Contact"
@@ -19,31 +19,35 @@ export function CTASection() {
           sheet={SHEETS.contact}
           total={SHEET_TOTAL}
         />
-        <div className="reg-marks mt-10 grid grid-cols-1 gap-10 border border-hairline bg-surface p-6 md:p-12 lg:grid-cols-[45%_1fr] lg:gap-16">
+        <div className="reg-marks mt-8 grid grid-cols-1 gap-8 border border-hairline bg-surface p-6 md:p-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <div>
             <Reveal axis="y">
-              <p className="text-[26px] leading-[1.15] tracking-[-0.02em] md:text-[36px]">
+              <p className="text-[24px] leading-[1.15] tracking-[-0.02em] md:text-[32px]">
                 Have a problem worth building?
               </p>
             </Reveal>
             <Reveal axis="y" delayIndex={1}>
-              <p className="mt-6 max-w-[440px] text-[15px] text-secondary-foreground md:text-[16px]">
+              <p className="mt-5 max-w-[440px] text-[15px] text-secondary-foreground md:text-[16px]">
                 A product idea, internal tool, AI workflow, automation or web application. Tell me
                 what you are building and I will reply.
               </p>
             </Reveal>
-            <Reveal axis="y" delayIndex={2}>
-              {!hasForm && (
-                <p className="mt-8 text-[16px] text-foreground">
-                  Prefer email? Write to me directly.
-                </p>
-              )}
-              <ContactLinks className={hasForm ? "mt-8" : "mt-3"} />
-            </Reveal>
+            {hasForm && (
+              <Reveal axis="y" delayIndex={2}>
+                <ContactLinks className="mt-6" />
+              </Reveal>
+            )}
           </div>
-          {hasForm && (
+          {hasForm ? (
             <Reveal axis="y" delayIndex={1}>
               <ContactForm />
+            </Reveal>
+          ) : (
+            <Reveal axis="y" delayIndex={2}>
+              <div className="border-t border-hairline pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+                <p className="text-[18px] text-foreground">Prefer email? Write to me directly.</p>
+                <ContactLinks className="mt-4" />
+              </div>
             </Reveal>
           )}
         </div>
