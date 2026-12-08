@@ -1,0 +1,48 @@
+# Nightly encrypted database backup.
+#
+# NOT verified by running it -- this repo has no connected GitHub remote in
+# the environment it was written in, so there's no Actions runner to test
+# against. The underlying commands (pg_dump / gzip / gpg) are the same ones
+# exercised locally and confirmed to round-trip correctly -- see
+# backend/scripts/backup.sh, backend/scripts/restore.sh, and the "Backups"
+# section of backend/README.md. Treat this file as reviewed-but-unrun until
+# it has actually fired once against a real DATABASE_URL secret.
+#
+# Required repository secrets:
+#   DATABASE_URL                  postgres connection string to back up
+#   BACKUP_ENCRYPTION_PASSPHRASE   passphrase used to symmetrically encrypt the dump
+
+name: Nightly backup
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # 03:00 UTC daily
+  workflow_dispatch: {}
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install postgresql-client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
+      - name: Dump and gzip
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: pg_dump "$DATABASE_URL" --no-owner --no-privileges | gzip > backup.sql.gz
+
+      - name: Encrypt
+        env:
+          BACKUP_ENCRYPTION_PASSPHRASE: ${{ secrets.BACKUP_ENCRYPTION_PASSPHRASE }}
+        run: |
+          gpg --batch --yes --passphrase "$BACKUP_ENCRYPTION_PASSPHRASE" \
+            --symmetric --cipher-algo AES256 \
+            -o backup.sql.gz.gpg backup.sql.gz
+          rm backup.sql.gz
+
+      - name: Upload encrypted backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: waypoint-backup-${{ github.run_id }}
+          path: backup.sql.gz.gpg
+          retention-days: 30

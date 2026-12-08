@@ -1,0 +1,45 @@
+{
+  "name": "waypoint-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Web client for Waypoint. Talks to the backend API only through /api/backend/* (proxied, same-origin, so session cookies work without CORS gymnastics).",
+  "packageManager": "pnpm@10.34.5",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint",
+    "e2e": "node e2e/smoke.mjs",
+    "test": "vitest run",
+    "serve": "next build && next start"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource/doto": "^5.3.0",
+    "mermaid": "^12.1.0",
+    "next": "^15.0.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.0.3",
+    "jsdom": "^26.1.0",
+    "postcss": "^8.4.49",
+    "puppeteer-core": "^25.12.0",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.7.2",
+    "vitest": "^5.0.3"
+  }
+}

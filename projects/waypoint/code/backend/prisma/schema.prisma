@@ -1,0 +1,949 @@
+// Waypoint V1 schema. Mirrors IMPLEMENTATION_PLAN.md §11 -- see that file
+// for why each table exists. Column/table names are snake_case to match
+// standard Postgres convention; Prisma Client exposes them as camelCase.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+enum Theme {
+  system
+  light
+  dark
+}
+
+enum ConceptKind {
+  area
+  concept
+  skill
+  technique
+  tool
+}
+
+// Optional, user-owned label -- never a measurement. See plan §14.
+enum ConceptStatus {
+  new
+  exploring
+  practicing
+  comfortable
+}
+
+enum ConceptSource {
+  user
+  pack
+  ai
+}
+
+enum Feeling {
+  easy
+  ok
+  hard
+}
+
+// Three link types only -- see plan §2.3 for why the original eight were cut.
+enum ConceptLinkType {
+  builds_on
+  part_of
+  related_to
+}
+
+enum GoalStatus {
+  active
+  paused
+  archived
+}
+
+enum InboxStatus {
+  open
+  processed
+  archived
+}
+
+enum ResourceKind {
+  url
+  youtube
+  article
+  book
+  course
+  song
+  artist
+  other
+}
+
+enum ResourceStatus {
+  to_explore
+  using
+  done_for_now
+}
+
+enum ProjectStatus {
+  idea
+  active
+  paused
+  finished
+  archived
+}
+
+enum ProjectConceptRole {
+  uses
+  learning_for
+}
+
+enum Intent {
+  for_you
+  learn
+  practice
+  explore
+  create
+  review
+}
+
+enum ActivityType {
+  learn
+  practice
+  explore
+  create
+  review
+  analyze
+  experiment
+  apply
+}
+
+// Why a suggestion was skipped or dismissed. Read by the recommendation engine; see plan §16.
+enum FeedbackReason {
+  too_easy
+  too_hard
+  already_know
+  not_relevant
+  not_interested
+  different_approach
+  other
+}
+
+enum ActivityTier {
+  required
+  useful
+  interesting
+}
+
+enum ActivityStatus {
+  suggested
+  accepted
+  done
+  skipped
+  dismissed
+}
+
+enum ActivitySource {
+  engine
+  user
+  ai
+}
+
+// Same vocabulary as ActivityType -- what the user actually did, the source
+// of truth for the recommendation engine. See plan §14.
+enum SessionKind {
+  learn
+  practice
+  explore
+  create
+  review
+  analyze
+  experiment
+  apply
+}
+
+// Reflections are notes with a kind, not a separate table. See plan §0.2.
+enum NoteKind {
+  note
+  reflection
+}
+
+// Which wire protocol a configured provider speaks. `openai_compatible`
+// covers OpenAI itself, OpenRouter, Groq, Ollama and anything else that
+// implements /chat/completions. `mock` is deterministic and offline.
+enum LlmProviderKind {
+  mock
+  openai_compatible
+  anthropic
+  gemini
+}
+
+enum ProposalStatus {
+  pending
+  applied
+  rejected
+  undone
+}
+
+enum AiRunStatus {
+  ok
+  failed
+}
+
+enum ContextKind {
+  focus
+  avoid
+  curious
+  priority
+}
+
+enum ContextRefType {
+  concept
+  project
+  area
+}
+
+// ---------------------------------------------------------------------------
+// Identity
+// ---------------------------------------------------------------------------
+
+model User {
+  id                    String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email                 String    @unique
+  passwordHash          String    @map("password_hash")
+  // A hash of the recovery code (never the code), and when it was made. See auth/recovery.ts.
+  recoveryCodeHash      String?   @map("recovery_code_hash")
+  recoveryCodeCreatedAt DateTime? @map("recovery_code_created_at") @db.Timestamptz(6)
+  passwordChangedAt     DateTime? @map("password_changed_at") @db.Timestamptz(6)
+  createdAt             DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  authSessions       AuthSession[]
+  profile            Profile?
+  spaces             Space[]
+  concepts           Concept[]
+  conceptLinks       ConceptLink[]
+  goals              Goal[]
+  llmProviders       LlmProvider[]
+  aiRuns             AiRun[]
+  aiCache            AiCache[]
+  aiRunContent       AiRunContent[]
+  aiProposals        AiProposal[]
+  inboxItems         InboxItem[]
+  resources          Resource[]
+  projects           Project[]
+  recommendationRuns RecommendationRun[]
+  activities         Activity[]
+  practiceSessions   PracticeSession[]
+  creations          Creation[]
+  notes              Note[]
+  contextItems       ContextItem[]
+
+  storedFiles StoredFile[]
+
+  @@map("users")
+}
+
+model AuthSession {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  tokenHash String   @unique @map("token_hash")
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId], map: "sessions_user_id_idx")
+  @@map("sessions")
+}
+
+model Profile {
+  userId         String   @id @map("user_id") @db.Uuid
+  displayName    String?  @map("display_name")
+  timezone       String   @default("UTC")
+  dailyMinutes   Int      @default(30) @map("daily_minutes")
+  theme          Theme    @default(system)
+  defaultSpaceId String?  @map("default_space_id") @db.Uuid
+  setupState     Json     @default("{}") @map("setup_state")
+  preferences    Json     @default("{}")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user         User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  defaultSpace Space? @relation("profileDefaultSpace", fields: [defaultSpaceId], references: [id], onDelete: SetNull)
+
+  @@map("profiles")
+}
+
+// ---------------------------------------------------------------------------
+// Spaces
+// ---------------------------------------------------------------------------
+
+model Space {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  name       String
+  // A free-text label for what this space is about (e.g. "music",
+  // "running", "public speaking"). No domain-pack registry exists in code
+  // yet (plan §12) -- this is purely descriptive today, not branched on.
+  domainKey  String    @default("general") @map("domain_key")
+  // Holds space-level config the UI reads dynamically, notably
+  // `sessionFields`: an array of { key, label, type: 'number'|'text' }
+  // describing the extra stats this space's sessions should ask for (e.g.
+  // distance/pace for running, pages for reading). See src/modules/sessions.
+  settings   Json      @default("{}")
+  archivedAt DateTime? @map("archived_at") @db.Timestamptz(6)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  aiProposals        AiProposal[]
+  profilesDefaulting Profile[]           @relation("profileDefaultSpace")
+  goals              Goal[]
+  concepts           Concept[]
+  inboxItems         InboxItem[]
+  resources          Resource[]
+  projects           Project[]
+  recommendationRuns RecommendationRun[]
+  activities         Activity[]
+  practiceSessions   PracticeSession[]
+  creations          Creation[]
+  notes              Note[]
+  contextItems       ContextItem[]
+
+  storedFiles StoredFile[]
+
+  @@index([userId], map: "spaces_user_id_idx")
+  @@map("spaces")
+}
+
+// ---------------------------------------------------------------------------
+// Knowledge graph
+// ---------------------------------------------------------------------------
+
+model Concept {
+  id              String                   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId          String                   @map("user_id") @db.Uuid
+  spaceId         String                   @map("space_id") @db.Uuid
+  title           String
+  slug            String
+  kind            ConceptKind              @default(concept)
+  summary         String?
+  bodyMd          String?                  @map("body_md")
+  status          ConceptStatus?
+  starred         Boolean                  @default(false)
+  // Domain-pack module key (e.g. "guitar", "synthesis"). Metadata only -- the
+  // core engine never branches on this value.
+  module          String?
+  source          ConceptSource            @default(user)
+  // Provenance ("why did I learn this?"), intentionally without a FK -- see
+  // plan §5.3. Origin can point at an inbox item, note, session, resource,
+  // proposal, domain pack, or be plain 'user'.
+  originType      String?                  @map("origin_type")
+  originId        String?                  @map("origin_id") @db.Uuid
+  lastEngagedAt   DateTime?                @map("last_engaged_at") @db.Timestamptz(6)
+  engagementCount Int                      @default(0) @map("engagement_count")
+  lastFeeling     Feeling?                 @map("last_feeling")
+  lastSessionKind String?                  @map("last_session_kind")
+  metadata        Json                     @default("{}")
+  createdAt       DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime                 @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  // Generated column, hand-written in prisma/migrations/20260928000000_search
+  // -- not managed by `prisma migrate`. Read only via $queryRaw in the search module.
+  search          Unsupported("tsvector")?
+
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space            Space             @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  linksFrom        ConceptLink[]     @relation("conceptLinkFrom")
+  linksTo          ConceptLink[]     @relation("conceptLinkTo")
+  goalConcepts     GoalConcept[]
+  resourceConcepts ResourceConcept[]
+  projectConcepts  ProjectConcept[]
+  activityConcepts ActivityConcept[]
+  sessionConcepts  SessionConcept[]
+  creationConcepts CreationConcept[]
+
+  @@unique([spaceId, slug], map: "concepts_space_slug_unique")
+  @@index([spaceId, status], map: "concepts_space_status_idx")
+  @@index([spaceId, lastEngagedAt], map: "concepts_space_engaged_idx")
+  @@index([userId], map: "concepts_user_id_idx")
+  @@map("concepts")
+}
+
+// Directed for builds_on/part_of (A builds_on B means B is a prerequisite of
+// A); related_to is undirected and stored once. The "no self link" rule and
+// cycle prevention are enforced by the concepts service, not the DB -- see
+// prisma/migrations/*_concept_links_no_self_link for the one hand-written
+// CHECK constraint this schema can't express declaratively.
+model ConceptLink {
+  id            String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId        String          @map("user_id") @db.Uuid
+  fromConceptId String          @map("from_concept_id") @db.Uuid
+  toConceptId   String          @map("to_concept_id") @db.Uuid
+  type          ConceptLinkType
+  note          String?
+  source        ConceptSource   @default(user)
+  createdAt     DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fromConcept Concept @relation("conceptLinkFrom", fields: [fromConceptId], references: [id], onDelete: Cascade)
+  toConcept   Concept @relation("conceptLinkTo", fields: [toConceptId], references: [id], onDelete: Cascade)
+
+  @@unique([fromConceptId, toConceptId, type], map: "concept_links_from_to_type_unique")
+  @@index([fromConceptId], map: "concept_links_from_idx")
+  @@index([toConceptId], map: "concept_links_to_idx")
+  @@index([userId], map: "concept_links_user_idx")
+  @@map("concept_links")
+}
+
+// ---------------------------------------------------------------------------
+// Goals
+// ---------------------------------------------------------------------------
+
+model Goal {
+  id        String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String     @map("user_id") @db.Uuid
+  spaceId   String     @map("space_id") @db.Uuid
+  title     String
+  why       String?
+  status    GoalStatus @default(active)
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space         Space          @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  goalConcepts  GoalConcept[]
+  goalProjects  GoalProject[]
+  resourceGoals ResourceGoal[]
+
+  @@index([spaceId], map: "goals_space_idx")
+  @@map("goals")
+}
+
+model GoalConcept {
+  goalId    String @map("goal_id") @db.Uuid
+  conceptId String @map("concept_id") @db.Uuid
+
+  goal    Goal    @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  concept Concept @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+
+  @@id([goalId, conceptId])
+  @@map("goal_concepts")
+}
+
+model GoalProject {
+  goalId    String @map("goal_id") @db.Uuid
+  projectId String @map("project_id") @db.Uuid
+
+  goal    Goal    @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@id([goalId, projectId])
+  @@map("goal_projects")
+}
+
+// A resource must help something: it's linked to at least one concept,
+// project or goal (enforced in the service, not the database, because the
+// "at least one across three tables" rule can't be a plain constraint).
+model ResourceConcept {
+  resourceId String @map("resource_id") @db.Uuid
+  conceptId  String @map("concept_id") @db.Uuid
+
+  resource Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  concept  Concept  @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+
+  @@id([resourceId, conceptId])
+  @@index([conceptId], map: "resource_concepts_concept_idx")
+  @@map("resource_concepts")
+}
+
+model ResourceProject {
+  resourceId String @map("resource_id") @db.Uuid
+  projectId  String @map("project_id") @db.Uuid
+
+  resource Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  project  Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@id([resourceId, projectId])
+  @@index([projectId], map: "resource_projects_project_idx")
+  @@map("resource_projects")
+}
+
+model ResourceGoal {
+  resourceId String @map("resource_id") @db.Uuid
+  goalId     String @map("goal_id") @db.Uuid
+
+  resource Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  goal     Goal     @relation(fields: [goalId], references: [id], onDelete: Cascade)
+
+  @@id([resourceId, goalId])
+  @@index([goalId], map: "resource_goals_goal_idx")
+  @@map("resource_goals")
+}
+
+// ---------------------------------------------------------------------------
+// Learning Inbox -- capture in under 5 seconds, decide what it becomes
+// later. See plan §7. `processedInto` is intentionally polymorphic and
+// un-FK'd: one item can become several things.
+// ---------------------------------------------------------------------------
+
+model InboxItem {
+  id            String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId        String      @map("user_id") @db.Uuid
+  spaceId       String?     @map("space_id") @db.Uuid
+  body          String
+  url           String?
+  urlMeta       Json?       @map("url_meta")
+  status        InboxStatus @default(open)
+  processedInto Json        @default("[]") @map("processed_into")
+  contextType   String?     @map("context_type")
+  contextId     String?     @map("context_id") @db.Uuid
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  processedAt   DateTime?   @map("processed_at") @db.Timestamptz(6)
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space Space? @relation(fields: [spaceId], references: [id], onDelete: SetNull)
+
+  @@index([userId, status, createdAt], map: "inbox_items_user_status_idx")
+  @@map("inbox_items")
+}
+
+// ---------------------------------------------------------------------------
+// Resources
+// ---------------------------------------------------------------------------
+
+model Resource {
+  id         String                   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String                   @map("user_id") @db.Uuid
+  spaceId    String                   @map("space_id") @db.Uuid
+  kind       ResourceKind             @default(url)
+  title      String
+  url        String?
+  author     String?
+  metadata   Json                     @default("{}")
+  summary    String?
+  status     ResourceStatus           @default(to_explore)
+  tags       String[]                 @default([])
+  originType String?                  @map("origin_type")
+  originId   String?                  @map("origin_id") @db.Uuid
+  createdAt  DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime                 @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  search     Unsupported("tsvector")?
+
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space            Space             @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  activities       Activity[]
+  resourceConcepts ResourceConcept[]
+  resourceProjects ResourceProject[]
+  resourceGoals    ResourceGoal[]
+
+  storedFiles StoredFile[]
+
+  @@index([spaceId], map: "resources_space_idx")
+  @@map("resources")
+}
+
+// ---------------------------------------------------------------------------
+// Projects & creations -- what the user is making. First-class, not an
+// afterthought. See plan §5, §12.
+// ---------------------------------------------------------------------------
+
+model Project {
+  id          String                   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId      String                   @map("user_id") @db.Uuid
+  spaceId     String                   @map("space_id") @db.Uuid
+  title       String
+  description String?
+  status      ProjectStatus            @default(idea)
+  nextStep    String?                  @map("next_step")
+  originType  String?                  @map("origin_type")
+  originId    String?                  @map("origin_id") @db.Uuid
+  createdAt   DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime                 @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  search      Unsupported("tsvector")?
+
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space            Space             @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  projectConcepts  ProjectConcept[]
+  goalProjects     GoalProject[]
+  resourceProjects ResourceProject[]
+  activities       Activity[]
+  practiceSessions PracticeSession[]
+  creations        Creation[]
+  notes            Note[]
+
+  @@index([spaceId], map: "projects_space_idx")
+  @@map("projects")
+}
+
+model ProjectConcept {
+  projectId String             @map("project_id") @db.Uuid
+  conceptId String             @map("concept_id") @db.Uuid
+  role      ProjectConceptRole @default(uses)
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  concept Concept @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, conceptId])
+  @@map("project_concepts")
+}
+
+// What the user actually made -- `kind` comes from the domain pack's
+// vocabulary (e.g. riff, progression, loop, patch, demo, track for music).
+model Creation {
+  id            String                   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId        String                   @map("user_id") @db.Uuid
+  spaceId       String                   @map("space_id") @db.Uuid
+  projectId     String?                  @map("project_id") @db.Uuid
+  sessionId     String?                  @map("session_id") @db.Uuid
+  title         String
+  kind          String
+  url           String?
+  descriptionMd String?                  @map("description_md")
+  originType    String?                  @map("origin_type")
+  originId      String?                  @map("origin_id") @db.Uuid
+  metadata      Json                     @default("{}")
+  createdAt     DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  search        Unsupported("tsvector")?
+
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space            Space             @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  project          Project?          @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  session          PracticeSession?  @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  notes            Note[]
+  creationConcepts CreationConcept[]
+
+  storedFiles StoredFile[]
+
+  @@index([spaceId], map: "creations_space_idx")
+  @@index([projectId], map: "creations_project_idx")
+  @@map("creations")
+}
+
+model CreationConcept {
+  creationId String @map("creation_id") @db.Uuid
+  conceptId  String @map("concept_id") @db.Uuid
+
+  creation Creation @relation(fields: [creationId], references: [id], onDelete: Cascade)
+  concept  Concept  @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+
+  @@id([creationId, conceptId])
+  @@map("creation_concepts")
+}
+
+// ---------------------------------------------------------------------------
+// Recommendation engine schema -- candidate generation, scoring and the
+// "Today" endpoints are Milestone M4 (plan §26, §16). Only the schema exists
+// in this pass.
+// ---------------------------------------------------------------------------
+
+model RecommendationRun {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId        String   @map("user_id") @db.Uuid
+  spaceId       String   @map("space_id") @db.Uuid
+  localDate     String   @map("local_date")
+  intent        Intent   @default(for_you)
+  minutes       Int
+  engineVersion String   @map("engine_version")
+  candidates    Json     @default("[]")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space      Space      @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  activities Activity[]
+
+  @@index([userId, spaceId, localDate, intent], map: "recommendation_runs_user_space_date_idx")
+  @@map("recommendation_runs")
+}
+
+model Activity {
+  id                  String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId              String          @map("user_id") @db.Uuid
+  spaceId             String          @map("space_id") @db.Uuid
+  type                ActivityType
+  tier                ActivityTier?
+  title               String
+  instructionsMd      String?         @map("instructions_md")
+  reason              String?
+  estimatedMinutes    Int?            @map("estimated_minutes")
+  projectId           String?         @map("project_id") @db.Uuid
+  resourceId          String?         @map("resource_id") @db.Uuid
+  status              ActivityStatus  @default(suggested)
+  source              ActivitySource  @default(user)
+  recommendationRunId String?         @map("recommendation_run_id") @db.Uuid
+  suggestedFor        String?         @map("suggested_for")
+  feedbackReason      FeedbackReason? @map("feedback_reason")
+  feedbackNote        String?         @map("feedback_note")
+  completedAt         DateTime?       @map("completed_at") @db.Timestamptz(6)
+  createdAt           DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space             Space              @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  project           Project?           @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  resource          Resource?          @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  recommendationRun RecommendationRun? @relation(fields: [recommendationRunId], references: [id], onDelete: SetNull)
+  activityConcepts  ActivityConcept[]
+  practiceSessions  PracticeSession[]
+
+  @@index([userId, spaceId, suggestedFor], map: "activities_user_space_suggested_idx")
+  @@index([userId, status], map: "activities_user_status_idx")
+  @@map("activities")
+}
+
+model ActivityConcept {
+  activityId String @map("activity_id") @db.Uuid
+  conceptId  String @map("concept_id") @db.Uuid
+
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  concept  Concept  @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+
+  @@id([activityId, conceptId])
+  @@map("activity_concepts")
+}
+
+// ---------------------------------------------------------------------------
+// The event log: what the user actually did. This -- not concepts.status --
+// is the source of truth the recommendation engine reasons from. See §14.
+// ---------------------------------------------------------------------------
+
+model PracticeSession {
+  id         String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String      @map("user_id") @db.Uuid
+  spaceId    String      @map("space_id") @db.Uuid
+  kind       SessionKind
+  activityId String?     @map("activity_id") @db.Uuid
+  projectId  String?     @map("project_id") @db.Uuid
+  minutes    Int
+  feeling    Feeling?
+  note       String?
+  // Domain-specific stats that don't fit a fixed column -- distance/pace for
+  // running, pages for reading, whatever the space's settings.sessionFields
+  // declares. Keyed by field `key`; values are numbers, strings or booleans.
+  metadata   Json        @default("{}")
+  occurredAt DateTime    @default(now()) @map("occurred_at") @db.Timestamptz(6)
+  createdAt  DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space           Space            @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  activity        Activity?        @relation(fields: [activityId], references: [id], onDelete: SetNull)
+  project         Project?         @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  sessionConcepts SessionConcept[]
+  creations       Creation[]
+  notes           Note[]
+
+  @@index([userId, spaceId, occurredAt], map: "practice_sessions_user_space_occurred_idx")
+  @@map("practice_sessions")
+}
+
+model SessionConcept {
+  sessionId String @map("session_id") @db.Uuid
+  conceptId String @map("concept_id") @db.Uuid
+
+  session PracticeSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  concept Concept         @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+
+  @@id([sessionId, conceptId])
+  @@map("session_concepts")
+}
+
+// ---------------------------------------------------------------------------
+// Notes (reflections are notes with a kind, not a separate table)
+// ---------------------------------------------------------------------------
+
+model Note {
+  id         String                   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String                   @map("user_id") @db.Uuid
+  spaceId    String?                  @map("space_id") @db.Uuid
+  kind       NoteKind                 @default(note)
+  title      String                   @default("")
+  bodyMd     String                   @default("") @map("body_md")
+  sessionId  String?                  @map("session_id") @db.Uuid
+  creationId String?                  @map("creation_id") @db.Uuid
+  projectId  String?                  @map("project_id") @db.Uuid
+  tags       String[]                 @default([])
+  pinned     Boolean                  @default(false)
+  archivedAt DateTime?                @map("archived_at") @db.Timestamptz(6)
+  originType String?                  @map("origin_type")
+  originId   String?                  @map("origin_id") @db.Uuid
+  createdAt  DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime                 @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  search     Unsupported("tsvector")?
+
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space    Space?           @relation(fields: [spaceId], references: [id], onDelete: SetNull)
+  session  PracticeSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  creation Creation?        @relation(fields: [creationId], references: [id], onDelete: SetNull)
+  project  Project?         @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  storedFiles StoredFile[]
+
+  @@index([userId, updatedAt], map: "notes_user_updated_idx")
+  @@index([userId, kind], map: "notes_user_kind_idx")
+  @@map("notes")
+}
+
+// ---------------------------------------------------------------------------
+// Personal context -- current, usually temporary state, separate from the
+// long-term memory above. Never becomes permanent on its own. See plan §15.
+// ---------------------------------------------------------------------------
+
+model ContextItem {
+  id        String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String          @map("user_id") @db.Uuid
+  spaceId   String          @map("space_id") @db.Uuid
+  kind      ContextKind
+  refType   ContextRefType? @map("ref_type")
+  refId     String?         @map("ref_id") @db.Uuid
+  text      String
+  expiresAt DateTime?       @map("expires_at") @db.Timestamptz(6)
+  clearedAt DateTime?       @map("cleared_at") @db.Timestamptz(6)
+  createdAt DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space Space @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+
+  @@index([userId, spaceId, clearedAt], map: "context_items_user_space_idx")
+  @@map("context_items")
+}
+
+// ---------------------------------------------------------------------------
+// AI. The app owns the user's knowledge; providers are replaceable. Keys are
+// AES-256-GCM encrypted at rest and never returned by the API (only
+// `keyHint`, the last 4 characters). `ai_runs` records usage, never prompt
+// or response text. See plan §11.8, §17.
+// ---------------------------------------------------------------------------
+
+model LlmProvider {
+  id           String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId       String          @map("user_id") @db.Uuid
+  kind         LlmProviderKind
+  label        String
+  baseUrl      String?         @map("base_url")
+  model        String
+  encryptedKey String?         @map("encrypted_key")
+  keyHint      String?         @map("key_hint")
+  // Lower runs first; ties broken by creation time.
+  priority     Int             @default(0)
+  enabled      Boolean         @default(true)
+  createdAt    DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, enabled, priority], map: "llm_providers_user_idx")
+  @@map("llm_providers")
+}
+
+model AiRun {
+  id            String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId        String      @map("user_id") @db.Uuid
+  task          String
+  promptVersion Int         @map("prompt_version")
+  provider      String
+  model         String
+  status        AiRunStatus
+  attempts      Int         @default(1)
+  tokensIn      Int?        @map("tokens_in")
+  tokensOut     Int?        @map("tokens_out")
+  latencyMs     Int         @map("latency_ms")
+  error         String?
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content AiRunContent?
+
+  @@index([userId, createdAt], map: "ai_runs_user_created_idx")
+  @@map("ai_runs")
+}
+
+// The exact prompt and reply of one AI call, so a person can compare them with other models. Only written when
+// they have turned on "keep a copy to compare"; `exchanges` is [{prompt, reply}] (two when the app asked again).
+model AiRunContent {
+  runId     String   @id @map("run_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  system    String
+  exchanges Json
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  run  AiRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt], map: "ai_run_content_user_created_idx")
+  @@map("ai_run_content")
+}
+
+// A saved, validated AI answer for one person. Keyed by a hash of the task,
+// its prompt version and the exact material sent, so changing the topic or the
+// prompt never serves a stale answer. Never shared between people.
+model AiCache {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  task       String
+  cacheKey   String   @map("cache_key")
+  payload    Json
+  provider   String
+  model      String
+  hits       Int      @default(0)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  lastUsedAt DateTime @default(now()) @map("last_used_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, cacheKey], map: "ai_cache_user_key_idx")
+  @@index([userId, lastUsedAt], map: "ai_cache_user_used_idx")
+  @@map("ai_cache")
+}
+
+// A high-impact AI result (several entities at once) that waits for the user
+// to review, edit and accept it. `payload` is the validated proposal;
+// `appliedIds` lets "undo this import" remove exactly what it created.
+model AiProposal {
+  id         String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String         @map("user_id") @db.Uuid
+  spaceId    String         @map("space_id") @db.Uuid
+  task       String
+  status     ProposalStatus @default(pending)
+  input      Json           @default("{}")
+  payload    Json
+  appliedIds Json           @default("{}") @map("applied_ids")
+  provider   String?
+  model      String?
+  createdAt  DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  resolvedAt DateTime?      @map("resolved_at") @db.Timestamptz(6)
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space Space @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+
+  @@index([userId, spaceId, status, createdAt], map: "ai_proposals_user_space_idx")
+  @@map("ai_proposals")
+}
+
+// A file the user uploaded (a PDF to learn from, or audio of something they
+// made). The bytes live on disk (or any store behind StorageService); this row
+// is the record. `kind` and `mime` come from sniffing the bytes, never from the
+// filename or the browser's claim. See src/storage and IMPLEMENTATION_PLAN.md §18.
+model StoredFile {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  spaceId    String?  @map("space_id") @db.Uuid
+  name       String
+  kind       String
+  mime       String
+  size       Int
+  sha256     String
+  storageKey String   @unique @map("storage_key")
+  creationId String?  @map("creation_id") @db.Uuid
+  resourceId String?  @map("resource_id") @db.Uuid
+  noteId     String?  @map("note_id") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space    Space?    @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  creation Creation? @relation(fields: [creationId], references: [id], onDelete: Cascade)
+  resource Resource? @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  note     Note?     @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt], map: "stored_files_user_idx")
+  @@map("stored_files")
+}

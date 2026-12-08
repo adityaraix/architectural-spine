@@ -1,0 +1,44 @@
+{
+  "name": "waypoint-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API server for Waypoint: auth, the scoped data layer, and the core learning engine.",
+  "packageManager": "pnpm@10.34.5",
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/server.ts",
+    "build": "prisma generate && tsc -p tsconfig.json",
+    "start": "node --env-file=.env dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --exclude '**/*.int.test.ts'",
+    "postinstall": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:studio": "prisma studio",
+    "test:int": "DATABASE_URL='postgres://learnstuff:learnstuff@localhost:5432/learnstuff?schema=test_isolation' NODE_ENV=test UPLOAD_DIR=./data/test-uploads MAX_UPLOAD_MB=1 ALLOW_PRIVATE_FETCH=true DISABLE_RATE_LIMIT=true USER_QUOTA_MB=2 ENCRYPTION_KEY='Zbxs7ra0POvhs3UnMz4AlbKuoKZTAUBY81S7zekQIw4=' sh -c 'prisma migrate deploy && vitest run src/test'",
+    "storage:sweep": "tsx --env-file=.env src/scripts/sweep-storage.ts",
+    "user:reset-password": "tsx --env-file=.env src/scripts/reset-password.ts"
+  },
+  "dependencies": {
+    "@fastify/compress": "^9.2.1",
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/cors": "^10.0.1",
+    "@fastify/etag": "^6.2.1",
+    "@fastify/multipart": "^10.1.2",
+    "@prisma/client": "^5.22.0",
+    "archiver": "^7.0.1",
+    "fastify": "^5.1.0",
+    "fastify-plugin": "^5.0.1",
+    "prisma": "^5.22.0",
+    "unpdf": "^1.8.1",
+    "zod": "^3.23.8",
+    "zod-to-json-schema": "^3.25.2"
+  },
+  "devDependencies": {
+    "@types/archiver": "^6.0.2",
+    "@types/node": "^22.9.0",
+    "prettier": "^3.3.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.5"
+  }
+}

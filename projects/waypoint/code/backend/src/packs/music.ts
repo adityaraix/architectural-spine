@@ -1,0 +1,112 @@
+import type { DomainPack } from './types';
+
+export const musicPack: DomainPack = {
+  key: 'music',
+  name: 'Music',
+  description: 'Theory, instruments, songwriting, sound design and production, for learning to make your own music.',
+  creationKinds: ['riff', 'progression', 'loop', 'patch', 'demo', 'track'],
+  sessionFields: [],
+  promptHints:
+    'Domain: music. Describe practice as concrete exercises with a tempo and a duration. Favour hands-on synth patch experiments over reading about synthesis. Artists, songs or bands the learner names are things to analyse for technique, harmony, rhythm, sound design and arrangement. Never frame anything as learning to copy an artist.',
+  tools: ['timer', 'metronome', 'fretboard', 'chords'],
+  reflectionPrompts: [
+    'What did you play this week that sounded better than it would have a month ago?',
+    'Which part of a song you love can you now explain, not just enjoy?',
+    'What did you try on the instrument or synth that surprised you?',
+    'What are you putting off practising, and what makes it unappealing?',
+  ],
+  modules: [
+    {
+      key: 'theory',
+      name: 'Music theory',
+      description: 'Intervals, scales, chords and how they fit together.',
+      items: [
+        ['Intervals', 'concept', 'The distance between two notes, the building block of scales and chords.'],
+        ['Major scale', 'concept', 'The seven-note scale most Western melody and harmony is measured against.', ['Intervals']],
+        ['Minor scale', 'concept', 'The natural minor scale and how it differs from the major scale.', ['Major scale']],
+        ['Triads', 'concept', 'Three-note chords built from stacked thirds: major, minor, diminished and augmented.', ['Intervals', 'Major scale']],
+        ['Seventh chords', 'concept', 'Triads with a fourth note added, giving richer and more tense sounds.', ['Triads']],
+        ['Chord progressions', 'concept', 'How chords move from one to the next, and why some moves feel resolved.', ['Triads']],
+        ['Keys and key signatures', 'concept', 'How a set of notes defines a key and which chords belong to it.', ['Major scale']],
+        ['Modes', 'concept', 'Scales built by starting a major scale from a different note, each with its own colour.', ['Major scale']],
+      ],
+    },
+    {
+      key: 'guitar',
+      name: 'Acoustic guitar',
+      description: 'Chords, strumming and the techniques of the acoustic guitar.',
+      items: [
+        ['Reading chord diagrams and tabs', 'skill', 'Turning a diagram or a tab into fingers on the fretboard.'],
+        ['Open chords', 'skill', 'The first chord shapes: playing clean, ringing chords in open position.', ['Triads', 'Reading chord diagrams and tabs']],
+        ['Strumming patterns', 'technique', 'Steady down-up patterns that carry a song, practised with a metronome.', ['Subdivision']],
+        ['Barre chords', 'technique', 'Moveable chord shapes that let you play any chord anywhere on the neck.', ['Open chords']],
+        ['Pentatonic scale positions', 'technique', 'The five-note scale shapes behind most riffs and solos.', ['Minor scale']],
+        ['Fingerpicking', 'technique', 'Picking individual strings with the fingers to play patterns and melodies.', ['Open chords']],
+        ['Hammer-ons and pull-offs', 'technique', 'Sounding notes with the fretting hand alone for smooth, connected lines.', ['Pentatonic scale positions']],
+      ],
+    },
+    {
+      key: 'rhythm',
+      name: 'Rhythm',
+      description: 'Pulse, subdivision and feel.',
+      items: [
+        ['Pulse and tempo', 'concept', 'The steady beat underneath music and how fast it goes.'],
+        ['Time signatures', 'concept', 'How beats are grouped into bars, such as 4/4 and 3/4.', ['Pulse and tempo']],
+        ['Subdivision', 'concept', 'Splitting a beat into halves, thirds or quarters to place notes precisely.', ['Pulse and tempo']],
+        ['Syncopation', 'concept', 'Stressing the off-beats so rhythm feels pushed and alive.', ['Subdivision']],
+        ['Groove and feel', 'concept', 'The small timing and accent choices that make a rhythm feel good.', ['Syncopation']],
+      ],
+    },
+    {
+      key: 'songwriting',
+      name: 'Songwriting',
+      description: 'Structure, melody, lyrics and hooks.',
+      items: [
+        ['Song structure', 'concept', 'How verses, choruses and bridges are arranged to carry a song.'],
+        ['Melody writing', 'skill', 'Shaping a sequence of notes that is singable and memorable.', ['Major scale']],
+        ['Writing a hook', 'skill', 'Finding the short, repeatable idea a listener remembers.', ['Melody writing']],
+        ['Harmonising a melody', 'technique', 'Choosing chords that support a melody you already have.', ['Melody writing', 'Chord progressions']],
+        ['Lyric writing', 'skill', 'Writing words that fit the rhythm and carry the feeling of the song.', ['Song structure']],
+      ],
+    },
+    {
+      key: 'synthesis',
+      name: 'Synthesis',
+      description: 'How synthesizers make and shape sound.',
+      items: [
+        ['Oscillators and waveforms', 'concept', 'The sound source: sine, saw, square and triangle waves and what each sounds like.'],
+        ['Filters', 'concept', 'Removing parts of the sound, usually the highs, to shape its tone.', ['Oscillators and waveforms']],
+        ['Envelopes (ADSR)', 'concept', 'How a sound rises, holds and fades over time: attack, decay, sustain, release.', ['Oscillators and waveforms']],
+        ['LFOs and modulation', 'concept', 'Slow oscillators that move other settings, creating vibrato, wobble and movement.', ['Envelopes (ADSR)']],
+        ['Subtractive synthesis', 'concept', 'The classic method: start with a rich waveform and carve it with a filter and envelope.', ['Filters', 'Envelopes (ADSR)']],
+        ['Building a synth patch', 'skill', 'Combining oscillator, filter, envelope and modulation to make a sound on purpose.', ['Subtractive synthesis', 'LFOs and modulation']],
+        ['Sound design experiments', 'technique', 'Changing one setting at a time and listening, to learn what each control does.', ['Building a synth patch']],
+      ],
+    },
+    {
+      key: 'effects',
+      name: 'Effects',
+      description: 'Shaping sound with delay, reverb, modulation and distortion.',
+      items: [
+        ['Delay', 'concept', 'Repeating a sound after a short time, from slapback to long echoes.'],
+        ['Reverb', 'concept', 'Simulating the space a sound is in, from a small room to a huge hall.'],
+        ['Modulation effects', 'concept', 'Chorus, flanger and phaser: moving copies of a sound for width and motion.', ['LFOs and modulation']],
+        ['Distortion and saturation', 'concept', 'Adding harmonics by overdriving a signal, from warmth to aggression.'],
+        ['Effect order in a signal chain', 'technique', 'Why the order of effects changes the result, and how to choose it.', ['Delay', 'Reverb', 'Distortion and saturation']],
+      ],
+    },
+    {
+      key: 'production',
+      name: 'Mixing and arrangement',
+      description: 'Balancing tracks and building a finished piece.',
+      items: [
+        ['Gain staging', 'concept', 'Keeping levels healthy at every step so nothing distorts or gets lost.'],
+        ['EQ', 'technique', 'Boosting and cutting frequencies so each sound has its own space.', ['Gain staging']],
+        ['Compression', 'technique', 'Controlling dynamics so loud and quiet parts sit together.', ['Gain staging']],
+        ['Panning and stereo width', 'technique', 'Placing sounds left and right to make a mix feel open.'],
+        ['Layering and arrangement', 'technique', 'Deciding what plays when, so a track builds, breathes and changes.', ['Song structure']],
+        ['Using reference tracks', 'skill', 'Comparing your mix to a finished song you admire to hear what is missing.', ['EQ']],
+      ],
+    },
+  ],
+};

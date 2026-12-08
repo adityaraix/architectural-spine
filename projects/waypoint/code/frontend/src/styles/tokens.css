@@ -1,0 +1,108 @@
+/*
+ * Design tokens. Every component reads color, radius and font values through
+ * these CSS variables (via the Tailwind theme in tailwind.config.ts), so the
+ * look of the whole app is decided here.
+ *
+ * The language: paper and ink. Surfaces are separated by hairlines and small
+ * shifts in tone, not shadows or gradients. The accent IS ink (the primary
+ * button, the selected tab, the focus ring), and one small "signal" colour is
+ * kept for the few things that should catch the eye: the active dot, today,
+ * what is ready to learn.
+ */
+
+:root {
+  --color-bg: #f2f2f0;
+  --color-surface: #ffffff;
+  --color-fg: #0f0f0e;
+  --color-muted: #eaeae6;
+  --color-muted-fg: #62625e;
+  --color-border: #dcdcd7;
+  --color-accent: #0f0f0e;
+  --color-accent-fg: #ffffff;
+  --color-signal: #d92f1a;
+  --color-success: #2a6f50;
+  --color-warning: #8a5d00;
+  --color-danger: #b8322a;
+  --color-info: #2b5c9e;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* Flat by default. Only things that float above the page (toasts, menus) get a shadow. */
+  --shadow-soft: none;
+  --shadow-lift: 0 1px 2px rgb(15 15 14 / 0.06), 0 12px 32px rgb(15 15 14 / 0.12);
+
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Doto', 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-serif: ui-serif, Georgia, serif;
+
+  color-scheme: light;
+
+  /* Liquid glass: the material for things that float over the page (search, capture, menus). */
+  --glass-fill: rgb(255 255 255 / 0.55);
+  --glass-sheen: rgb(255 255 255 / 0.55);
+  --glass-rim-hi: rgb(255 255 255 / 0.95);
+  --glass-rim-lo: rgb(255 255 255 / 0.25);
+  --glass-edge: rgb(15 15 14 / 0.10);
+  --glass-shadow: 0 2px 6px rgb(15 15 14 / 0.08), 0 32px 90px rgb(15 15 14 / 0.30);
+  --glass-scrim: rgb(236 236 232 / 0.38);
+  --glass-row: rgb(15 15 14 / 0.06);
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #0a0a0a;
+  --color-surface: #141414;
+  --color-fg: #f2f2ee;
+  --color-muted: #1e1e1d;
+  --color-muted-fg: #9a9a94;
+  --color-border: #2b2b29;
+  --color-accent: #f2f2ee;
+  --color-accent-fg: #0a0a0a;
+  --color-signal: #ff5640;
+  --color-success: #52c196;
+  --color-warning: #e2b24c;
+  --color-danger: #f0796b;
+  --color-info: #7fa8e3;
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.55);
+  --glass-fill: rgb(44 44 48 / 0.46);
+  --glass-sheen: rgb(255 255 255 / 0.14);
+  --glass-rim-hi: rgb(255 255 255 / 0.62);
+  --glass-rim-lo: rgb(255 255 255 / 0.10);
+  --glass-edge: rgb(255 255 255 / 0.07);
+  --glass-shadow: 0 2px 8px rgb(0 0 0 / 0.5), 0 36px 100px rgb(0 0 0 / 0.7);
+  --glass-scrim: rgb(0 0 0 / 0.42);
+  --glass-row: rgb(255 255 255 / 0.09);
+
+  color-scheme: dark;
+}
+
+/* System preference, only when the user hasn't explicitly chosen a theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='dark']) {
+    --color-bg: #0a0a0a;
+    --color-surface: #141414;
+    --color-fg: #f2f2ee;
+    --color-muted: #1e1e1d;
+    --color-muted-fg: #9a9a94;
+    --color-border: #2b2b29;
+    --color-accent: #f2f2ee;
+    --color-accent-fg: #0a0a0a;
+    --color-signal: #ff5640;
+    --color-success: #52c196;
+    --color-warning: #e2b24c;
+    --color-danger: #f0796b;
+    --color-info: #7fa8e3;
+    --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.55);
+    --glass-fill: rgb(44 44 48 / 0.46);
+    --glass-sheen: rgb(255 255 255 / 0.14);
+    --glass-rim-hi: rgb(255 255 255 / 0.62);
+    --glass-rim-lo: rgb(255 255 255 / 0.10);
+    --glass-edge: rgb(255 255 255 / 0.07);
+    --glass-shadow: 0 2px 8px rgb(0 0 0 / 0.5), 0 36px 100px rgb(0 0 0 / 0.7);
+    --glass-scrim: rgb(0 0 0 / 0.42);
+    --glass-row: rgb(255 255 255 / 0.09);
+    color-scheme: dark;
+  }
+}

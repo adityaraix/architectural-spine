@@ -1,0 +1,68 @@
+# Self-host all three pieces on one machine. NOT verified by actually
+# running `docker compose up` -- Docker isn't installed in the sandbox this
+# was written in. See backend/Dockerfile and frontend/Dockerfile for the same
+# caveat, and README.md "Self-hosting" for what to check the first time you
+# run this for real.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: learnstuff
+      POSTGRES_PASSWORD: learnstuff
+      POSTGRES_DB: learnstuff
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U learnstuff']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgres://learnstuff:learnstuff@postgres:5432/learnstuff
+      SESSION_COOKIE_NAME: learnstuff_session
+      SESSION_TTL_DAYS: '30'
+      CORS_ORIGIN: http://localhost:3000
+      # Set this to your email after your first signup so no one else can
+      # register -- see backend/README.md "Owner-only signup".
+      OWNER_EMAIL: ''
+      # Optional. Left empty, the app makes its own key file in /data (the volume below) the
+      # first time someone saves an API key. Back up the volume: without that key, saved API
+      # keys cannot be recovered. To bring your own: openssl rand -base64 32
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-}
+      # The app's own files (the encryption key) and uploaded PDFs and recordings live on
+      # one volume so they survive rebuilds.
+      DATA_DIR: /data
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - app_data:/data
+    ports:
+      - '4000:4000'
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      # Server-side only -- resolved via Docker's internal DNS, not exposed
+      # to the browser. The browser only ever calls same-origin
+      # /api/backend/* (see frontend/next.config.ts).
+      BACKEND_URL: http://backend:4000
+    ports:
+      - '3000:3000'
+
+volumes:
+  postgres_data:
+  # Uploaded files and the key that encrypts saved API keys. Include this in your backups together with the database.
+  app_data:

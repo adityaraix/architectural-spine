@@ -1,0 +1,1 @@
+- Keep ambient visual effects in `DraftingBackground`; this preserves content structure and reduced-motion behavior.

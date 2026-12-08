@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Control Center</title>
+<meta name="description" content="Watch every Claude Code session on your computer and approve its requests from your phone. Runs locally, stays private.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Claude Control Center">
+<meta property="og:description" content="Watch every Claude Code session on your computer and approve its requests from your phone. A personal tool that runs locally.">
+<script>
+  // Where "Back to portfolio" goes. TODO(Aditya): set final domain (e.g. "https://your-domain.com/"). "/" works while served from the same origin.
+  var PORTFOLIO_URL = "/";
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&family=Ubuntu:wght@300;400;500;700&display=swap">
+<style>
+/*
+  Design system
+  - Ground: Anthropic ink, with Ubuntu aubergine for the product surfaces.
+  - Accent: Anthropic terracotta. Text: Anthropic cream.
+  - Shell colours (Ubuntu / Tango) only where the product prints terminal output.
+  - Type: Ubuntu for reading, Ubuntu Mono for labels, data and commands.
+  - Shape: square corners, 1px lines, a faint 32px grid. One easing.
+*/
+:root {
+  color-scheme: dark;
+  --ink: #141413;
+  --ink-2: #1c1b19;
+  --line: #2e2c29;
+  --line-2: #403d38;
+  --aub: #2c0f24;
+  --aub-2: #3a1630;
+  --aub-line: #5a2748;
+  --cream: #f0eee6;
+  --text-2: #b8b3a6;
+  --text-3: #85806f;
+  --clay: #d97757;
+  --clay-2: #e8977a;
+  --green: #8ae234;
+  --blue: #729fcf;
+  --yellow: #fce94f;
+  --red: #ef6b5b;
+  --sans: "Ubuntu", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Ubuntu Mono", "DejaVu Sans Mono", ui-monospace, Menlo, monospace;
+  --ease: 160ms cubic-bezier(.2,.7,.2,1);
+}
+* { box-sizing: border-box; border-radius: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ink); color: var(--cream); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+::selection { background: var(--clay); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.mono { font-family: var(--mono); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 13px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--clay); }
+.eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--clay); }
+h1, h2, h3 { margin: 0; font-family: var(--sans); text-wrap: balance; }
+h2 { font: 700 clamp(30px, 4vw, 44px)/1.1 var(--sans); letter-spacing: -.02em; }
+h3 { font: 500 19px/1.3 var(--sans); }
+.lead { color: var(--text-2); font-size: 19px; max-width: 38em; margin: 16px 0 0; }
+.grid-bg { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 32px 32px; background-position: -1px -1px; }
+
+/* nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--ink) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--ink); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 64px; }
+.logo { display: flex; align-items: center; gap: 12px; font: 700 18px/1 var(--mono); text-decoration: none; }
+.logo .mark { display: grid; grid-template-columns: repeat(3, 6px); gap: 2px; }
+.logo .mark i { width: 6px; height: 6px; background: var(--clay); }
+.logo .mark i.o { background: transparent; }
+.nav nav { display: flex; align-items: center; gap: 28px; font-size: 15px; color: var(--text-2); }
+.nav nav a { text-decoration: none; transition: color var(--ease); }
+.nav nav a:hover { color: var(--cream); }
+.nav nav a.back-link { font-size: 14px; padding: 8px 4px; white-space: nowrap; }
+@media (max-width: 860px) { .nav nav a.l { display: none; } }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid var(--line-2); background: transparent; color: var(--cream); font: 700 15px/1 var(--mono); letter-spacing: .02em; text-decoration: none; cursor: pointer; transition: background var(--ease), border-color var(--ease), color var(--ease), transform var(--ease); }
+.btn:hover { border-color: var(--cream); transform: translateY(-1px); }
+.btn.primary { background: var(--clay); border-color: var(--clay); color: var(--ink); }
+.btn.primary:hover { background: var(--clay-2); border-color: var(--clay-2); }
+.btn.sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.msg { margin: 12px 0 0; min-height: 1.5em; font: 14px/1.5 var(--mono); color: var(--yellow); }
+
+/* hero */
+.hero { border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 70% at 78% 40%, color-mix(in srgb, var(--aub) 85%, transparent), transparent 70%); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; padding-block: 88px 96px; }
+.hero h1 { margin-top: 22px; font: 700 clamp(40px, 5.6vw, 68px)/1.04 var(--sans); letter-spacing: -.03em; }
+.hero h1 span { color: var(--clay); }
+.hero .btns { margin-top: 34px; }
+.specs { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 8px 24px; font: 14px/1.4 var(--mono); color: var(--text-3); }
+.specs b { color: var(--text-2); font-weight: 400; }
+@media (max-width: 980px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-block: 56px 64px; } }
+
+/* hero visual: laptop dashboard + phone */
+.stage { position: relative; min-height: 420px; }
+.screen { border: 1px solid var(--line-2); background: var(--ink-2); box-shadow: 0 40px 80px -30px #000; }
+.screen .bar { display: flex; align-items: center; gap: 12px; height: 34px; padding: 0 12px; border-bottom: 1px solid var(--line); font: 13px/1 var(--mono); color: var(--text-3); }
+.screen .bar .dots { display: flex; gap: 6px; }
+.screen .bar .dots i { width: 9px; height: 9px; background: var(--line-2); }
+.screen .bar .url { flex: 1; padding: 5px 10px; background: var(--ink); border: 1px solid var(--line); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.dash { padding: 16px; display: grid; gap: 12px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.stats div { background: var(--ink-2); padding: 10px 12px; }
+.stats b { display: block; font: 700 24px/1.1 var(--mono); }
+.stats span { font: 12px/1.2 var(--mono); color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; }
+.sess { border: 1px solid var(--line); }
+.sess div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 9px 12px; border-bottom: 1px solid var(--line); font: 14px/1.3 var(--mono); }
+.sess div:last-child { border-bottom: 0; }
+.sess small { display: block; color: var(--text-3); font-size: 12px; }
+.state { display: inline-flex; align-items: center; gap: 7px; font: 700 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+.state::before { content: ""; width: 7px; height: 7px; background: currentColor; }
+.state.working { color: var(--green); }
+.state.waiting { color: var(--clay); }
+.state.waiting::before { animation: blink 1s steps(1) infinite; }
+.state.idle { color: var(--text-2); }
+.state.exited { color: var(--text-3); }
+@keyframes blink { 50% { opacity: 0; } }
+
+.phone { position: absolute; right: -6px; bottom: -28px; width: 230px; background: var(--aub); border: 1px solid var(--aub-line); padding: 14px 12px 16px; box-shadow: 0 30px 60px -20px #000; }
+.phone .top { display: flex; justify-content: space-between; font: 12px/1 var(--mono); color: var(--text-2); margin-bottom: 12px; }
+.notif { background: var(--aub-2); border: 1px solid var(--clay); padding: 12px; animation: arrive 600ms var(--ease) 300ms both, ring 2.4s ease-out 1.2s infinite; }
+.notif .t { font: 700 12px/1 var(--mono); color: var(--clay); letter-spacing: .06em; text-transform: uppercase; }
+.notif .p { margin: 6px 0 2px; font: 500 14px/1.3 var(--sans); }
+.notif code { display: block; margin: 8px 0 10px; padding: 7px 8px; background: var(--ink); font: 13px/1.35 var(--mono); overflow-wrap: anywhere; }
+.notif .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.notif .acts span { text-align: center; padding: 8px 0; font: 700 13px/1 var(--mono); border: 1px solid var(--cream); }
+.notif .acts span:first-child { background: var(--clay); border-color: var(--clay); color: var(--ink); }
+@keyframes arrive { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--clay) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 10px transparent; } }
+@media (max-width: 560px) { .stage { min-height: 0; } .phone { position: relative; right: auto; bottom: auto; width: auto; margin: -20px 16px 0 48px; } }
+
+/* sections */
+.sec { border-bottom: 1px solid var(--line); padding-block: 104px; }
+.sec.aub { background: var(--aub); border-color: var(--aub-line); }
+.sec-head { display: grid; gap: 14px; margin-bottom: 52px; max-width: 760px; }
+@media (max-width: 760px) { .sec { padding-block: 72px; } .sec-head { margin-bottom: 36px; } }
+
+/* problem / solution */
+.versus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line-2); }
+.versus > div { padding: 32px; display: grid; gap: 14px; align-content: start; }
+.versus > div + div { border-left: 1px solid var(--line-2); background: var(--ink-2); }
+.versus .tag { font: 700 13px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); }
+.versus > div + div .tag { color: var(--clay); }
+.versus p { margin: 0; color: var(--text-2); }
+.mini-term { margin-top: 6px; background: var(--aub); border: 1px solid var(--aub-line); padding: 14px 16px; font: 15px/1.6 var(--mono); overflow-x: auto; white-space: pre; }
+.mini-term .g { color: var(--green); font-weight: 700; } .mini-term .b { color: var(--blue); font-weight: 700; } .mini-term .y { color: var(--yellow); } .mini-term .d { color: var(--text-3); }
+.cur { display: inline-block; width: .55em; height: 1.05em; background: var(--cream); vertical-align: -.18em; animation: blink 1s steps(1) infinite; }
+@media (max-width: 760px) { .versus { grid-template-columns: minmax(0, 1fr); } .versus > div + div { border-left: 0; border-top: 1px solid var(--line-2); } .versus > div { padding: 24px 20px; } }
+
+/* how it works diagram */
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr) 96px minmax(0, 1fr); align-items: stretch; }
+.node { border: 1px solid var(--line-2); background: var(--ink); padding: 24px; display: grid; gap: 10px; align-content: start; }
+.node.mid { border-color: var(--clay); background: var(--ink-2); }
+.node .n { font: 700 13px/1 var(--mono); color: var(--clay); letter-spacing: .1em; }
+.node p { margin: 0; color: var(--text-2); font-size: 16px; }
+.node .glyph { height: 56px; display: flex; align-items: center; gap: 6px; }
+.glyph .win { width: 44px; height: 34px; border: 2px solid var(--text-2); position: relative; }
+.glyph .win::after { content: ""; position: absolute; left: 6px; top: 7px; width: 10px; height: 2px; background: var(--green); box-shadow: 0 6px 0 var(--text-3), 0 12px 0 var(--text-3); }
+.glyph .hub { width: 44px; height: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.glyph .hub i { background: var(--clay); } .glyph .hub i.o { background: transparent; }
+.glyph .ph { width: 26px; height: 46px; border: 2px solid var(--text-2); position: relative; }
+.glyph .ph::after { content: ""; position: absolute; left: 4px; right: 4px; top: 10px; height: 12px; background: var(--clay); }
+.wire { position: relative; display: flex; align-items: center; }
+.wire::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--line-2); }
+.wire span { position: absolute; top: calc(50% - 4px); width: 8px; height: 8px; background: var(--clay); animation: travel 2.4s linear infinite; }
+.wire span.back { background: var(--green); animation-direction: reverse; animation-delay: 1.2s; }
+.wire em { position: absolute; top: calc(50% + 10px); left: 0; right: 0; text-align: center; font: 12px/1.2 var(--mono); color: var(--text-3); font-style: normal; }
+@keyframes travel { from { left: 0; } to { left: calc(100% - 8px); } }
+@media (max-width: 900px) {
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .wire { height: 64px; justify-content: center; }
+  .wire::before { left: 50%; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 1px dashed var(--line-2); }
+  .wire span { left: calc(50% - 4px) !important; animation-name: travel-v; }
+  .wire em { top: 50%; left: calc(50% + 16px); text-align: left; transform: translateY(-50%); }
+  @keyframes travel-v { from { top: 0; } to { top: calc(100% - 8px); } }
+}
+
+/* features */
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.feat { background: var(--ink); padding: 28px; display: grid; gap: 10px; align-content: start; transition: background var(--ease); }
+.feat:hover { background: var(--ink-2); }
+.feat .ic { width: 36px; height: 36px; border: 1px solid var(--line-2); display: grid; place-items: center; color: var(--clay); font: 700 16px/1 var(--mono); }
+.feat p { margin: 0; color: var(--text-2); font-size: 16px; }
+@media (max-width: 900px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .features { grid-template-columns: minmax(0, 1fr); } .feat { padding: 22px 20px; } }
+
+/* demo */
+.demo { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 900px) { .demo { grid-template-columns: minmax(0, 1fr); } }
+.panel { border: 1px solid var(--aub-line); background: var(--ink); }
+.panel-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--aub-line); font: 13px/1 var(--mono); color: var(--text-3); text-transform: uppercase; letter-spacing: .08em; }
+.tbl { width: 100%; border-collapse: collapse; font: 15px/1.4 var(--mono); }
+.tbl th { text-align: left; font-weight: 400; color: var(--text-3); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.tbl td { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl td.m { color: var(--text-3); }
+@media (max-width: 560px) { .tbl .hs { display: none; } .tbl th, .tbl td { padding-inline: 12px; } }
+.req { padding: 18px 16px; display: grid; gap: 12px; }
+.req .who { font: 500 16px/1.3 var(--sans); }
+.req code { display: block; padding: 10px 12px; background: var(--aub); border-left: 3px solid var(--clay); font: 15px/1.45 var(--mono); overflow-wrap: anywhere; }
+.flag { display: inline-block; margin-left: 6px; padding: 2px 6px; font: 700 12px/1.3 var(--mono); background: color-mix(in srgb, var(--yellow) 18%, transparent); color: var(--yellow); }
+.meter { height: 4px; background: var(--line); }
+.meter span { display: block; height: 100%; background: var(--clay); transform-origin: left; transition: transform 1s linear; }
+.req .row { display: flex; justify-content: space-between; font: 13px/1 var(--mono); color: var(--text-3); }
+.req .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.req button:disabled { opacity: .35; cursor: default; transform: none; }
+.out { min-height: 3em; font: 14px/1.5 var(--mono); color: var(--text-2); }
+.out .ok { color: var(--green); } .out .no { color: var(--red); } .out .ex { color: var(--text-3); }
+
+/* privacy */
+.priv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+.priv div { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; padding: 22px 0; border-top: 1px solid var(--line); }
+.priv svg { width: 22px; height: 22px; color: var(--clay); margin-top: 2px; }
+.priv b { display: block; font-weight: 500; margin-bottom: 4px; }
+.priv span { color: var(--text-2); font-size: 16px; }
+@media (max-width: 760px) { .priv { grid-template-columns: minmax(0, 1fr); } }
+
+/* install */
+.install { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
+@media (max-width: 900px) { .install { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+.term { border: 1px solid var(--aub-line); background: var(--aub); box-shadow: 0 30px 60px -30px #000; }
+.term .tb { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 36px; padding: 0 6px 0 12px; background: #2b2a27; border-bottom: 1px solid #000; font: 500 13px/1 var(--sans); color: var(--text-2); }
+.term .tb b { font-weight: 700; color: var(--cream); }
+.term .tb .c { display: flex; justify-content: flex-end; }
+.term .tb .c span { width: 28px; height: 24px; display: grid; place-items: center; color: var(--text-2); }
+.term .tb .c span:last-child { background: var(--clay); color: var(--ink); font-weight: 700; }
+.term pre { margin: 0; padding: 18px 20px 22px; font: 16px/1.7 var(--mono); overflow-x: auto; }
+.term .g { color: var(--green); font-weight: 700; } .term .b { color: var(--blue); font-weight: 700; } .term .d { color: var(--text-3); } .term .ok { color: var(--green); }
+.cmdlist { margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; font: 15px/1.4 var(--mono); }
+.cmdlist div { padding: 10px 0; border-top: 1px solid var(--line); display: flex; gap: 12px; }
+.cmdlist b { color: var(--clay); font-weight: 400; min-width: 9.5ch; }
+.cmdlist span { color: var(--text-3); }
+@media (max-width: 560px) { .cmdlist { grid-template-columns: minmax(0, 1fr); } }
+
+/* faq */
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; font: 500 18px/1.35 var(--sans); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 700 20px/1 var(--mono); color: var(--clay); transition: transform var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq p { margin: 0 0 22px; color: var(--text-2); max-width: 44em; }
+
+/* cta + footer */
+.cta { text-align: left; }
+.cta .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 32px; padding-block: 88px; }
+.cta h2 { max-width: 14em; }
+footer { border-top: 1px solid var(--line); color: var(--text-3); font: 14px/1.5 var(--mono); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 24px 32px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Claude Control Center home">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i></span>
+      ccc
+    </a>
+    <nav aria-label="Primary">
+      <a class="l" href="#how">How it works</a>
+      <a class="l" href="#features">Features</a>
+      <a class="l" href="#demo">Try it</a>
+      <a class="l" href="#privacy">Privacy</a>
+      <a class="back-link" id="backLink" href="/" aria-label="Back to portfolio"><span aria-hidden="true">← </span>Portfolio</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero grid-bg">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">For Claude Code users</span>
+        <h1>Approve Claude from <span>anywhere.</span></h1>
+        <p class="lead">Claude Code pauses when it needs your permission. Claude Control Center sends that question to your phone, so you can say yes or no without going back to your desk.</p>
+        <div class="btns">
+          <a class="btn primary download" href="#install">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+            Download v0.1.0
+          </a>
+        </div>
+        <p class="msg" role="status"></p>
+        <div class="specs"><span><b>Free</b> &amp; local</span><span><b>Linux</b> · Node 20+</span><span><b>Phone</b> via Tailscale</span></div>
+      </div>
+
+      <div class="stage" aria-label="Picture of the dashboard and a phone showing a request">
+        <div class="screen">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">127.0.0.1:8600</span></div>
+          <div class="dash">
+            <div class="stats">
+              <div><b>4</b><span>sessions</span></div>
+              <div><b class="js-working">2</b><span>working</span></div>
+              <div><b style="color:var(--clay)">1</b><span>need you</span></div>
+            </div>
+            <div class="sess">
+              <div><span>billing-api<small>terminal</small></span><span class="state working">working</span></div>
+              <div><span>web-dashboard<small>VS Code</small></span><span class="state working">working</span></div>
+              <div><span>infra-scripts<small>terminal</small></span><span class="state waiting">needs you</span></div>
+              <div><span>notes-cli<small>terminal</small></span><span class="state exited">ended</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="top"><span>11:48</span><span>ccc</span></div>
+          <div class="notif">
+            <div class="t">Permission needed</div>
+            <div class="p">infra-scripts wants to run</div>
+            <code>git push --force origin main</code>
+            <div class="acts"><span>Allow</span><span>Deny</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The problem</span>
+        <h2>Claude stops and waits. Often while you are away.</h2>
+      </div>
+      <div class="versus">
+        <div>
+          <span class="tag">Without it</span>
+          <h3>Work stalls at a prompt nobody sees.</h3>
+          <p>Before Claude runs something risky, it asks first. That is good. But if you have stepped away, the session just sits there until you come back.</p>
+          <div class="mini-term"><span class="g">you@ubuntu</span>:<span class="b">~/infra</span>$ claude
+<span class="d">…</span>
+<span class="y">?</span> Allow Bash: git push --force origin main  <span class="d">(y/n)</span> <span class="cur"></span></div>
+        </div>
+        <div>
+          <span class="tag">With Claude Control Center</span>
+          <h3>The question comes to you.</h3>
+          <p>The same request appears on your phone with the exact command and a warning for anything risky. Tap Allow or Deny. Claude carries on.</p>
+          <p>If you don't answer in time, nothing happens. Claude just asks in the terminal as it normally would.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="sec aub" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three parts, all of them yours.</h2>
+        <p class="lead">Nothing goes through a cloud service. Your phone talks to your own computer over your private Tailscale network.</p>
+      </div>
+      <div class="flow">
+        <div class="node">
+          <div class="glyph"><span class="win"></span><span class="win" style="opacity:.5"></span></div>
+          <span class="n">01 · YOUR COMPUTER</span>
+          <h3>Claude Code sessions</h3>
+          <p>Run Claude in terminals or VS Code as usual.</p>
+        </div>
+        <div class="wire" aria-hidden="true"><span></span><span class="back"></span><em>request</em></div>
+        <div class="node mid">
+          <div class="glyph"><span class="hub"><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i></span></div>
+          <span class="n">02 · CONTROL CENTER</span>
+          <h3>Runs in the background</h3>
+          <p>Finds every session and passes on their questions.</p>
+        </div>
+        <div class="wire" aria-hidden="true"><span></span><span class="back"></span><em>your answer</em></div>
+        <div class="node">
+          <div class="glyph"><span class="ph"></span></div>
+          <span class="n">03 · YOUR PHONE</span>
+          <h3>Answer in one tap</h3>
+          <p>Paired once with a private link. No app to install.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="sec" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Features</span>
+        <h2>Everything Claude needs from you, in one place.</h2>
+      </div>
+      <div class="features">
+        <div class="feat"><span class="ic">▦</span><h3>See every session</h3><p>Each Claude session on your computer, with what it is doing right now.</p></div>
+        <div class="feat"><span class="ic">✓</span><h3>Allow or deny</h3><p>Answer permission requests from your phone or desktop browser.</p></div>
+        <div class="feat"><span class="ic">!</span><h3>Risk warnings</h3><p>Flags sudo, force pushes, mass deletes and secret files before you decide.</p></div>
+        <div class="feat"><span class="ic">?</span><h3>Answer questions</h3><p>When Claude offers choices, pick one from the same screen.</p></div>
+        <div class="feat"><span class="ic">↻</span><h3>Resume sessions</h3><p>Bring back a session that ended, with its history intact.</p></div>
+        <div class="feat"><span class="ic">≡</span><h3>Audit log</h3><p>Every decision is saved with the time, the command and the device.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="sec aub" id="demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Try it</span>
+        <h2>This is what you see.</h2>
+        <p class="lead">A working example. Press Allow or Deny and watch the session react. Nothing real is run.</p>
+      </div>
+      <div class="demo">
+        <div class="panel">
+          <div class="panel-h"><span>Sessions</span><span>example</span></div>
+          <table class="tbl">
+            <thead><tr><th>Project</th><th class="hs">Opened in</th><th>Status</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><span style="color:var(--clay)">Permission needed</span><span id="secs">60s</span></div>
+          <div class="req">
+            <div class="who">infra-scripts wants to run:</div>
+            <code>git push --force origin main<span class="flag">force push</span></code>
+            <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+            <div class="acts">
+              <button class="btn primary" type="button" id="allow">Allow</button>
+              <button class="btn" type="button" id="deny">Deny</button>
+            </div>
+            <div class="out" id="out" role="status"><span class="ex">Waiting for your answer. If the timer runs out, Claude asks in the terminal instead.</span></div>
+            <button class="btn sm" type="button" id="reset" hidden>Try again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="sec" id="privacy">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Private by design</span>
+        <h2>It runs on your computer. It stays on your computer.</h2>
+      </div>
+      <div class="priv">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Never reads your conversations</b>Only the project folder name, never what you or Claude wrote.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h18M12 3v18"/><rect x="3" y="3" width="18" height="18"/></svg><span><b>Not on the internet</b>Reachable only from this computer and your own Tailscale devices.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 7v5l3 3"/><rect x="3" y="3" width="18" height="18"/></svg><span><b>No answer means no action</b>Unanswered requests expire, and Claude asks in the terminal as usual.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>You turn it on</b>Hooks are opt-in, and your Claude settings are backed up first.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section class="sec aub" id="install">
+    <div class="wrap install">
+      <div>
+        <span class="eyebrow">Install</span>
+        <h2 style="margin-top:14px">Set up in two commands.</h2>
+        <p class="lead">It installs as a background service that starts when you log in. Then open the pairing link on your phone once.</p>
+        <div class="btns" style="margin-top:28px">
+          <a class="btn primary download" href="#install">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+            Download v0.1.0
+          </a>
+          <button class="btn" type="button" id="copy">Copy commands</button>
+        </div>
+        <p class="msg" role="status"></p>
+      </div>
+      <div>
+        <div class="term">
+          <div class="tb"><span>Terminal</span><b>you@ubuntu: ~</b><span class="c" aria-hidden="true"><span>–</span><span>□</span><span>×</span></span></div>
+<pre><span class="g">you@ubuntu</span>:<span class="b">~</span>$ npm install -g ./claude-control-center-0.1.0.tgz
+<span class="g">you@ubuntu</span>:<span class="b">~</span>$ ccc install
+<span class="ok">✓</span> service started on :8600
+<span class="d">  open this on your phone to pair:</span>
+<span class="d">  http://100.x.y.z:8600/pair#••••••••</span>
+<span class="g">you@ubuntu</span>:<span class="b">~</span>$ <span class="cur"></span></pre>
+        </div>
+        <div class="cmdlist">
+          <div><b>ccc pair</b><span>show phone link</span></div>
+          <div><b>ccc status</b><span>is it running</span></div>
+          <div><b>ccc doctor</b><span>check setup</span></div>
+          <div><b>ccc uninstall</b><span>remove it</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Questions</span>
+        <h2>Good to know.</h2>
+      </div>
+      <div class="faq">
+        <details><summary>What is Claude Code?</summary><p>Claude Code is Anthropic's coding assistant that works in your terminal and editor. It can read code, run commands and make changes, and it asks before doing anything that needs permission.</p></details>
+        <details><summary>Do I need to install an app on my phone?</summary><p>No. Your phone opens the dashboard in its browser. You pair it once with a private link, and it stays signed in.</p></details>
+        <details><summary>What is Tailscale and do I need it?</summary><p>Tailscale is a free private network between your own devices. You need it only to reach the dashboard from your phone. On the same computer, just open 127.0.0.1:8600.</p></details>
+        <details><summary>Which systems does it run on?</summary><p>Linux with Node.js 20 or newer. It uses systemd user services to run in the background.</p></details>
+        <details><summary>Can it do anything without me?</summary><p>No. It never approves on its own. If you don't answer, the request expires and Claude asks in the terminal.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta grid-bg">
+    <div class="wrap">
+      <h2>Let Claude keep working while you're away.</h2>
+      <div class="btns">
+        <a class="btn primary download" href="#install">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+          Download v0.1.0
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>claude-control-center 0.1.0 · Personal tool</span><span>Everything interactive on this page is a simulation. Sessions and commands shown are examples.</span></div>
+</footer>
+
+<script>
+// Set these when the repository and release are public.
+var DOWNLOAD_URL = "";
+var REPO_URL = "";
+
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* links: nothing links nowhere. Empty URLs hide the GitHub button and point the download button at the demo. */
+document.getElementById("backLink").href = PORTFOLIO_URL;
+function wire(sel, url, onMissing) {
+  var els = document.querySelectorAll(sel);
+  for (var i = 0; i < els.length; i++) {
+    if (url) { els[i].href = url; els[i].target = "_blank"; els[i].rel = "noopener"; }
+    else onMissing(els[i]);
+  }
+}
+wire(".repo", REPO_URL, function (el) { el.style.display = "none"; });
+wire(".download", DOWNLOAD_URL, function (el) {
+  if (el.closest("#install")) { el.style.display = "none"; return; }
+  el.href = "#demo"; el.textContent = "Try the demo";
+});
+
+/* copy */
+document.getElementById("copy").addEventListener("click", function () {
+  var b = this, text = "npm install -g ./claude-control-center-0.1.0.tgz\nccc install";
+  function done(t) { b.textContent = t; setTimeout(function () { b.textContent = "Copy commands"; }, 1600); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done("Copied"); }, function () { done("Copy blocked"); });
+  else done("Copy blocked");
+});
+
+/* demo */
+var rows = [
+  { p: "billing-api", src: "Terminal", s: "working" },
+  { p: "web-dashboard", src: "VS Code", s: "idle" },
+  { p: "infra-scripts", src: "Terminal", s: "waiting" },
+  { p: "notes-cli", src: "Terminal", s: "exited" }
+];
+var labels = { working: "working", idle: "idle", waiting: "needs you", exited: "ended" };
+var tbody = document.getElementById("tbody");
+function paint() {
+  tbody.textContent = "";
+  rows.forEach(function (r) {
+    var tr = document.createElement("tr");
+    var a = document.createElement("td"); a.textContent = r.p;
+    var b = document.createElement("td"); b.className = "m hs"; b.textContent = r.src;
+    var c = document.createElement("td"); var s = document.createElement("span"); s.className = "state " + r.s; s.textContent = labels[r.s]; c.appendChild(s);
+    tr.appendChild(a); tr.appendChild(b); tr.appendChild(c); tbody.appendChild(tr);
+  });
+}
+paint();
+if (!reduce) setInterval(function () { rows[1].s = rows[1].s === "idle" ? "working" : "idle"; paint(); }, 3000);
+
+var meter = document.getElementById("meter"), secs = document.getElementById("secs"), out = document.getElementById("out");
+var allow = document.getElementById("allow"), deny = document.getElementById("deny"), reset = document.getElementById("reset");
+var left, tick, done;
+function start() {
+  left = 60; done = false; allow.disabled = deny.disabled = false; reset.hidden = true;
+  rows[2].s = "waiting"; paint();
+  out.innerHTML = '<span class="ex">Waiting for your answer. If the timer runs out, Claude asks in the terminal instead.</span>';
+  meter.style.transform = "scaleX(1)"; secs.textContent = "60s";
+  clearInterval(tick);
+  tick = setInterval(function () {
+    left -= 1; meter.style.transform = "scaleX(" + Math.max(left, 0) / 60 + ")"; secs.textContent = left + "s";
+    if (left <= 0) finish("ex", "Expired.", " Nothing was run. Claude asks in the terminal.", "idle");
+  }, 1000);
+}
+function finish(cls, word, rest, state) {
+  if (done) return; done = true; clearInterval(tick);
+  allow.disabled = deny.disabled = true; reset.hidden = false;
+  out.textContent = ""; var a = document.createElement("span"); a.className = cls; a.textContent = word; out.appendChild(a); out.appendChild(document.createTextNode(rest));
+  rows[2].s = state; paint();
+}
+allow.addEventListener("click", function () { finish("ok", "Allowed.", " Claude continues. Saved to the audit log.", "working"); });
+deny.addEventListener("click", function () { finish("no", "Denied.", " Claude is told no and tries another way.", "idle"); });
+reset.addEventListener("click", start);
+start();
+</script>
+</body>
+</html>

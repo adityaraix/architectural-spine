@@ -1,0 +1,15 @@
+{
+  "_comment": "Canonical CCC hook entries. `ccc hooks install` merges these into ~/.claude/settings.json (with a backup), building each command as `<node> <hooksDir>/<forwarder> [args]`. `ccc hooks remove` strips any hook whose command references one of these forwarder scripts.",
+  "forwarders": ["permission-forwarder.mjs", "lifecycle-forwarder.mjs", "question-forwarder.mjs"],
+  "entries": [
+    { "event": "PermissionRequest", "matcher": "*", "forwarder": "permission-forwarder.mjs", "timeout": 90, "args": [] },
+    { "event": "SessionStart", "matcher": null, "forwarder": "lifecycle-forwarder.mjs", "timeout": 10, "args": [] },
+    { "event": "UserPromptSubmit", "matcher": null, "forwarder": "lifecycle-forwarder.mjs", "timeout": 10, "args": [] },
+    { "event": "Stop", "matcher": null, "forwarder": "lifecycle-forwarder.mjs", "timeout": 10, "args": [] },
+    { "event": "SessionEnd", "matcher": null, "forwarder": "lifecycle-forwarder.mjs", "timeout": 10, "args": [] },
+    { "event": "Notification", "matcher": "permission_prompt", "forwarder": "lifecycle-forwarder.mjs", "timeout": 10, "args": ["permission_prompt"] },
+    { "event": "Notification", "matcher": "idle_prompt", "forwarder": "lifecycle-forwarder.mjs", "timeout": 10, "args": ["idle_prompt"] },
+    { "event": "PreToolUse", "matcher": "AskUserQuestion", "forwarder": "question-forwarder.mjs", "timeout": 150, "args": [] },
+    { "event": "PostToolUse", "matcher": "AskUserQuestion", "forwarder": "question-forwarder.mjs", "timeout": 10, "args": [] }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Compass — AI Support Intelligence",
+  "description": "Compass: a hackathon project by Aditya Rai. A prototype AI support intelligence platform with voice, analytics and RAG, shown with sample data.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

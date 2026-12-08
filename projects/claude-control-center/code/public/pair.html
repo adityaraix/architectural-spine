@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Pair · Claude Control Center</title>
+  <style>
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center;
+      background: #0b0e14; color: #dce3ef;
+      font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .box { max-width: 360px; padding: 28px 26px; text-align: center;
+      background: #141924; border: 1px solid #232c3d; border-radius: 14px; }
+    h1 { font-size: 18px; margin: 0 0 6px; }
+    .logo { color: #d97757; }
+    p { color: #8b96a8; font-size: 14px; }
+    .status { margin-top: 14px; font-weight: 600; min-height: 20px; }
+    .ok { color: #3fb950; } .err { color: #e5534b; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1><span class="logo">◆</span> Claude Control Center</h1>
+    <p>Pairing this device…</p>
+    <div class="status" id="status">Checking pairing link…</div>
+  </div>
+  <script>
+    // The token lives in the URL fragment (#…), which browsers never send to
+    // the server. Read it here, POST it once, then scrub it from the address bar.
+    (async () => {
+      const el = document.getElementById('status');
+      const token = (location.hash || '').replace(/^#/, '').trim();
+      if (!token) {
+        el.textContent = 'No pairing token in the link. Open the pairing URL printed by the server.';
+        el.className = 'status err';
+        return;
+      }
+      try {
+        const res = await fetch('/api/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token }),
+        });
+        // Remove the token from the address bar / history regardless of outcome.
+        history.replaceState(null, '', '/pair');
+        if (res.ok) {
+          el.textContent = 'Paired ✓ — opening dashboard…';
+          el.className = 'status ok';
+          setTimeout(() => (location.href = '/'), 700);
+        } else {
+          el.textContent = 'Pairing failed — the token may be stale. Re-open the current pairing URL from the server.';
+          el.className = 'status err';
+        }
+      } catch {
+        el.textContent = 'Could not reach the controller.';
+        el.className = 'status err';
+      }
+    })();
+  </script>
+</body>
+</html>

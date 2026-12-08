@@ -1,0 +1,217 @@
+/*
+ * Landing page motion and the hero visual. Everything here is decoration: the page is complete
+ * without it, and every animation is switched off under prefers-reduced-motion.
+ */
+
+/* Only while the landing page is on screen, so the app's own scrolling is never affected. */
+html:has(.mk-landing) {
+  scroll-padding-top: 5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.mk-landing) {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Scroll reveal: visible by default, only hidden once JS has armed it ---------- */
+.mk-reveal[data-armed='true']:not([data-shown='true']) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.mk-reveal {
+  transition: opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--mk-delay, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-reveal,
+  .mk-reveal[data-armed='true']:not([data-shown='true']) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Hero text entrance ---------- */
+@keyframes mk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.mk-enter {
+  animation: mk-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--mk-delay, 0ms);
+}
+@keyframes mk-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+.mk-scroll-dot {
+  animation: mk-nudge 2.2s ease-in-out infinite;
+}
+@keyframes mk-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.mk-pulse {
+  animation: mk-pulse 2.4s ease-in-out infinite;
+}
+@keyframes mk-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.mk-float {
+  animation: mk-float 7s ease-in-out infinite;
+}
+@keyframes mk-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.mk-tick-fill {
+  transform-origin: left center;
+  animation: mk-fill var(--mk-step-ms, 2700ms) linear both;
+}
+@keyframes mk-caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.mk-caption-text {
+  animation: mk-caption-in 420ms ease-out both;
+}
+
+/* Progress bars on the illustrative panels grow when they scroll into view. */
+.mk-grow {
+  transform-origin: left center;
+  transition: transform 1100ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--mk-delay, 0ms);
+}
+.mk-reveal[data-armed='true']:not([data-shown='true']) .mk-grow {
+  transform: scaleX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-grow {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+/* ---------- Hero visual ---------- */
+.mk-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mk-scene-tall {
+  display: none;
+}
+@media (max-width: 639px) {
+  .mk-scene-wide {
+    display: none;
+  }
+  .mk-scene-tall {
+    display: block;
+  }
+}
+.mk-window {
+  --step: 6;
+}
+
+.mk-vis {
+  --on: clamp(0, calc(var(--step) - var(--at, 1) + 1), 1);
+  --off: clamp(0, calc(var(--step) - var(--until, 99) + 1), 1);
+  opacity: calc(var(--on) * (1 - var(--off)));
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.mk-pop {
+  transform: translateY(calc((1 - var(--on)) * 8px));
+}
+.mk-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--on));
+  transition: opacity 500ms ease, stroke-dashoffset 900ms ease;
+}
+.mk-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(var(--on));
+  transition: transform 1600ms ease 300ms, opacity 650ms ease;
+}
+.mk-ring {
+  transition: opacity 650ms ease;
+}
+.mk-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.mk-sans {
+  font-family: var(--font-sans);
+}
+.mk-steplist {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-steplist {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+  .mk-caption-bar {
+    display: none !important;
+  }
+  .mk-vis,
+  .mk-draw,
+  .mk-bar,
+  .mk-ring {
+    transition: none;
+  }
+  .mk-enter,
+  .mk-scroll-dot,
+  .mk-pulse,
+  .mk-float,
+  .mk-tick-fill,
+  .mk-caption-text {
+    animation: none;
+  }
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Claude Control Center</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128225;</text></svg>" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1><span class="logo">◆</span> Claude Control Center</h1>
+        <div class="brand-credit">Crafted by <span class="brand-name">Ankit Sirswa</span></div>
+      </div>
+      <div class="stats" id="stats">
+        <span class="chip" id="chip-total">– sessions</span>
+        <span class="chip chip-active" id="chip-active">– active</span>
+        <span class="chip chip-idle" id="chip-idle">– idle</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="banner" class="banner hidden">Connection lost — retrying…</div>
+
+    <section id="question-area" class="hidden">
+      <h2 class="section-title question-title">❓ Claude is asking</h2>
+      <div id="pending-questions" class="perm-grid"></div>
+    </section>
+
+    <section id="perm-area" class="hidden">
+      <h2 class="section-title">⚠ Permission required</h2>
+      <div id="pending-perms" class="perm-grid"></div>
+    </section>
+
+    <button type="button" id="perm-history-box" class="drawer-trigger hidden"
+            aria-haspopup="dialog" aria-controls="drawer-perm">
+      <span>Recent permission decisions</span>
+      <span class="drawer-caret" aria-hidden="true">›</span>
+    </button>
+
+    <details id="question-history-box" class="hidden">
+      <summary>Recent questions</summary>
+      <div id="question-history"></div>
+    </details>
+
+    <button type="button" id="registry-box" class="drawer-trigger hidden"
+            aria-haspopup="dialog" aria-controls="drawer-registry">
+      <span>Ended &amp; historical sessions</span>
+      <span class="drawer-caret" aria-hidden="true">›</span>
+    </button>
+
+    <section id="owned-area">
+      <h2 class="section-title owned-title">▸ Controller sessions <span class="muted owned-sub">(CCC-launched; prompt them from here)</span></h2>
+      <details id="owned-launcher" class="owned-launcher">
+        <summary>+ New controller session</summary>
+        <div class="owned-form">
+          <input id="owned-cwd" type="text" placeholder="Project directory (absolute path)" />
+          <textarea id="owned-prompt" rows="3" placeholder="First prompt for Claude…"></textarea>
+          <button id="owned-launch" class="btn-allow">LAUNCH</button>
+          <div id="owned-launch-msg" class="owned-launch-msg hidden"></div>
+        </div>
+      </details>
+      <div id="owned-list"></div>
+    </section>
+
+    <div id="sessions" class="grid"></div>
+    <div id="empty" class="empty hidden">
+      <p>No Claude Code sessions detected.</p>
+      <p class="muted">Start <code>claude</code> in any terminal and it will appear here within a couple of seconds.</p>
+    </div>
+  </main>
+
+  <footer>
+    <span id="conn" class="conn"><span class="dot"></span> connecting…</span>
+    <button id="test-perm" class="btn-test" title="Creates a mock permission request — nothing is ever executed">+ test permission</button>
+    <button id="test-question" class="btn-test" title="Creates a mock question — no answer ever reaches a real session">+ test question</button>
+    <span id="updated" class="muted"></span>
+  </footer>
+
+  <div id="drawer-layer" class="drawer-layer">
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+    <aside id="drawer-perm" class="drawer" role="dialog" aria-modal="true"
+           aria-label="Recent permission decisions" aria-hidden="true">
+      <div class="drawer-head">
+        <span class="drawer-head-title">Recent permission decisions</span>
+        <button type="button" class="drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div id="perm-history"></div>
+      </div>
+    </aside>
+
+    <aside id="drawer-registry" class="drawer" role="dialog" aria-modal="true"
+           aria-label="Ended &amp; historical sessions" aria-hidden="true">
+      <div class="drawer-head">
+        <span class="drawer-head-title">Ended &amp; historical sessions</span>
+        <button type="button" class="drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div id="registry-list"></div>
+      </div>
+    </aside>
+
+    <aside id="drawer-session" class="drawer drawer-session" role="dialog" aria-modal="true"
+           aria-label="Controller session" aria-hidden="true">
+      <div class="drawer-head">
+        <span class="drawer-head-title" id="sd-title">Controller session</span>
+        <button type="button" class="drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="sd-meta" id="sd-meta"></div>
+      <div id="sd-error" class="sd-error hidden"></div>
+      <div class="sd-scroll" id="sd-scroll">
+        <div id="sd-cards"></div>
+        <div id="sd-output" class="sd-output"></div>
+      </div>
+      <div class="sd-footer" id="sd-footer"></div>
+    </aside>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

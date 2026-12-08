@@ -1,0 +1,256 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import '../styles/tokens.css';
+
+body {
+  @apply bg-bg text-fg antialiased;
+  font-feature-settings: 'cv11', 'ss03';
+  letter-spacing: -0.006em;
+}
+
+* {
+  @apply border-border;
+}
+
+h1 {
+  @apply font-semibold;
+  letter-spacing: -0.025em;
+}
+
+h2,
+h3 {
+  letter-spacing: -0.012em;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-signal) 28%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 2px;
+}
+
+select {
+  @apply rounded-md border border-border bg-surface text-fg;
+  appearance: none;
+  padding-right: 1.75rem;
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 0.7rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23898984' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* The small uppercase mono labels used for section names and states. */
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted-fg;
+  }
+  /* A quiet dotted field, used behind empty states and the map. */
+  .dot-field {
+    background-image: radial-gradient(color-mix(in srgb, var(--color-fg) 16%, transparent) 1px, transparent 1.2px);
+    background-size: 14px 14px;
+  }
+}
+
+/* Children of a .stagger list rise in one after another, so a page of cards settles instead of snapping in. */
+.stagger > * {
+  animation: rise-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.stagger > *:nth-child(2) { animation-delay: 50ms; }
+.stagger > *:nth-child(3) { animation-delay: 100ms; }
+.stagger > *:nth-child(4) { animation-delay: 150ms; }
+.stagger > *:nth-child(5) { animation-delay: 200ms; }
+.stagger > *:nth-child(n + 6) { animation-delay: 250ms; }
+
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Liquid glass. A scrim that blurs the whole page, and a frosted panel on top of it: translucent, blurring what is
+   behind it and boosting its colour, lit from the top with a bright rim that fades around the edge.
+   --------------------------------------------------------------------------------------------------------------- */
+@layer components {
+  .glass-scrim {
+    background: var(--glass-scrim);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    animation: fade-in 220ms ease-out both;
+  }
+
+  .glass-panel {
+    position: relative;
+    isolation: isolate;
+    border-radius: 26px;
+    background: linear-gradient(180deg, var(--glass-sheen) 0%, transparent 42%), var(--glass-fill);
+    -webkit-backdrop-filter: blur(44px) saturate(190%) brightness(1.04);
+    backdrop-filter: blur(44px) saturate(190%) brightness(1.04);
+    box-shadow:
+      var(--glass-shadow),
+      inset 0 1px 0 var(--glass-rim-hi),
+      inset 0 0 0 1px var(--glass-edge),
+      inset 0 -18px 30px -24px var(--glass-sheen);
+    animation: glass-in 380ms cubic-bezier(0.2, 0.9, 0.25, 1.04) both;
+  }
+
+  /* The rim: a 1px light edge, brightest at the top left and bottom right like light catching a curved edge. */
+  .glass-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(150deg, var(--glass-rim-hi), var(--glass-rim-lo) 32%, transparent 58%, var(--glass-rim-lo) 82%, var(--glass-rim-hi));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  .glass-input {
+    background: transparent;
+    caret-color: var(--color-signal);
+  }
+  .glass-input:focus {
+    outline: none;
+  }
+
+  .glass-row:hover,
+  .glass-row[data-active='true'] {
+    background: var(--glass-row);
+  }
+
+  .glass-key {
+    border: 1px solid var(--glass-edge);
+    background: var(--glass-row);
+    border-radius: 7px;
+  }
+}
+
+@keyframes glass-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Without blur support, or if the person asked for less transparency, fall back to a solid panel. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel {
+    background: var(--color-surface);
+  }
+  .glass-scrim {
+    background: color-mix(in srgb, var(--color-bg) 80%, transparent);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .glass-scrim {
+    background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Travel between topics. The browser animates snapshots of three layers with plain CSS (nothing is downloaded):
+   the dotted backdrop moves least, the body a little more, the heading most, which reads as depth. The rest of the
+   page (sidebar, top bar) only cross-fades, so it stays still. `data-travel` is set by lib/travel.ts and is only
+   present when motion is welcome; without it the browser's own default applies.
+   --------------------------------------------------------------------------------------------------------------- */
+.travel-bg { view-transition-name: topic-bg; }
+.travel-head { view-transition-name: topic-head; }
+.travel-body { view-transition-name: topic-body; }
+
+html[data-travel] {
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html[data-travel='next'] { --x: 1; --s: 1; }
+html[data-travel='back'] { --x: -1; --s: 1; }
+html[data-travel='in'] { --x: 0; --s: 1.07; }
+html[data-travel='out'] { --x: 0; --s: 0.93; }
+
+@keyframes travel-out {
+  to { opacity: 0; transform: translate3d(calc(var(--x) * var(--dist) * -1), 0, 0) scale(var(--s)); }
+}
+@keyframes travel-in {
+  from { opacity: 0; transform: translate3d(calc(var(--x) * var(--dist)), 0, 0) scale(calc(2 - var(--s))); }
+}
+
+html[data-travel]::view-transition-group(topic-bg),
+html[data-travel]::view-transition-group(topic-head),
+html[data-travel]::view-transition-group(topic-body) { animation: none; }
+html[data-travel]::view-transition-old(topic-bg),
+html[data-travel]::view-transition-new(topic-bg),
+html[data-travel]::view-transition-old(topic-head),
+html[data-travel]::view-transition-new(topic-head),
+html[data-travel]::view-transition-old(topic-body),
+html[data-travel]::view-transition-new(topic-body) { height: auto; mix-blend-mode: normal; }
+
+html[data-travel]::view-transition-old(root),
+html[data-travel]::view-transition-new(root) { animation-duration: 220ms; }
+
+html[data-travel]::view-transition-old(topic-bg) { --dist: 28px; animation: travel-out 380ms var(--ease) both; }
+html[data-travel]::view-transition-new(topic-bg) { --dist: 28px; animation: travel-in 380ms var(--ease) both; }
+html[data-travel]::view-transition-old(topic-body) { --dist: 56px; animation: travel-out 260ms var(--ease) both; }
+html[data-travel]::view-transition-new(topic-body) { --dist: 56px; animation: travel-in 340ms var(--ease) 80ms both; }
+html[data-travel]::view-transition-old(topic-head) { --dist: 90px; animation: travel-out 240ms var(--ease) both; }
+html[data-travel]::view-transition-new(topic-head) { --dist: 90px; animation: travel-in 360ms var(--ease) 40ms both; }
+
+/* Each stage of a topic's story eases in as it scrolls into view. Browsers without scroll-driven animation just show it. */
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(18px); }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+/* The route dot pulses once on arrival, then stays still. */
+@keyframes signal-ping {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-signal) 55%, transparent); }
+  100% { box-shadow: 0 0 0 14px transparent; }
+}
+.signal-ping { animation: signal-ping 900ms ease-out 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* On a phone the floating capture button would sit on top of a page's sticky
+   action bar (review screens). Hide it there; `c` still captures on desktop. */
+@media (max-width: 767px) {
+  body:has([data-sticky-bar]) .capture-fab {
+    display: none;
+  }
+}
