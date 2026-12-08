@@ -14,8 +14,9 @@ npm run build            # runs scripts/generate-seo.mjs first (robots.txt, site
 | Variable | Kind | Purpose |
 | --- | --- | --- |
 | `VITE_FORM_ENDPOINT` | public, build time | Where the form posts. Use `/api/contact`. Empty hides the form and shows only the direct links ("Prefer email? Write to me directly."). |
-| `RESEND_API_KEY` | server secret | API key from resend.com. |
-| `CONTACT_TO` | server secret | The address that receives messages. |
+| `GMAIL_USER`, `GMAIL_APP_PASSWORD` | server secret | Gmail sending (SMTP) with a Google app password. Needs a host that allows outgoing SMTP; not Cloudflare Workers. If set, takes priority over Resend. |
+| `RESEND_API_KEY` | server secret | API key from resend.com (works on every host). |
+| `CONTACT_TO` | server secret | The address that receives messages (defaults to `GMAIL_USER` when using Gmail). |
 | `CONTACT_FROM` | server, optional | Sender. Default `Portfolio <onboarding@resend.dev>` needs no domain, but Resend then delivers only to your own Resend account email. Verify your domain in Resend to use e.g. `contact@your-domain.com`. |
 | `VITE_SITE_URL` | public, build time | Final origin, no trailing slash. Used for canonical, Open Graph URLs, JSON-LD and the sitemap. |
 

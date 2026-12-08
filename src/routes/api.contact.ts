@@ -4,14 +4,16 @@ import { validateContact, type ContactValues } from "@/lib/contact";
 /**
  * Contact form endpoint: POST /api/contact  { name, email, message }
  *
- * Sends the message to you by email through Resend's HTTP API (works on Node and on edge hosts such
- * as Cloudflare, where SMTP is not available). Nothing is stored. Configure with server-side
- * environment variables (never VITE_*, which would expose them to the browser):
+ * Emails the message to you. Nothing is stored. Two providers, chosen by which variables are set
+ * (server-side only, never VITE_*, which would expose them to the browser):
  *
- *   RESEND_API_KEY   required   API key from resend.com
- *   CONTACT_TO       required   address that receives the messages
- *   CONTACT_FROM     optional   default "Portfolio <onboarding@resend.dev>" (works without a domain,
- *                               but Resend then only delivers to your own account email)
+ *  A) Gmail (SMTP, app password). Needs a host that allows outgoing SMTP (Node, VPS, AWS),
+ *     NOT Cloudflare Workers.
+ *       GMAIL_USER, GMAIL_APP_PASSWORD, and optionally CONTACT_TO (default: GMAIL_USER)
+ *  B) Resend (HTTPS API, works on any host including edge).
+ *       RESEND_API_KEY, CONTACT_TO, optionally CONTACT_FROM
+ *
+ * If both are set, Gmail is used.
  */
 
 const MAX_BODY = 8 * 1024;
@@ -81,25 +83,49 @@ export const Route = createFileRoute("/api/contact")({
         const errors = validateContact(values);
         if (Object.keys(errors).length > 0) return json(422, { ok: false, errors });
 
+        const name = clean(values.name);
+        const email = clean(values.email);
+        const subject = `Portfolio enquiry from ${name}`.slice(0, 150);
+        const text = `${values.message.trim()}\n\n— ${name} <${email}>`;
+
+        const gmailUser = process.env["GMAIL_USER"];
+        const gmailPass = process.env["GMAIL_APP_PASSWORD"]?.replace(/\s+/g, "");
+        if (gmailUser && gmailPass) {
+          try {
+            // Loaded only when used, so edge builds that never use Gmail are unaffected.
+            const nodemailer = await import("nodemailer");
+            const transport = nodemailer.createTransport({
+              host: "smtp.gmail.com",
+              port: 465,
+              secure: true,
+              auth: { user: gmailUser, pass: gmailPass },
+              connectionTimeout: 10_000,
+              socketTimeout: 15_000,
+            });
+            await transport.sendMail({
+              from: `"Portfolio contact form" <${gmailUser}>`,
+              to: process.env["CONTACT_TO"] ?? gmailUser,
+              replyTo: `"${name.replace(/"/g, "")}" <${email}>`,
+              subject,
+              text,
+            });
+            return json(200, { ok: true });
+          } catch (err) {
+            console.error("contact: Gmail send failed", err instanceof Error ? err.message : err);
+            return json(502, { ok: false, error: "send_failed" });
+          }
+        }
+
         const apiKey = process.env["RESEND_API_KEY"];
         const to = process.env["CONTACT_TO"];
         if (!apiKey || !to) return json(503, { ok: false, error: "not_configured" });
         const from = process.env["CONTACT_FROM"] ?? "Portfolio <onboarding@resend.dev>";
         const apiUrl = process.env["RESEND_API_URL"] ?? "https://api.resend.com/emails";
-
-        const name = clean(values.name);
-        const email = clean(values.email);
         try {
           const res = await fetch(apiUrl, {
             method: "POST",
             headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
-            body: JSON.stringify({
-              from,
-              to: [to],
-              reply_to: email,
-              subject: `Portfolio enquiry from ${name}`.slice(0, 150),
-              text: `${values.message.trim()}\n\n— ${name} <${email}>`,
-            }),
+            body: JSON.stringify({ from, to: [to], reply_to: email, subject, text }),
           });
           if (!res.ok) {
             console.error("contact: email provider answered", res.status);
