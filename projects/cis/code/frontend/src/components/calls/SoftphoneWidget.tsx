@@ -108,7 +108,7 @@ export function SoftphoneWidget() {
           isOnHold: false,
           twilioConnection: deviceRef.current,
         });
-        toast.success("Mock call started", "Simulated connection — Twilio SDK not used.");
+        toast.success("Mock call started", "Simulated connection, Twilio SDK not used.");
         setOpen(false);
         return;
       }

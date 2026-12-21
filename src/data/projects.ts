@@ -40,7 +40,7 @@ export const projects: Project[] = [
   {
     id: "cis",
     drawing: "DWG-01",
-    title: "Compass — AI Support Intelligence",
+    title: "Compass, AI Support Intelligence",
     description: "Support platform with AI-assisted replies, voice calls and analytics.",
     badge: "Hackathon project",
     role: ROLE,

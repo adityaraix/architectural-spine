@@ -73,7 +73,7 @@ class CallAuditor:
                 "resolution_clarity_score": 0,
                 "closure_score": 0,
                 "_fallback": True,
-                "score_explanations": {"note": "AI unavailable — pending review"},
+                "score_explanations": {"note": "AI unavailable, pending review"},
             }
 
         # Compute team average

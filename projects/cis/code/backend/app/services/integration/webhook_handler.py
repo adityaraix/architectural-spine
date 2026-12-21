@@ -154,7 +154,7 @@ class WebhookHandler:
             "evening": "4pm–7pm",
         }.get(payload.preferred_time or "", "any time")
 
-        subject = f"[Callback Request] {payload.customer_name} — {time_label}"
+        subject = f"[Callback Request] {payload.customer_name}, {time_label}"
         description = (
             f"Phone: {payload.customer_phone}\n"
             f"Preferred time: {time_label}\n"

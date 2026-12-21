@@ -1,5 +1,5 @@
 /**
- * Support Intelligence Widget — v2.0 (Holo Glass)
+ * Support Intelligence Widget, v2.0 (Holo Glass)
  * Embeddable customer support widget.
  *
  * Usage:

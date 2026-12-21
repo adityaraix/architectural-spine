@@ -167,7 +167,7 @@ async def get_stats(
         .group_by(ComplianceFlag.flag_type)
     )
 
-    # Extract scalars once — result cursors are consumed after first call
+    # Extract scalars once, result cursors are consumed after first call
     total_count = total.scalar() or 0
     unresolved_count = unresolved.scalar() or 0
     critical_count = critical.scalar() or 0

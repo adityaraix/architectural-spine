@@ -10,7 +10,7 @@ const COOKIE_MAX_AGE = 31_536_000;
  * The secret IS the bearer credential: the pairing token, the cookie value, and
  * the stored file all hold the same 32-byte hex string. Rotating it therefore
  * invalidates every outstanding cookie with no session store. It is never
- * logged, audited, or written to request data — only printed once to the
+ * logged, audited, or written to request data, only printed once to the
  * server console as a pairing URL fragment.
  */
 export class Auth {
@@ -37,7 +37,7 @@ export class Auth {
         this.secret = s;
         return s;
     }
-    /** Rotate the secret — all existing cookies stop matching immediately. */
+    /** Rotate the secret, all existing cookies stop matching immediately. */
     rotate() {
         this.write();
     }
@@ -77,7 +77,7 @@ export class Auth {
         return undefined;
     }
 }
-/** True only for the genuine loopback socket address — never a client-claimed header. */
+/** True only for the genuine loopback socket address, never a client-claimed header. */
 export function isLoopback(req) {
     const a = req.socket.remoteAddress ?? '';
     return a === '127.0.0.1' || a === '::1' || a === '::ffff:127.0.0.1';

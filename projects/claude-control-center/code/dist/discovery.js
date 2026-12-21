@@ -152,7 +152,7 @@ export class ClaudeDiscovery {
     /**
      * Inspect a single PID. Returns null for non-Claude processes, other users'
      * processes, our own process, and processes that vanish mid-inspection
-     * (every read below can throw ENOENT/ESRCH at any moment — that is normal).
+     * (every read below can throw ENOENT/ESRCH at any moment, that is normal).
      */
     async inspect(pid, now) {
         if (pid === process.pid)

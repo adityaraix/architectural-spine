@@ -1,5 +1,5 @@
 """
-Model Orchestrator — manages multiple AI models with automatic failover.
+Model Orchestrator, manages multiple AI models with automatic failover.
 Loads models from DB, caches them with TTL, and tries them in priority order.
 """
 

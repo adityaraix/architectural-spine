@@ -296,7 +296,7 @@ Provide:
                 )
                 parts.append(
                     f"{ticket_count} ticket(s) were audited this period with an average "
-                    f"quality score of {ticket_score}/100 — {score_label}."
+                    f"quality score of {ticket_score}/100, {score_label}."
                 )
             if call_count > 0:
                 score_label = (
@@ -306,13 +306,13 @@ Provide:
                 )
                 parts.append(
                     f"{call_count} call(s) were reviewed with an average score of "
-                    f"{call_score}/100 — {score_label}."
+                    f"{call_score}/100, {score_label}."
                 )
             if agents_active > 0:
                 parts.append(f"{agents_active} agent(s) were active during this period.")
             if anomalies:
                 parts.append(
-                    f"{len(anomalies)} anomaly/anomalies detected — review the flags below."
+                    f"{len(anomalies)} anomaly/anomalies detected, review the flags below."
                 )
             insights = " ".join(parts)
 

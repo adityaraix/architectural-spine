@@ -334,7 +334,7 @@ export function LeaveApplicationWizard({ open, onOpenChange, onSubmit }: LeaveAp
                           <p className="text-sm">
                             {format(dateRange.from, 'MMM d, yyyy')}
                             {dateRange.to && dateRange.to !== dateRange.from && (
-                              <> — {format(dateRange.to, 'MMM d, yyyy')}</>
+                              <>, {format(dateRange.to, 'MMM d, yyyy')}</>
                             )}
                           </p>
                           <Badge className="mt-2">{calculateLeaveDays} Working Days</Badge>

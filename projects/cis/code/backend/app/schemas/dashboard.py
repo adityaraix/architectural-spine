@@ -1,5 +1,5 @@
 """
-Dashboard schemas — aggregated metrics for management.
+Dashboard schemas, aggregated metrics for management.
 """
 
 from typing import Optional, List, Dict, Any

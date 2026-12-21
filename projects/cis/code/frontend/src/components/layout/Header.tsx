@@ -149,7 +149,7 @@ export function Header({ title }: { title?: string }) {
           </span>
         </div>
 
-        {/* Notifications — alerts summary */}
+        {/* Notifications, alerts summary */}
         <motion.button
           type="button"
           whileHover={{ scale: 1.05 }}

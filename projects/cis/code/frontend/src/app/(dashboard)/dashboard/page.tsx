@@ -234,7 +234,7 @@ export default function DashboardPage() {
               </div>
               <div>
                 <p className="font-mono font-bold text-xl" style={{ color: "var(--text-primary)" }}>
-                  {overview?.avg_call_score?.toFixed(1) ?? "—"}
+                  {overview?.avg_call_score?.toFixed(1) ?? "-"}
                 </p>
                 <p className="text-xs" style={{ color: "var(--text-muted)" }}>Avg Call Score</p>
               </div>
@@ -248,7 +248,7 @@ export default function DashboardPage() {
               </div>
               <div>
                 <p className="font-mono font-bold text-xl" style={{ color: "var(--text-primary)" }}>
-                  {overview?.avg_resolution_hours?.toFixed(1) ?? "—"}h
+                  {overview?.avg_resolution_hours?.toFixed(1) ?? "-"}h
                 </p>
                 <p className="text-xs" style={{ color: "var(--text-muted)" }}>Avg Resolution</p>
               </div>

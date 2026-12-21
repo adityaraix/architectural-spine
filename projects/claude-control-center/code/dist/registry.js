@@ -8,7 +8,7 @@ const PROJECTS_DIR = join(homedir(), '.claude', 'projects');
 const SCAN_MAX_AGE_MS = 7 * 24 * 3600_000;
 const SCAN_MAX_SESSIONS = 20;
 const MAX_RECORDS = 200;
-/** Fields the ingest path accepts — anything else from a hook payload is dropped. */
+/** Fields the ingest path accepts, anything else from a hook payload is dropped. */
 const CONTENT_FIELDS = new Set(['prompt', 'last_assistant_message', 'message', 'tool_input', 'tool_response']);
 function isClaudeExe(exe) {
     if (!exe)
@@ -16,7 +16,7 @@ function isClaudeExe(exe) {
     const base = basename(exe);
     return base === 'claude' || base === 'claude.exe';
 }
-/** Raw starttime field from /proc/<pid>/stat — a stable identity for a PID incarnation. */
+/** Raw starttime field from /proc/<pid>/stat, a stable identity for a PID incarnation. */
 function readStartTicks(pid) {
     try {
         const content = readFileSync(`/proc/${pid}/stat`, 'utf8');
@@ -64,12 +64,12 @@ async function readTranscriptMeta(path) {
                     return { cwd: obj.cwd };
             }
             catch {
-                // partial last line or non-JSON — ignore
+                // partial last line or non-JSON, ignore
             }
         }
     }
     catch {
-        // unreadable — fine
+        // unreadable, fine
     }
     finally {
         await handle?.close();
@@ -77,7 +77,7 @@ async function readTranscriptMeta(path) {
     return { cwd: null };
 }
 /**
- * Session registry — the stable, session_id-keyed view of Claude conversations.
+ * Session registry, the stable, session_id-keyed view of Claude conversations.
  *
  * Fed by (in order of authority):
  *  1. lifecycle hook events (SessionStart/UserPromptSubmit/Stop/SessionEnd/Notification),
@@ -96,7 +96,7 @@ export class SessionRegistry extends EventEmitter {
      * transcript scan. A persisted PID is NEVER trusted as-is: it must still
      * exist, still be a Claude executable, and match the start-ticks captured at
      * bind time (PID reuse); otherwise the binding is dropped, and a live-state
-     * record is downgraded to exited/process_died — the process is provably gone.
+     * record is downgraded to exited/process_died, the process is provably gone.
      */
     async init(statePath) {
         this.statePath = statePath;
@@ -109,7 +109,7 @@ export class SessionRegistry extends EventEmitter {
             }
         }
         catch {
-            // No file yet or unreadable — start fresh.
+            // No file yet or unreadable, start fresh.
         }
         this.on('change', () => this.scheduleSave());
         await this.scanTranscripts();
@@ -153,7 +153,7 @@ export class SessionRegistry extends EventEmitter {
         }, 1500);
         this.saveTimer.unref();
     }
-    /** Atomic synchronous save — also called from the shutdown path. */
+    /** Atomic synchronous save, also called from the shutdown path. */
     saveNow() {
         if (!this.statePath)
             return;
@@ -197,7 +197,7 @@ export class SessionRegistry extends EventEmitter {
         this.bindPid(record, event.ancestors);
         switch (event.hook_event_name) {
             case 'SessionStart':
-                // Fires at startup/resume/clear — Claude is at its prompt awaiting input.
+                // Fires at startup/resume/clear, Claude is at its prompt awaiting input.
                 this.setState(record, 'idle', `SessionStart:${event.source ?? '?'}`, now);
                 record.endedAt = null;
                 record.endReason = null;
@@ -260,7 +260,7 @@ export class SessionRegistry extends EventEmitter {
         const record = this.getOrCreate(sessionId, now);
         record.lastActivityAt = now;
         if (phase === 'pending' || phase === 'expired') {
-            // expired = the dialog fell through to the terminal — still waiting there.
+            // expired = the dialog fell through to the terminal, still waiting there.
             this.setState(record, 'waiting_question', `question:${phase}`, now);
         }
         else {
@@ -276,7 +276,7 @@ export class SessionRegistry extends EventEmitter {
         const record = this.getOrCreate(sessionId, now);
         record.lastActivityAt = now;
         if (phase === 'pending' || phase === 'expired') {
-            // expired = the prompt fell through to the terminal — still waiting there.
+            // expired = the prompt fell through to the terminal, still waiting there.
             this.setState(record, 'waiting_permission', `permission:${phase}`, now);
         }
         else {
@@ -297,7 +297,7 @@ export class SessionRegistry extends EventEmitter {
             if (record.pid === null)
                 continue;
             if (!livePids.has(record.pid)) {
-                // Double-check directly — the snapshot could momentarily lag.
+                // Double-check directly, the snapshot could momentarily lag.
                 if (!existsSync(`/proc/${record.pid}`)) {
                     const now = Date.now();
                     this.setState(record, 'exited', 'process_watcher', now);
@@ -318,7 +318,7 @@ export class SessionRegistry extends EventEmitter {
             }
         }
         // Reconcile: an "exited" record whose id appears in a live `--resume` argv
-        // was resumed outside CCC (e.g. while the server was down) — bind it so the
+        // was resumed outside CCC (e.g. while the server was down), bind it so the
         // dashboard tells the truth and the fork guard sees a live PID.
         for (const record of this.records.values()) {
             if (record.pid !== null || record.state !== 'exited')

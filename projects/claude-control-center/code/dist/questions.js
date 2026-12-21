@@ -36,7 +36,7 @@ export function parseQuestions(toolInput) {
 /**
  * Pending AskUserQuestion requests. Same safety model as PermissionManager:
  * requests start pending; only an explicit answer resolves them; expiry means
- * "no opinion" and the terminal dialog appears — an answer is never invented.
+ * "no opinion" and the terminal dialog appears, an answer is never invented.
  */
 export class QuestionManager extends EventEmitter {
     auditPath;

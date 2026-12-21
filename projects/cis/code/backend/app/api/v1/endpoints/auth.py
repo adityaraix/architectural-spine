@@ -1,5 +1,5 @@
 """
-Authentication endpoints — login, register, refresh token.
+Authentication endpoints, login, register, refresh token.
 """
 
 from fastapi import APIRouter, Depends, HTTPException, status

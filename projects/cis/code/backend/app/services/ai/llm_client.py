@@ -1,5 +1,5 @@
 """
-Centralized LLM client — all AI calls go through here.
+Centralized LLM client, all AI calls go through here.
 Routes requests through ModelOrchestrator for multi-model failover support.
 """
 
@@ -195,6 +195,6 @@ async def chat_completion_json(
 
 
 async def get_embedding(text: str) -> List[float]:
-    """Get text embedding — Anthropic does not provide embeddings; returns empty list."""
+    """Get text embedding, Anthropic does not provide embeddings; returns empty list."""
     logger.warning("get_embedding called but Anthropic API does not support embeddings")
     return []

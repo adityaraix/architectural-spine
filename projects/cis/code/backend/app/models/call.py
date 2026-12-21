@@ -1,5 +1,5 @@
 """
-Call model — represents a phone support call with transcription.
+Call model, represents a phone support call with transcription.
 """
 
 from sqlalchemy import Column, String, Text, Float, Integer, ForeignKey, JSON, Enum, Boolean, DateTime

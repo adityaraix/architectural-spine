@@ -1,5 +1,5 @@
 """
-Agent Copilot endpoints — AI-assisted drafting and suggestions.
+Agent Copilot endpoints, AI-assisted drafting and suggestions.
 """
 
 from uuid import UUID

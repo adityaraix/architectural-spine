@@ -1,5 +1,5 @@
 """
-Agent Copilot schemas — draft generation and KB suggestions.
+Agent Copilot schemas, draft generation and KB suggestions.
 """
 
 from typing import Optional, List, Dict, Any

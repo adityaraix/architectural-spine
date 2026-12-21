@@ -16,13 +16,13 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 /* ─── Data ──────────────────────────────────────────────── */
 
 const FEATURES = [
-  { icon: <Brain size={22} />, color: "#6366F1", title: "AI-Powered Quality Auditing", desc: "Claude AI scores every ticket and call across empathy, accuracy, compliance, and resolution — automatically, at scale." },
+  { icon: <Brain size={22} />, color: "#6366F1", title: "AI-Powered Quality Auditing", desc: "Claude AI scores every ticket and call across empathy, accuracy, compliance, and resolution, automatically, at scale." },
   { icon: <Zap size={22} />, color: "#10B981", title: "Smart Ticket Routing", desc: "AI analyzes ticket content, agent workload, and past performance to auto-assign tickets to the best available agent." },
   { icon: <TrendingUp size={22} />, color: "#F59E0B", title: "Churn Risk Detection", desc: "Proactively identify at-risk customers before they leave. AI generates personalized retention playbooks in seconds." },
   { icon: <Clock size={22} />, color: "#38BDF8", title: "SLA Breach Prediction", desc: "Monitor every open ticket's SLA status in real-time. Auto-escalate critical tickets before deadlines are missed." },
   { icon: <Activity size={22} />, color: "#a78bfa", title: "Sentiment & Intent Analysis", desc: "Understand customer emotions and intent across every interaction. Track sentiment trends over time per customer." },
   { icon: <Users size={22} />, color: "#EF4444", title: "Team Performance Insights", desc: "Compare team metrics side-by-side. AI identifies what top teams do differently and generates coaching plans." },
-  { icon: <MessageSquare size={22} />, color: "#10B981", title: "Copilot Draft Assist", desc: "One-click AI draft replies with adjustable tone — empathetic, professional, or concise. Save agents hours daily." },
+  { icon: <MessageSquare size={22} />, color: "#10B981", title: "Copilot Draft Assist", desc: "One-click AI draft replies with adjustable tone, empathetic, professional, or concise. Save agents hours daily." },
   { icon: <Shield size={22} />, color: "#F59E0B", title: "Compliance & PII Monitoring", desc: "Detect regulatory violations and PII exposure automatically across all customer communications." },
   { icon: <BarChart2 size={22} />, color: "#6366F1", title: "Knowledge Gap Detection", desc: "AI finds topics where agents consistently struggle, then auto-drafts KB articles to close those gaps." },
 ];
@@ -36,7 +36,7 @@ const STATS = [
 
 const HOW_IT_WORKS = [
   { step: "01", title: "Ingest Interactions", desc: "Connect your ticketing system and call center. NexaAI ingests every ticket, message, and call recording automatically.", color: "#6366F1" },
-  { step: "02", title: "AI Analysis Engine", desc: "Claude AI audits quality, detects sentiment, flags compliance issues, and identifies patterns — all in real-time.", color: "#10B981" },
+  { step: "02", title: "AI Analysis Engine", desc: "Claude AI audits quality, detects sentiment, flags compliance issues, and identifies patterns, all in real-time.", color: "#10B981" },
   { step: "03", title: "Actionable Intelligence", desc: "Supervisors get dashboards, churn alerts, SLA warnings, and coaching plans. Agents get copilot draft assistance.", color: "#F59E0B" },
   { step: "04", title: "Continuous Improvement", desc: "Track quality trends over time. Auto-generate weekly reports. Close knowledge gaps before customers notice them.", color: "#38BDF8" },
 ];
@@ -368,7 +368,7 @@ function VideoModal({ onClose }: { onClose: () => void }) {
           </div>
           <div className="flex-1 mx-3 rounded-md px-4 py-1.5 text-xs text-center"
             style={{ background: "rgba(0,0,0,0.35)", color: "var(--text-muted)", border: "1px solid var(--border-dim)" }}>
-            app.NexaAI.io/dashboard — Platform Demo
+            app.NexaAI.io/dashboard, Platform Demo
           </div>
           <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-lg"
             style={{ background: "var(--bg-elevated)", color: "var(--text-muted)" }}>
@@ -536,7 +536,7 @@ export default function LandingPage() {
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
           className="text-lg sm:text-xl mt-6 max-w-2xl leading-relaxed" style={{ color: "var(--text-secondary)" }}>
           SigNity NexaAI is an AI-powered support intelligence platform that audits quality,
-          predicts churn, monitors SLA compliance, and coaches agents — all in real-time.
+          predicts churn, monitors SLA compliance, and coaches agents, all in real-time.
         </motion.p>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}
@@ -805,7 +805,7 @@ export default function LandingPage() {
               </div>
             </FadeIn>
 
-            {/* Professional — highlighted */}
+            {/* Professional, highlighted */}
             <FadeIn delay={0.1}>
               <div className="relative flex flex-col h-full rounded-2xl p-[1px]"
                 style={{ background: "linear-gradient(135deg, #6366F1, #a78bfa, #38BDF8)" }}>
@@ -884,7 +884,7 @@ export default function LandingPage() {
                 SigNity Solutions is a global technology services company founded in 2009, headquartered in Mohali, India. With over 15 years of expertise in AI, machine learning, and enterprise software, SigNity has delivered 1000+ projects across 40+ countries.
               </p>
               <p className="text-base leading-relaxed mb-6" style={{ color: "var(--text-secondary)" }}>
-                NexaAI is SigNity&apos;s flagship AI product — born from years of building custom support automation solutions for enterprises.
+                NexaAI is SigNity&apos;s flagship AI product, born from years of building custom support automation solutions for enterprises.
               </p>
               <div className="flex flex-col gap-2 mb-6">
                 {["AI & Machine Learning Solutions", "Enterprise Software Development", "Cloud & DevOps Automation", "Business Process Automation (BPA)", "Custom CRM & Support Tooling"].map((s, i) => (

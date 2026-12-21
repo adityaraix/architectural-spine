@@ -36,7 +36,7 @@ export default function ModelCard({ model, priority }: ModelCardProps) {
       const err = error as { response?: { data?: { detail?: string } }; message?: string };
       const detail = err.response?.data?.detail || err.message;
       const msg = typeof detail === "string" && detail.includes("last active model")
-        ? "Cannot delete — this is the last active model. Add another model first."
+        ? "Cannot delete, this is the last active model. Add another model first."
         : `Delete failed: ${detail}`;
       setDeleteError(msg);
       setTimeout(() => setDeleteError(null), 5000);

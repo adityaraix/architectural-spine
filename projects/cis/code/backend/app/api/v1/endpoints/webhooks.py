@@ -1,10 +1,10 @@
 """
-Public Webhook Ingest Endpoint — Phase 1.
+Public Webhook Ingest Endpoint, Phase 1.
 No JWT auth. Uses X-API-Key header tied to a CompanyIntegration.
 
-POST /api/v1/webhooks/ingest          — create ticket from external system
-POST /api/v1/webhooks/callback        — request a callback
-GET  /api/v1/webhooks/widget-config/{slug} — widget fetches its config
+POST /api/v1/webhooks/ingest, create ticket from external system
+POST /api/v1/webhooks/callback, request a callback
+GET  /api/v1/webhooks/widget-config/{slug}, widget fetches its config
 """
 
 from fastapi import APIRouter, Depends, HTTPException, Header, status
@@ -109,7 +109,7 @@ async def get_widget_config(
     db: AsyncSession = Depends(get_db),
 ):
     """
-    Public endpoint — widget fetches its display configuration by company slug.
+    Public endpoint, widget fetches its display configuration by company slug.
     No auth required (config is non-sensitive appearance data).
     """
     result = await db.execute(

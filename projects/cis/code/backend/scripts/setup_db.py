@@ -1,5 +1,5 @@
 """
-Database setup script — creates the PostgreSQL database and user.
+Database setup script, creates the PostgreSQL database and user.
 Run this before starting the application.
 
 Usage: python -m scripts.setup_db

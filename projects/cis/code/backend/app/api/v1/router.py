@@ -1,5 +1,5 @@
 """
-Central API v1 router — aggregates all endpoint routers.
+Central API v1 router, aggregates all endpoint routers.
 """
 
 from fastapi import APIRouter

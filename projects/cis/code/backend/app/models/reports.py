@@ -1,5 +1,5 @@
 """
-Quality Report model — automated trend reports.
+Quality Report model, automated trend reports.
 """
 
 import enum

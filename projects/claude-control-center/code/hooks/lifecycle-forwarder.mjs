@@ -4,9 +4,9 @@
  * Used for SessionStart, UserPromptSubmit, Stop, SessionEnd, and Notification.
  *
  * Fire-and-forget: POSTs session lifecycle METADATA to the controller and
- * exits 0 no matter what. It prints NOTHING to stdout — Stop/UserPromptSubmit
+ * exits 0 no matter what. It prints NOTHING to stdout, Stop/UserPromptSubmit
  * hook output has semantics (blocking / context injection) we must never
- * trigger — and it never blocks the session for more than ~2.5s.
+ * trigger, and it never blocks the session for more than ~2.5s.
  *
  * Privacy: only whitelisted metadata fields are forwarded. Conversation
  * content (`prompt`, `last_assistant_message`, `message`, tool payloads)
@@ -31,7 +31,7 @@ const WHITELIST = [
   'notification_type',
 ];
 
-/** Walk our own ancestry — one of these PIDs is the Claude session process. */
+/** Walk our own ancestry, one of these PIDs is the Claude session process. */
 function ancestors() {
   const chain = [];
   let pid = process.ppid;
@@ -73,7 +73,7 @@ process.stdin.on('end', async () => {
       signal: AbortSignal.timeout(2500),
     });
   } catch {
-    // Controller down or malformed input — never disturb the session.
+    // Controller down or malformed input, never disturb the session.
   }
   process.exit(0);
 });

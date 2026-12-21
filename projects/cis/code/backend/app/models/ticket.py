@@ -1,5 +1,5 @@
 """
-Ticket model — represents a customer support interaction (email/chat/ticket).
+Ticket model, represents a customer support interaction (email/chat/ticket).
 This is the primary entity audited by the system.
 """
 

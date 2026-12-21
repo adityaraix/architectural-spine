@@ -50,7 +50,7 @@ export default function PlatformSettingsPanel({ initialSettings, onSave, isLoadi
         >
           <Lock size={12} style={{ color: "var(--indigo)" }} />
           <span style={{ color: "var(--text-secondary)" }}>
-            Viewing in read-only mode — only admins can modify settings.
+            Viewing in read-only mode, only admins can modify settings.
           </span>
         </div>
       )}

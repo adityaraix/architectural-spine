@@ -86,7 +86,7 @@ export const Route = createFileRoute("/api/contact")({
         const name = clean(values.name);
         const email = clean(values.email);
         const subject = `[Portfolio] Enquiry from ${name}`.slice(0, 150);
-        const text = `${values.message.trim()}\n\n— ${name} <${email}>`;
+        const text = `${values.message.trim()}\n\n- ${name} <${email}>`;
 
         const gmailUser = process.env["GMAIL_USER"];
         const gmailPass = process.env["GMAIL_APP_PASSWORD"]?.replace(/\s+/g, "");

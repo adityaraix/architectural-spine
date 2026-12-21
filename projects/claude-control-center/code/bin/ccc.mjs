@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Claude Control Center — service/install CLI. Zero runtime dependencies.
+// Claude Control Center, service/install CLI. Zero runtime dependencies.
 // Manages CCC as a systemd --user background service (non-root).
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -62,14 +62,14 @@ function stopBareServer() {
   const pids = (r.stdout || '').split('\n').map((s) => s.trim()).filter(Boolean).filter((p) => p !== String(process.pid));
   let killed = 0;
   for (const p of pids) {
-    // Only real node processes — not shells whose command line matches the pattern.
+    // Only real node processes, not shells whose command line matches the pattern.
     // (Node's /proc/comm is "MainThread", so check the exe, not comm.)
     let exe = '';
     try { exe = readlinkSync(`/proc/${p}/exe`); } catch {}
     if (!/\/node(js)?$/.test(exe)) continue;
     let cg = '';
     try { cg = readFileSync(`/proc/${p}/cgroup`, 'utf8'); } catch {}
-    if (cg.includes(`${SERVICE}.service`)) continue; // managed by our service — leave it
+    if (cg.includes(`${SERVICE}.service`)) continue; // managed by our service, leave it
     try { spawnSync('kill', [p]); killed += 1; } catch {}
   }
   return killed;
@@ -106,7 +106,7 @@ function printPairing() {
   line(`${c.b}Local:${c.x}  http://127.0.0.1:${PORT}/  (this machine, no pairing needed)`);
   const ts = tailscaleIp();
   if (ts) line(`${c.b}Phone:${c.x}  http://${ts}:${PORT}/pair#${secret}`);
-  else warn('no Tailscale interface found — phone pairing needs Tailscale (or set HOST). See README.');
+  else warn('no Tailscale interface found, phone pairing needs Tailscale (or set HOST). See README.');
 }
 
 // ---------- hooks (opt-in, backed up) ----------
@@ -167,15 +167,15 @@ function writeHooks(remove) {
 
 // ---------- commands ----------
 function doctor() {
-  line(`${c.b}Claude Control Center — doctor${c.x}`);
+  line(`${c.b}Claude Control Center, doctor${c.x}`);
   const nodeMajor = Number(process.versions.node.split('.')[0]);
   (nodeMajor >= 20 ? ok : bad)(`node ${process.versions.node} (need ≥20)`);
   const cl = detectClaude();
-  cl ? ok(`claude CLI: ${cl}`) : warn('claude CLI not found on PATH — Resume disabled; owned sessions still work (SDK-bundled). Set CCC_CLAUDE_BIN or install Claude Code.');
+  cl ? ok(`claude CLI: ${cl}`) : warn('claude CLI not found on PATH, Resume disabled; owned sessions still work (SDK-bundled). Set CCC_CLAUDE_BIN or install Claude Code.');
   (existsSync(SERVER_JS) ? ok : bad)(`server: ${SERVER_JS}`);
   ok(`data dir: ${DATA_DIR}${existsSync(SECRET_PATH) ? ' (paired secret present)' : ' (no secret yet)'}`);
   const unit = existsSync(UNIT_PATH);
-  unit ? ok(`unit installed: ${UNIT_PATH}`) : warn('service not installed — run `ccc install`');
+  unit ? ok(`unit installed: ${UNIT_PATH}`) : warn('service not installed, run `ccc install`');
   if (unit) line(`  state: ${sc(['is-active', SERVICE]).stdout.trim()} / enabled=${sc(['is-enabled', SERVICE]).stdout.trim()}`);
   (health() ? ok : warn)(`http://127.0.0.1:${PORT}/api/health ${health() ? 'reachable' : 'not responding'}`);
   const h = hooksInstalled();
@@ -188,7 +188,7 @@ async function install(args) {
   if (nodeMajor < 20) { bad(`node ${process.versions.node} is too old (need ≥20)`); process.exit(1); }
   if (!existsSync(SERVER_JS)) { bad(`built server not found at ${SERVER_JS}. Run \`npm run build\` in the app dir.`); process.exit(1); }
   const cl = detectClaude();
-  cl ? ok(`Claude Code found: ${cl}`) : warn('Claude Code CLI not found — install it or set CCC_CLAUDE_BIN (owned sessions still work; Resume disabled).');
+  cl ? ok(`Claude Code found: ${cl}`) : warn('Claude Code CLI not found, install it or set CCC_CLAUDE_BIN (owned sessions still work; Resume disabled).');
 
   mkdirSync(DATA_DIR, { recursive: true });
   // If a prior service instance is running, stop it cleanly first (so its
@@ -213,7 +213,7 @@ async function install(args) {
   ok('service enabled and started');
 
   if (await waitHealth(10000)) ok(`healthy on http://127.0.0.1:${PORT}`);
-  else { warn('service did not report healthy within 10s — check `ccc logs`'); }
+  else { warn('service did not report healthy within 10s, check `ccc logs`'); }
 
   // hooks (opt-in)
   const wantHooks = args.includes('--hooks') ? true : args.includes('--no-hooks') ? false : null;
@@ -247,9 +247,9 @@ async function uninstall(args) {
   sc(['reset-failed', SERVICE]);
   ok('service removed');
   if (args.includes('--hooks')) { const b = writeHooks(true); ok(`removed CCC hooks from settings.json${b ? ` (backup: ${b})` : ''}`); }
-  else line(`  ${c.d}(Claude hooks left untouched — remove with \`ccc hooks remove\`)${c.x}`);
+  else line(`  ${c.d}(Claude hooks left untouched, remove with \`ccc hooks remove\`)${c.x}`);
   if (args.includes('--purge')) { rmSync(DATA_DIR, { recursive: true, force: true }); ok(`purged data dir ${DATA_DIR}`); }
-  else line(`  ${c.d}(User data kept at ${DATA_DIR} — delete with --purge)${c.x}`);
+  else line(`  ${c.d}(User data kept at ${DATA_DIR}, delete with --purge)${c.x}`);
 }
 
 function hooks(args) {
@@ -260,11 +260,11 @@ function hooks(args) {
 }
 
 function status() {
-  if (!existsSync(UNIT_PATH)) { warn('not installed — run `ccc install`'); return; }
+  if (!existsSync(UNIT_PATH)) { warn('not installed, run `ccc install`'); return; }
   scRun(['status', '--no-pager', SERVICE]);
 }
 
-const HELP = `${c.b}ccc${c.x} — Claude Control Center service manager
+const HELP = `${c.b}ccc${c.x}, Claude Control Center service manager
 
   ccc install [--hooks|--no-hooks] [--purge]   install & start the background service
   ccc start | stop | restart                   control the service

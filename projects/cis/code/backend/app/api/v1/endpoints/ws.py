@@ -1,5 +1,5 @@
 """
-WebSocket endpoint — Phase 3: Real-time chat.
+WebSocket endpoint, Phase 3: Real-time chat.
 
 ws://host/api/v1/ws/chat/{ticket_id}?token={jwt_token}
 
@@ -153,7 +153,7 @@ async def websocket_chat(
                     )
                     db.add(new_msg)
                     await db.commit()
-                    # Must refresh after commit — SQLAlchemy expires all attributes
+                    # Must refresh after commit, SQLAlchemy expires all attributes
                     # on commit, and accessing them in async context without refresh
                     # raises MissingGreenlet error.
                     await db.refresh(new_msg)

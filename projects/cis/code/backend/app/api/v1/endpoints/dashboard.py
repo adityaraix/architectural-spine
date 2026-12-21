@@ -1,5 +1,5 @@
 """
-Management Dashboard endpoints — aggregated metrics and insights.
+Management Dashboard endpoints, aggregated metrics and insights.
 """
 
 from typing import Optional, List, Dict, Any
@@ -134,7 +134,7 @@ Provide:
         diff = team_avg - company_avg
         insights = {
             "team_performance_level": "good" if diff >= 0 else "needs_improvement",
-            "key_strengths": ["Data collected — AI insights unavailable"],
+            "key_strengths": ["Data collected, AI insights unavailable"],
             "improvement_areas": ["AI model not reachable at this time"],
             "coaching_recommendations": ["Retry once the LLM service is available"],
         }

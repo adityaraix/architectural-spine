@@ -53,7 +53,7 @@ You are building a **production-grade personal portfolio website for Aditya Rai,
 
 This is NOT a generic portfolio template.
 
-This should feel like a **premium software product disguised as a portfolio**—minimal, technical, editorial, architectural, highly intentional, and engineered with the same care as the products being showcased.
+This should feel like a **premium software product disguised as a portfolio**-minimal, technical, editorial, architectural, highly intentional, and engineered with the same care as the products being showcased.
 
 The portfolio itself should demonstrate engineering quality through its architecture, interactions, animation system, responsiveness, accessibility, performance, and visual restraint.
 
@@ -225,7 +225,7 @@ The engineering work must remain the hero.
 
 Follow these five rules throughout the entire implementation.
 
-## Rule 1 — Every animation serves a purpose
+## Rule 1, Every animation serves a purpose
 
 No decorative motion.
 
@@ -240,7 +240,7 @@ Animation should communicate:
 
 If you cannot explain why an element moves, don't animate it.
 
-## Rule 2 — Minimalism = Premium
+## Rule 2, Minimalism = Premium
 
 Use:
 
@@ -253,7 +253,7 @@ Use:
 
 Fewer elements, executed extremely well.
 
-## Rule 3 — Dark + Light parity
+## Rule 3, Dark + Light parity
 
 Dark and light mode should be the same design system.
 
@@ -261,7 +261,7 @@ Do not redesign the page for either mode.
 
 Only the colors should invert.
 
-## Rule 4 — Content over decoration
+## Rule 4, Content over decoration
 
 This is a software engineer portfolio.
 
@@ -269,7 +269,7 @@ Projects prove capability.
 
 Do not replace project evidence with generic diagrams or skills walls.
 
-## Rule 5 — Performance is part of design
+## Rule 5, Performance is part of design
 
 The website must feel fast.
 
@@ -290,7 +290,7 @@ Target:
 
 The design is strictly monochromatic.
 
-## DARK MODE — PRIMARY
+## DARK MODE, PRIMARY
 
 ```text
 Background:       #000000
@@ -685,7 +685,7 @@ Button gap:                    16px
 
 ---
 
-# 14. ARCHITECTURAL SCROLL LINE — CORE SYSTEM
+# 14. ARCHITECTURAL SCROLL LINE, CORE SYSTEM
 
 This is the most important visual/animation component.
 
@@ -1287,7 +1287,7 @@ in reverse chronological order.
 Each role:
 
 ```text
-COMPANY NAME                YEAR — YEAR
+COMPANY NAME                YEAR, YEAR
 
 Role Title
 
@@ -1484,7 +1484,7 @@ Supporting copy:
 
 ```text
 Whether it's a product idea, internal tool, AI workflow,
-automation system, or web application—let's turn it into something real.
+automation system, or web application-let's turn it into something real.
 ```
 
 Primary CTA:
@@ -1852,7 +1852,7 @@ Suggested metadata structure:
 
 ```text
 Title:
-Aditya Rai — Software Engineer
+Aditya Rai, Software Engineer
 
 Description:
 Full-stack engineer specializing in AI systems,
@@ -2489,7 +2489,7 @@ Do not delay meaningful content behind animation.
 
 The visitor should see the portfolio immediately.
 
-The line animation is enhancement—not a content dependency.
+The line animation is enhancement-not a content dependency.
 
 ---
 
@@ -2592,7 +2592,7 @@ After deployment:
 
 Build in phases.
 
-## Phase 1 — Foundation
+## Phase 1, Foundation
 
 First create:
 
@@ -2608,7 +2608,7 @@ Do NOT start with complex animation.
 
 Make the static architecture excellent first.
 
-## Phase 2 — Animation & Polish
+## Phase 2, Animation & Polish
 
 Then implement:
 
@@ -2619,7 +2619,7 @@ Then implement:
 * button interactions
 * navigation state indicators
 
-## Phase 3 — Optimization & QA
+## Phase 3, Optimization & QA
 
 Then:
 
@@ -2630,7 +2630,7 @@ Then:
 * reduced-motion testing
 * animation performance testing
 
-## Phase 4 — Deployment
+## Phase 4, Deployment
 
 Finally:
 
@@ -2902,7 +2902,7 @@ Do not produce a generic interpretation of this brief.
 
 Treat this prompt as the **single source of truth for the visual and technical direction**.
 
-Build the actual working site—not merely a visual mockup.
+Build the actual working site-not merely a visual mockup.
 
 The result should be production-quality, responsive, accessible, performant, and maintainable.
 
@@ -2910,7 +2910,7 @@ Start with the complete static architecture and content structure, then layer in
 
 The final product should communicate:
 
-**Aditya Rai — Software Engineer**
+**Aditya Rai, Software Engineer**
 
 **I build digital products from idea to production.**
 
@@ -2920,7 +2920,7 @@ And the portfolio itself should prove that statement through its execution.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Prefer working locally? You need Node.js and npm, [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
 git clone <this-repository-url>

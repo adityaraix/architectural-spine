@@ -1,5 +1,5 @@
 """
-Alert models — Churn Risk, SLA Breach, Customer Insight.
+Alert models, Churn Risk, SLA Breach, Customer Insight.
 """
 
 import enum

@@ -233,7 +233,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "compass",
-    title: "Compass — AI Support Intelligence",
+    title: "Compass, AI Support Intelligence",
     badge: "Hackathon project",
     summary:
       "A support platform built for a hackathon: tickets, calls and live chat, with LLM-backed analysis and reply drafting on top.",

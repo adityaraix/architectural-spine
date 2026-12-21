@@ -3,7 +3,7 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 
 interface RevealProps {
   children: ReactNode;
-  /** Stagger index — 80ms per step. */
+  /** Stagger index, 80ms per step. */
   delayIndex?: number;
   step?: number;
   axis?: "x" | "y";

@@ -2,12 +2,12 @@
 Admin: Company Integration CRUD.
 Manage integrations, generate API keys, view stats.
 
-GET    /admin/integrations           — list all
-POST   /admin/integrations           — create (returns API key once)
-GET    /admin/integrations/{id}      — get one
-PUT    /admin/integrations/{id}      — update
-DELETE /admin/integrations/{id}      — deactivate
-POST   /admin/integrations/{id}/regenerate-key — rotate API key
+GET    /admin/integrations, list all
+POST   /admin/integrations, create (returns API key once)
+GET    /admin/integrations/{id}, get one
+PUT    /admin/integrations/{id}, update
+DELETE /admin/integrations/{id}, deactivate
+POST   /admin/integrations/{id}/regenerate-key, rotate API key
 """
 
 from uuid import UUID

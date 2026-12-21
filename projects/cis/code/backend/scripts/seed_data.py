@@ -1,5 +1,5 @@
 """
-Database seed script — populates dev database with comprehensive sample data.
+Database seed script, populates dev database with comprehensive sample data.
 Run: python -m scripts.seed_data
 """
 
@@ -172,31 +172,31 @@ async def seed():
         # 5. TICKET MESSAGES
         # ============================================================
         messages_data = [
-            # Ticket 0 — password reset (4 messages)
+            # Ticket 0, password reset (4 messages)
             (tickets[0].id, "customer", customers[0].full_name, "Hi, I've been trying to log into my account for the past 2 hours. I reset my password using the forgot password link but it still says invalid credentials. This is very frustrating as I have urgent work to complete."),
             (tickets[0].id, "agent", agent1.full_name, "Hello John, thank you for reaching out. I understand how frustrating this must be. Let me look into your account right away. It appears the password reset may not have fully propagated. Let me manually reset it for you."),
             (tickets[0].id, "customer", customers[0].full_name, "I've already tried resetting it 3 times! This is the third time I'm contacting support about login issues this month. Your system is clearly broken."),
             (tickets[0].id, "agent", agent1.full_name, "I sincerely apologize for the repeated inconvenience. I've escalated this to our technical team. In the meantime, I've generated a temporary access link valid for 24 hours. You should receive it at your email within 5 minutes."),
-            # Ticket 1 — refund (3 messages)
+            # Ticket 1, refund (3 messages)
             (tickets[1].id, "customer", customers[1].full_name, "I cancelled my premium subscription on January 5th but I was still charged $49.99 on February 1st. I want a full refund immediately."),
             (tickets[1].id, "agent", agent1.full_name, "Hi Jane, I can see the charge. I'll issue a refund of $49.99 to your card ending in 4242. You should see it in 3-5 business days."),
             (tickets[1].id, "customer", customers[1].full_name, "Thank you, that was quick. I appreciate the help."),
-            # Ticket 2 — API rate limiting (2 messages)
+            # Ticket 2, API rate limiting (2 messages)
             (tickets[2].id, "customer", customers[2].full_name, "We're on the enterprise plan with a 10,000 RPM limit, but we're getting 429 errors at around 5,000 RPM. This is causing production outages."),
             (tickets[2].id, "agent", agent2.full_name, "I can see your enterprise account should have 10,000 RPM. There might be a misconfiguration. I'm escalating this to infrastructure with P1 priority."),
-            # Ticket 3 — mobile crash (1 message)
+            # Ticket 3, mobile crash (1 message)
             (tickets[3].id, "customer", customers[3].full_name, "Your iOS app crashes immediately on the login screen. I've tried reinstalling and restarting my phone. Nothing works. I need to access my account urgently."),
-            # Ticket 4 — invoice (3 messages)
+            # Ticket 4, invoice (3 messages)
             (tickets[4].id, "customer", customers[4].full_name, "Our Q1 invoice shows $2,400 but our contract says $1,800/quarter. Please correct this immediately."),
             (tickets[4].id, "agent", agent3.full_name, "Hi Charlie, I've reviewed your account. It looks like you were charged for 3 additional users added in February. I'll send you the detailed breakdown."),
             (tickets[4].id, "customer", customers[4].full_name, "Okay, I need to check with our IT team about those additional users. I'll get back to you."),
-            # Ticket 5 — feature request (2 messages)
+            # Ticket 5, feature request (2 messages)
             (tickets[5].id, "customer", customers[5].full_name, "Would love to have dark mode in the dashboard. My eyes hurt after long shifts."),
             (tickets[5].id, "agent", agent1.full_name, "Great suggestion Diana! I've forwarded this to our product team. Dark mode is actually on our Q2 roadmap. Thanks for the feedback!"),
-            # Ticket 6 — data export (2 messages)
+            # Ticket 6, data export (2 messages)
             (tickets[6].id, "customer", customers[6].full_name, "I've been trying to export my data for 3 days now. It always times out. I need this data for a compliance audit."),
             (tickets[6].id, "agent", agent2.full_name, "I understand the urgency. For large exports, try breaking it into monthly chunks. I'm also looking into increasing the timeout for your account."),
-            # Ticket 7 — SSO broken (3 messages)
+            # Ticket 7, SSO broken (3 messages)
             (tickets[7].id, "customer", customers[7].full_name, "SSO is completely broken after your update. 200+ employees cannot access the platform. This is a P0 for us."),
             (tickets[7].id, "agent", agent2.full_name, "I'm extremely sorry for the disruption. I've immediately escalated to our engineering team. We're rolling back the SSO changes now. ETA 30 minutes."),
             (tickets[7].id, "customer", customers[7].full_name, "30 minutes is too long. We're losing thousands of dollars per hour. I need to speak with your VP of Engineering."),
@@ -260,7 +260,7 @@ async def seed():
                     "empathy_score": {"score": 45, "reason": "Lacked acknowledgment of customer frustration about being wrongly charged", "evidence": "Hi, I can process your refund."},
                     "greeting_score": {"score": 50, "reason": "Minimal greeting without personalization", "evidence": "Hi, I can process your refund."},
                     "key_strengths": ["Quick resolution", "Accurate refund processing"],
-                    "key_improvements": ["Open with empathy — acknowledge the inconvenience of being wrongly charged", "Confirm the cancellation was processed to prevent future charges"],
+                    "key_improvements": ["Open with empathy, acknowledge the inconvenience of being wrongly charged", "Confirm the cancellation was processed to prevent future charges"],
                 }),
             TicketAuditScore(
                 ticket_id=tickets[2].id, agent_id=agent2.id, overall_score=85,
@@ -424,7 +424,7 @@ async def seed():
             CoachingNote(
                 agent_id=agent1.id, ticket_id=tickets[1].id,
                 category=CoachingCategory.EMPATHY, title="Improve empathy in billing disputes",
-                coaching_text="When handling refund requests, always acknowledge the inconvenience first before jumping to the solution. The customer was charged incorrectly — that deserves recognition.",
+                coaching_text="When handling refund requests, always acknowledge the inconvenience first before jumping to the solution. The customer was charged incorrectly, that deserves recognition.",
                 strengths=["Quick resolution", "Accurate refund amount"],
                 improvements=["Open with empathy", "Confirm cancellation to prevent recurrence"],
                 suggested_actions=["Practice the HEARD technique: Hear, Empathize, Apologize, Resolve, Diagnose"],
@@ -602,12 +602,12 @@ async def seed():
             ChurnAlert(
                 customer_id=customers[2].id, risk_score=0.82, risk_level=RiskLevel.CRITICAL,
                 status=AlertStatus.ACTIVE,
-                risk_factors=["3 escalated tickets in 30 days", "Production outage reported", "Enterprise plan — high revenue risk"],
+                risk_factors=["3 escalated tickets in 30 days", "Production outage reported", "Enterprise plan, high revenue risk"],
                 retention_playbook="1) Assign dedicated account manager. 2) Schedule call with VP of Engineering. 3) Offer SLA credit for downtime. 4) Provide private Slack channel for direct support."),
             ChurnAlert(
                 customer_id=customers[6].id, risk_score=0.65, risk_level=RiskLevel.HIGH,
                 status=AlertStatus.ACTIVE,
-                risk_factors=["Expressed intent to cancel", "Unresolved export issue for 3+ days", "Low engagement — free tier"],
+                risk_factors=["Expressed intent to cancel", "Unresolved export issue for 3+ days", "Low engagement, free tier"],
                 retention_playbook="1) Prioritize export bug fix. 2) Offer 20% discount on paid plan. 3) Schedule product demo for premium features."),
             ChurnAlert(
                 customer_id=customers[0].id, risk_score=0.45, risk_level=RiskLevel.MEDIUM,
@@ -653,14 +653,14 @@ async def seed():
                 unresolved_issues=["Rate limiter misconfiguration", "API stability"],
                 sentiment_trend="declining", risk_level=RiskLevel.CRITICAL,
                 recommended_actions=["Escalate to infrastructure team", "Assign dedicated solutions engineer", "Weekly sync with customer's CTO"],
-                ai_summary="Bob Wilson's enterprise account has had 12 interactions, most related to API performance. Two production outages caused by platform issues. Critical churn risk — needs immediate executive attention."),
+                ai_summary="Bob Wilson's enterprise account has had 12 interactions, most related to API performance. Two production outages caused by platform issues. Critical churn risk, needs immediate executive attention."),
             CustomerInsight(
                 customer_id=customers[5].id, total_interactions=3,
                 recurring_themes=["feature requests", "UI feedback"],
                 unresolved_issues=[],
                 sentiment_trend="improving", risk_level=RiskLevel.LOW,
                 recommended_actions=["Include in beta program for new features", "Send product roadmap updates"],
-                ai_summary="Diana Prince is an engaged premium customer who provides constructive feedback. Low risk — sentiment is improving. Good candidate for beta testing program."),
+                ai_summary="Diana Prince is an engaged premium customer who provides constructive feedback. Low risk, sentiment is improving. Good candidate for beta testing program."),
         ]
         db.add_all(insights)
 

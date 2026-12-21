@@ -1,5 +1,5 @@
 """
-AI Model Configuration — manages LLM provider settings.
+AI Model Configuration, manages LLM provider settings.
 Admins manage models via settings page. Loaded at runtime by ModelOrchestrator.
 """
 

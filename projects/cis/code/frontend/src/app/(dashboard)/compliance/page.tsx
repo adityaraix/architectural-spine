@@ -262,7 +262,7 @@ export default function CompliancePage() {
             <Shield size={18} style={{ color: "var(--indigo)" }} />
           </div>
           <div>
-            <p className="font-bold text-sm" style={{ color: "var(--text-primary)" }}>PII Detection Shield — Active</p>
+            <p className="font-bold text-sm" style={{ color: "var(--text-primary)" }}>PII Detection Shield, Active</p>
             <p className="text-xs" style={{ color: "var(--text-muted)" }}>Auto-masking credit cards, SSN, emails in flagged evidence</p>
           </div>
         </div>

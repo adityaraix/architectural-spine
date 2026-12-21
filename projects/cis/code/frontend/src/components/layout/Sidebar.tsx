@@ -203,7 +203,7 @@ export function Sidebar() {
                     </motion.div>
                   </Link>
 
-                  {/* Tooltip — only when collapsed */}
+                  {/* Tooltip, only when collapsed */}
                   {sidebarCollapsed && (
                     <div className="sidebar-tooltip">
                       {label}

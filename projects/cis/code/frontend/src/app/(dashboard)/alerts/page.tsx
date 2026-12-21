@@ -166,7 +166,7 @@ export default function AlertsPage() {
             />
             <div>
               <p className="font-mono font-bold text-2xl" style={{ color: "var(--text-primary)" }}>
-                {summaryLoading ? "—" : card.v ?? 0}
+                {summaryLoading ? "-" : card.v ?? 0}
               </p>
               <p className="text-xs" style={{ color: "var(--text-muted)" }}>
                 {card.label}
@@ -411,7 +411,7 @@ export default function AlertsPage() {
                         {row.customer_id} · {row.total_interactions} interactions
                       </p>
                       <p className="text-xs mt-1" style={{ color: "var(--text-secondary)" }}>
-                        Trend: <strong>{row.sentiment_trend ?? "—"}</strong> · Risk:{" "}
+                        Trend: <strong>{row.sentiment_trend ?? "-"}</strong> · Risk:{" "}
                         <strong>{row.risk_level}</strong>
                       </p>
                     </div>
@@ -420,7 +420,7 @@ export default function AlertsPage() {
                     </span>
                   </div>
                   <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-                    {(row.recurring_themes ?? []).slice(0, 2).join(" · ") || "—"}
+                    {(row.recurring_themes ?? []).slice(0, 2).join(" · ") || "-"}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <button

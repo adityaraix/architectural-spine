@@ -1,5 +1,5 @@
 """
-Customer model — the end-user who creates support tickets.
+Customer model, the end-user who creates support tickets.
 """
 
 from sqlalchemy import Column, String, Boolean, Float, Integer, Text, JSON

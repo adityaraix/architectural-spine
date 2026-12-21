@@ -202,7 +202,7 @@ function permCard(p) {
   return `<div class="perm-card${p.origin === 'test' ? ' perm-test' : ''}">
     <div class="perm-head">
       <span class="perm-title">⚠ PERMISSION REQUIRED</span>
-      ${p.origin === 'test' ? '<span class="tag tag-test">TEST — never executed</span>' : ''}
+      ${p.origin === 'test' ? '<span class="tag tag-test">TEST, never executed</span>' : ''}
     </div>
     <div class="perm-project">${esc(p.project ?? 'unknown project')}</div>
     <div class="perm-desc">Claude wants to: <b>${esc(p.description)}</b></div>
@@ -251,7 +251,7 @@ async function decide(id, decision, button) {
       body: JSON.stringify({ id, decision }),
     });
     if (!res.ok) {
-      // Already resolved elsewhere (or expired) — pull the authoritative state
+      // Already resolved elsewhere (or expired), pull the authoritative state
       // so the stale card visibly resolves instead of lingering.
       await refreshLists();
       const err = await res.json().catch(() => ({}));
@@ -315,7 +315,7 @@ function questionBlock(req, q) {
       q.multiSelect ? ' <span class="muted">(multiple allowed)</span>' : ''
     }</div>
     <div class="q-opts">${opts}</div>
-    <input class="q-custom" type="text" placeholder="Other — type your own answer"
+    <input class="q-custom" type="text" placeholder="Other, type your own answer"
       data-req="${esc(req.id)}" data-q="${esc(q.question)}" value="${esc(ui.custom[q.question] || '')}" />
   </div>`;
 }
@@ -326,7 +326,7 @@ function questionCard(req) {
     return `<div class="perm-card q-card${req.origin === 'test' ? ' perm-test' : ''}">
       <div class="perm-head">
         <span class="perm-title q-title-line">❓ QUESTION</span>
-        ${req.origin === 'test' ? '<span class="tag tag-test">TEST — never delivered</span>' : ''}
+        ${req.origin === 'test' ? '<span class="tag tag-test">TEST, never delivered</span>' : ''}
       </div>
       <div class="perm-project">${esc(req.project ?? 'unknown project')}</div>
       ${req.questions.map((q) => questionBlock(req, q)).join('')}
@@ -400,7 +400,7 @@ $('pending-questions').addEventListener('click', (e) => {
       if (!res.ok) {
         await refreshLists();
         const err = await res.json().catch(() => ({}));
-        alert(err.error || 'Answer failed — the question may have been resolved elsewhere.');
+        alert(err.error || 'Answer failed, the question may have been resolved elsewhere.');
       }
     }).catch(() => alert('Could not reach the controller.'));
   }
@@ -410,7 +410,7 @@ $('pending-questions').addEventListener('input', (e) => {
   const field = e.target.closest('input.q-custom');
   if (!field) return;
   qState(field.dataset.req).custom[field.dataset.q] = field.value;
-  // Only refresh the submit button state — never rebuild DOM while typing.
+  // Only refresh the submit button state, never rebuild DOM while typing.
   const req = questions.find((r) => r.id === field.dataset.req);
   const btn = document.querySelector(`button.q-submit[data-req="${CSS.escape(field.dataset.req)}"]`);
   if (req && btn) btn.disabled = answersFor(req) === null;
@@ -443,7 +443,7 @@ const SESSION_STATE = {
   stopped:            { label: 'STOPPED',              cls: 'lc-exited' },
 };
 
-/** Unified, display-facing state — folds pending permission/question into the SDK state. */
+/** Unified, display-facing state, folds pending permission/question into the SDK state. */
 function sessionUiState(s) {
   if (s.state === 'exited' || s.state === 'error') {
     return s.exitReason === 'stopped' ? 'stopped' : 'ended';
@@ -460,7 +460,7 @@ function sessionBadge(uiState) {
   return `<span class="lc-badge ${info.cls}">${esc(info.label)}</span>`;
 }
 
-/** Compact card in the Controller Sessions list — click / Open opens the detail drawer. */
+/** Compact card in the Controller Sessions list, click / Open opens the detail drawer. */
 function ownedCard(s) {
   const ui = sessionUiState(s);
   const last = s.output.length ? s.output[s.output.length - 1].text : '';
@@ -481,7 +481,7 @@ function renderOwned() {
   const box = $('owned-list');
   box.innerHTML = ownedSessions.length
     ? ownedSessions.map(ownedCard).join('')
-    : '<div class="muted owned-empty">No controller sessions yet — launch one above.</div>';
+    : '<div class="muted owned-empty">No controller sessions yet, launch one above.</div>';
 }
 
 function applyOwned(payload) {
@@ -503,7 +503,7 @@ function outputHtml(s) {
 function composerHtml(s, ui) {
   if (ui === 'ended' || ui === 'stopped') {
     stoppingId = null;
-    const why = s.exitReason && s.exitReason !== 'stopped' ? ' — ' + esc(s.exitReason) : '';
+    const why = s.exitReason && s.exitReason !== 'stopped' ? ', ' + esc(s.exitReason) : '';
     return `<div class="sd-ended">
       <div class="sd-ended-msg">Session ${ui === 'stopped' ? 'stopped' : 'ended'}${why}.</div>
       <div class="sd-ended-actions">
@@ -555,7 +555,7 @@ function renderSessionDetail() {
   if (openSessionId) return renderOwnedDetail();
 }
 
-/** Read-only detail for a discovered terminal session — no prompting is possible. */
+/** Read-only detail for a discovered terminal session, no prompting is possible. */
 function renderTerminalDetail() {
   const proc = snapshot && snapshot.processes.find((p) => p.pid === openTerminalPid && !p.isChild);
   if (!proc) {
@@ -572,8 +572,8 @@ function renderTerminalDetail() {
   $('sd-title').innerHTML = `${esc(proc.projectName ?? 'terminal session')} <span class="lc-badge ${bcls}">${esc(blabel)}</span>`;
   $('sd-meta').innerHTML = `
     <div class="sd-meta-row"><span class="sd-k">Type</span><span class="sd-v">Terminal session${proc.source === 'vscode' ? ' · VS Code' : ''} (observed)</span></div>
-    <div class="sd-meta-row"><span class="sd-k">Directory</span><span class="sd-v mono">${esc(proc.cwdDisplay ?? proc.cwd ?? '—')}</span></div>
-    <div class="sd-meta-row"><span class="sd-k">Session</span><span class="sd-v mono">${rec ? esc(rec.sessionId) : '—'}</span></div>
+    <div class="sd-meta-row"><span class="sd-k">Directory</span><span class="sd-v mono">${esc(proc.cwdDisplay ?? proc.cwd ?? '-')}</span></div>
+    <div class="sd-meta-row"><span class="sd-k">Session</span><span class="sd-v mono">${rec ? esc(rec.sessionId) : '-'}</span></div>
     <div class="sd-meta-row"><span class="sd-k">PID / State</span><span class="sd-v">${proc.pid} · ${esc(proc.state)}${rec ? ' · ' + esc((LIFECYCLE[rec.state] || {}).label ?? rec.state) : ''}</span></div>
     <div class="sd-meta-row"><span class="sd-k">CPU / Mem</span><span class="sd-v">${proc.cpuPercent}% · ${proc.memoryMb != null ? proc.memoryMb + ' MB' : '–'}</span></div>
     <div class="sd-meta-row"><span class="sd-k">Uptime</span><span class="sd-v">${fmtDuration(Date.now() - proc.startedAt)}</span></div>
@@ -601,7 +601,7 @@ function renderOwnedDetail() {
   $('sd-title').innerHTML = `${esc(s.project)} ${sessionBadge(ui)}`;
   $('sd-meta').innerHTML = `
     <div class="sd-meta-row"><span class="sd-k">Directory</span><span class="sd-v mono">${esc(s.cwd)}</span></div>
-    <div class="sd-meta-row"><span class="sd-k">Session</span><span class="sd-v mono">${s.claudeSessionId ? esc(s.claudeSessionId) : '—'}</span></div>
+    <div class="sd-meta-row"><span class="sd-k">Session</span><span class="sd-v mono">${s.claudeSessionId ? esc(s.claudeSessionId) : '-'}</span></div>
     <div class="sd-meta-row"><span class="sd-k">Last active</span><span class="sd-v">${fmtDuration(Date.now() - s.lastActivityAt)} ago</span></div>`;
 
   const sid = s.claudeSessionId || s.id;
@@ -805,14 +805,14 @@ function applyQues(payload) {
   renderSessionDetail(); // reflect a pending/resolved question inside the open session
 }
 
-/** Authoritative re-fetch — used on tab wake and after a 409, not just SSE. */
+/** Authoritative re-fetch, used on tab wake and after a 409, not just SSE. */
 async function refreshLists() {
   try {
     const [p, q] = await Promise.all([
       fetch('/api/permissions'),
       fetch('/api/questions'),
     ]);
-    // Auth expired/revoked (cookie no longer valid) — send this device to pairing.
+    // Auth expired/revoked (cookie no longer valid), send this device to pairing.
     if (p.status === 401 || q.status === 401) {
       location.href = '/pair';
       return;
@@ -822,7 +822,7 @@ async function refreshLists() {
     const o = await fetch('/api/owned');
     if (o.ok) applyOwned(await o.json());
   } catch {
-    /* controller unreachable — the SSE banner already signals this */
+    /* controller unreachable, the SSE banner already signals this */
   }
 }
 

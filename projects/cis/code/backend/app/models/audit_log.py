@@ -1,5 +1,5 @@
 """
-Audit log — immutable record of all system actions for compliance.
+Audit log, immutable record of all system actions for compliance.
 """
 
 from sqlalchemy import Column, String, Text, JSON

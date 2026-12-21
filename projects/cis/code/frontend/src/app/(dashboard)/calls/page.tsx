@@ -347,7 +347,7 @@ export default function CallsPage() {
         <div className="mb-4 flex items-center gap-2">
           <BarChart2 size={15} style={{ color: "var(--indigo)" }} />
           <h3 className="font-jakarta text-sm font-bold" style={{ color: "var(--text-primary)" }}>
-            Sentiment distribution — tickets (dashboard)
+            Sentiment distribution, tickets (dashboard)
           </h3>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -469,12 +469,12 @@ export default function CallsPage() {
                             {call.customer_name ?? "Unknown"}
                           </p>
                           <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-                            {call.customer_phone ?? "—"}
+                            {call.customer_phone ?? "-"}
                           </p>
                         </div>
                       </td>
                       <td className="text-sm" style={{ color: "var(--text-secondary)" }}>
-                        {call.agent_name ?? "—"}
+                        {call.agent_name ?? "-"}
                       </td>
                       <td>
                         <PipelineStatusBadge status={call.status} />
@@ -504,7 +504,7 @@ export default function CallsPage() {
                               color: SENTIMENT_COLOR[sent] || "var(--text-muted)",
                             }}
                           >
-                            {sent ? sent.replace(/_/g, " ") : "—"}
+                            {sent ? sent.replace(/_/g, " ") : "-"}
                           </span>
                         </div>
                       </td>
@@ -512,7 +512,7 @@ export default function CallsPage() {
                         {score !== undefined && score !== null ? (
                           <ScoreCircle score={score} size={36} strokeWidth={3} animate={false} />
                         ) : (
-                          <span style={{ color: "var(--text-muted)" }}>—</span>
+                          <span style={{ color: "var(--text-muted)" }}>-</span>
                         )}
                       </td>
                       <td className="text-xs" style={{ color: "var(--text-muted)" }}>
@@ -521,7 +521,7 @@ export default function CallsPage() {
                             High
                           </span>
                         ) : (
-                          "—"
+                          "-"
                         )}
                       </td>
                       <td className="text-xs" style={{ color: "var(--text-muted)" }}>

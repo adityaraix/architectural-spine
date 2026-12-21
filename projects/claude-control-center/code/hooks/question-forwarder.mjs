@@ -13,7 +13,7 @@
  *   0, so the normal interactive dialog appears in the terminal.
  *   An answer is NEVER invented.
  *
- * PostToolUse (question was answered — on either surface):
+ * PostToolUse (question was answered, on either surface):
  *   Fire-and-forget notification so stale dashboard cards clear. Prints
  *   nothing (PostToolUse stdout has semantics we must never trigger).
  */

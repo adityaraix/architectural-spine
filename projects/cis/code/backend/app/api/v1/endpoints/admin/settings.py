@@ -1,5 +1,5 @@
 """
-Admin Settings endpoints — manage AI models and platform settings.
+Admin Settings endpoints, manage AI models and platform settings.
 """
 
 from typing import List

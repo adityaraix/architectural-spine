@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-// Deterministic seeded pseudo-random (no Math.random — avoids SSR hydration mismatch)
+// Deterministic seeded pseudo-random (no Math.random, avoids SSR hydration mismatch)
 function seeded(seed: number): number {
   const x = Math.sin(seed * 9301 + 49297) * 233280;
   return x - Math.floor(x);

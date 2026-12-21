@@ -41,7 +41,7 @@ export function getScoreColor(score: number): string {
 }
 
 export function formatDate(dateStr: string): string {
-  if (!dateStr) return "—";
+  if (!dateStr) return "-";
   const d = new Date(dateStr);
   return d.toLocaleDateString("en-IN", {
     day: "2-digit",
@@ -51,7 +51,7 @@ export function formatDate(dateStr: string): string {
 }
 
 export function formatTime(dateStr: string): string {
-  if (!dateStr) return "—";
+  if (!dateStr) return "-";
   const d = new Date(dateStr);
   return d.toLocaleTimeString("en-IN", {
     hour: "2-digit",
@@ -60,7 +60,7 @@ export function formatTime(dateStr: string): string {
 }
 
 export function timeAgo(dateStr: string): string {
-  if (!dateStr) return "—";
+  if (!dateStr) return "-";
   const now = Date.now();
   const then = new Date(dateStr).getTime();
   const diff = now - then;

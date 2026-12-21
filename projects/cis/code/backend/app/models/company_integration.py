@@ -1,5 +1,5 @@
 """
-CompanyIntegration model — represents a company/client that integrates
+CompanyIntegration model, represents a company/client that integrates
 with the platform via webhook, embeddable widget, or WebSocket.
 Each integration has its own API key and configuration.
 """

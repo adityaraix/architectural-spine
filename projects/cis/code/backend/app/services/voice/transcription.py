@@ -1,6 +1,6 @@
 """
-Voice Intelligence — speech-to-text using Groq Whisper (free) or OpenAI Whisper.
-Groq provides a free Whisper API at console.groq.com — set GROQ_API_KEY in .env.
+Voice Intelligence, speech-to-text using Groq Whisper (free) or OpenAI Whisper.
+Groq provides a free Whisper API at console.groq.com, set GROQ_API_KEY in .env.
 Falls back to OpenAI Whisper API if no Groq key is configured.
 """
 
@@ -78,7 +78,7 @@ class TranscriptionService:
         """Transcribe using Groq's free Whisper API (whisper-large-v3-turbo)."""
         from openai import AsyncOpenAI
 
-        # Groq is OpenAI-API-compatible — just swap the base_url
+        # Groq is OpenAI-API-compatible, just swap the base_url
         client = AsyncOpenAI(
             api_key=settings.GROQ_API_KEY,
             base_url="https://api.groq.com/openai/v1",

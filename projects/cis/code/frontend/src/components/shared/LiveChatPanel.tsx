@@ -34,7 +34,7 @@ export function LiveChatPanel({ ticketId, source, assignedAgentName }: { ticketI
   const isWidgetTicket = source === "widget" || source === "webhook" || source === "websocket";
 
   // Derive customer name from the most recent customer message
-  // (first message may have no sender_name if ticket was created via web form — it falls back to the DB
+  // (first message may have no sender_name if ticket was created via web form, it falls back to the DB
   //  customer profile name which may differ from the actual widget user)
   const customerName =
     [...messages].reverse().find(m => m.sender === "customer" && m.sender_name)?.sender_name ||
@@ -338,7 +338,7 @@ export function LiveChatPanel({ ticketId, source, assignedAgentName }: { ticketI
               textAlign: "center", color: "#5a6080", fontSize: 11, paddingTop: 20,
               fontFamily: "'Space Mono', monospace", letterSpacing: 0.3,
             }}>
-              {connected ? "— NO MESSAGES YET —" : "— CONNECT TO START —"}
+              {connected ? "- NO MESSAGES YET -" : "- CONNECT TO START -"}
             </div>
           )}
 

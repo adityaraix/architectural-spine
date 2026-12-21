@@ -57,7 +57,7 @@ engine = create_async_engine(
     pool_recycle=3600,    # Recycle connections after 1 hour
 )
 
-# Session factory — each request gets its own session
+# Session factory, each request gets its own session
 async_session_factory = async_sessionmaker(
     engine,
     class_=AsyncSession,
@@ -71,7 +71,7 @@ class Base(DeclarativeBase):
 
 
 async def get_db() -> AsyncSession:
-    """FastAPI dependency — yields a DB session per request."""
+    """FastAPI dependency, yields a DB session per request."""
     async with async_session_factory() as session:
         try:
             yield session

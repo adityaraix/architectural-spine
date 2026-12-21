@@ -416,7 +416,7 @@ export default function TicketDetailPage() {
           </div>
         </div>
 
-        {/* AI Action strip — compact icon+label buttons */}
+        {/* AI Action strip, compact icon+label buttons */}
         <div className="flex flex-wrap gap-2 mt-3 pt-3" style={{ borderTop: "1px solid var(--border)" }}>
           {[
             {
@@ -464,7 +464,7 @@ export default function TicketDetailPage() {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
-        {/* Left — Conversation */}
+        {/* Left, Conversation */}
         <div className="xl:col-span-2 flex flex-col gap-4">
           {/* Customer Description */}
           <div className="glass-card p-4">
@@ -989,7 +989,7 @@ export default function TicketDetailPage() {
           </div>
         </div>
 
-        {/* Right — Tabbed Sidebar */}
+        {/* Right, Tabbed Sidebar */}
         <div className="flex flex-col gap-4">
           {/* Tab switcher */}
           <div className="glass-card p-1 flex gap-1">
@@ -1018,7 +1018,7 @@ export default function TicketDetailPage() {
               <p className="text-xs font-bold mb-3" style={{ color: "var(--text-muted)" }}>TICKET DETAILS</p>
               {[
                 { label: "Customer", value: ticket.customer_name || "Unknown", icon: <User size={12} /> },
-                { label: "Email",    value: ticket.customer_email || "—",      icon: <MessageSquare size={12} /> },
+                { label: "Email",    value: ticket.customer_email || "-",      icon: <MessageSquare size={12} /> },
                 {
                   label: "Agent",
                   value: assignedAgent?.name || ticket.agent_name || "Unassigned",
@@ -1163,7 +1163,7 @@ export default function TicketDetailPage() {
                 )}
               </div>
 
-              {/* 8 criteria bars — click to expand explanation */}
+              {/* 8 criteria bars, click to expand explanation */}
               <div className="flex flex-col gap-1.5 mb-4">
                 {CRITERIA.map((c, i) => {
                   const expl = audit.score_explanations?.[c.key as keyof typeof audit.score_explanations] as CriterionExplanation | undefined;

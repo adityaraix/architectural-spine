@@ -59,7 +59,7 @@ export default function IntegrationsPage() {
       queryClient.invalidateQueries({ queryKey: ["integrations"] });
       setShowCreate(false);
       setNewKey({ id: res.data.id, key: res.data.api_key });
-      toast.success("Integration created", "API key shown below — save it now, it won't appear again.");
+      toast.success("Integration created", "API key shown below, save it now, it won't appear again.");
     },
     onError: () => toast.error("Failed to create integration", "Please check the form and try again."),
   });
@@ -160,7 +160,7 @@ export default function IntegrationsPage() {
           >
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
               <AlertTriangle size={15} color="var(--amber)" />
-              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--amber)" }}>Save your API key — it won't appear again</span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--amber)" }}>Save your API key, it won't appear again</span>
             </div>
             <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
               <code style={{ flex: 1, fontSize: 13, color: "var(--text-primary)", background: "var(--bg-card)", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--border)", fontFamily: "var(--font-mono)", wordBreak: "break-all" }}>
@@ -230,7 +230,7 @@ export default function IntegrationsPage() {
         </div>
       )}
 
-      {/* Create modal — portaled to body, so no AnimatePresence wrapper needed here */}
+      {/* Create modal, portaled to body, so no AnimatePresence wrapper needed here */}
       {showCreate && (
         <CreateModal
           onClose={() => setShowCreate(false)}
@@ -359,9 +359,9 @@ function IntegrationCard({
                   <CodeBlock code={curlExample} id={`curl-${integration.id}`} onCopy={onCopy} copiedId={copiedKey} lang="bash" />
                   <div style={{ marginTop: 14, padding: "12px 16px", background: "var(--bg-card)", borderRadius: 8, fontSize: 12, color: "var(--text-muted)", lineHeight: 1.7 }}>
                     <strong style={{ color: "var(--text-secondary)" }}>Endpoints:</strong>
-                    <br />POST <code style={{ fontFamily: "var(--font-mono)" }}>/api/v1/webhooks/ingest</code> — create ticket
-                    <br />POST <code style={{ fontFamily: "var(--font-mono)" }}>/api/v1/webhooks/callback</code> — request callback
-                    <br />POST <code style={{ fontFamily: "var(--font-mono)" }}>/api/v1/webhooks/widget-ingest</code> — widget form submit
+                    <br />POST <code style={{ fontFamily: "var(--font-mono)" }}>/api/v1/webhooks/ingest</code>, create ticket
+                    <br />POST <code style={{ fontFamily: "var(--font-mono)" }}>/api/v1/webhooks/callback</code>, request callback
+                    <br />POST <code style={{ fontFamily: "var(--font-mono)" }}>/api/v1/webhooks/widget-ingest</code>, widget form submit
                   </div>
                 </div>
               )}
@@ -530,9 +530,9 @@ function CreateModal({ onClose, onSubmit, loading }: {
           <Field label="Assignment Strategy">
             <select className="nx-input text-sm" value={form.assignment_strategy}
               onChange={(e) => setForm((f) => ({ ...f, assignment_strategy: e.target.value }))}>
-              <option value="least_load">Least Load — agent with fewest open tickets</option>
-              <option value="round_robin">Round Robin — rotate between agents</option>
-              <option value="skill_match">Skill Match — AI-based routing</option>
+              <option value="least_load">Least Load, agent with fewest open tickets</option>
+              <option value="round_robin">Round Robin, rotate between agents</option>
+              <option value="skill_match">Skill Match, AI-based routing</option>
             </select>
           </Field>
 

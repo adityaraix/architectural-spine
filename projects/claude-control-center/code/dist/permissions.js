@@ -62,7 +62,7 @@ export function describeToolCall(toolName, toolInput) {
  *
  * Safety invariants:
  * - every request starts (and stays) "pending" until an explicit decision arrives;
- * - nothing in this class ever executes an action — it only records decisions;
+ * - nothing in this class ever executes an action, it only records decisions;
  * - a request that is never decided becomes "expired", which callers translate
  *   into "no opinion" (Claude falls back to its normal interactive prompt).
  */
@@ -124,9 +124,9 @@ export class PermissionManager extends EventEmitter {
     /**
      * A turn-boundary lifecycle event from a session (UserPromptSubmit, Stop,
      * SessionEnd, SessionStart, idle_prompt) proves no permission prompt is open
-     * in its terminal — so any request of that session that had EXPIRED to the
+     * in its terminal, so any request of that session that had EXPIRED to the
      * terminal has been dealt with there. Transitions are monotonic:
-     * expired → resolved_terminal only. "pending" is never touched — it is owned
+     * expired → resolved_terminal only. "pending" is never touched, it is owned
      * by the live hook long-poll and resolves solely via decide() or expiry.
      * The actual terminal decision (allow/deny) is not observable without an
      * additional hook, so it is recorded honestly as unknown.
@@ -150,7 +150,7 @@ export class PermissionManager extends EventEmitter {
     }
     /**
      * Resolves once the request leaves "pending" (decision or expiry), or after
-     * timeoutMs — in which case the request is expired so stale ALLOW buttons on
+     * timeoutMs, in which case the request is expired so stale ALLOW buttons on
      * the dashboard cannot decide a prompt that already fell back to the terminal.
      */
     async waitForOutcome(id, timeoutMs) {

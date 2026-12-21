@@ -1,5 +1,5 @@
 """
-Alert schemas — Churn Risk, SLA Breach, Customer Insight.
+Alert schemas, Churn Risk, SLA Breach, Customer Insight.
 """
 
 from typing import Optional, List, Dict, Any

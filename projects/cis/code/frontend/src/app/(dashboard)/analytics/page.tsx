@@ -119,7 +119,7 @@ const fadeUp = {
 };
 
 function formatDate(iso: string | undefined): string {
-  if (!iso) return "—";
+  if (!iso) return "-";
   try {
     return new Date(iso).toLocaleString(undefined, {
       dateStyle: "medium",
@@ -131,7 +131,7 @@ function formatDate(iso: string | undefined): string {
 }
 
 function capitalizeWords(s: string): string {
-  if (!s) return "—";
+  if (!s) return "-";
   return s.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
@@ -510,7 +510,7 @@ export default function AnalyticsPage() {
         )}
       </motion.div>
 
-      {/* Call activity — drill-down to /calls */}
+      {/* Call activity, drill-down to /calls */}
       <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.065 }}>
         <div className="glass-card card-accent-top p-5">
           <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
@@ -607,7 +607,7 @@ export default function AnalyticsPage() {
                           </span>
                         </div>
                         <div className="mt-0.5 text-[11px]" style={{ color: "var(--text-secondary)" }}>
-                          {c.customer_name ?? "—"} · {capitalizeWords(c.call_type || "support")}
+                          {c.customer_name ?? "-"} · {capitalizeWords(c.call_type || "support")}
                           {typeof c.audit_score?.overall_score === "number"
                             ? ` · ${c.audit_score.overall_score.toFixed(0)}`
                             : ""}
@@ -861,7 +861,7 @@ export default function AnalyticsPage() {
                 Agent Performance Matrix
               </h2>
               <p style={{ color: "var(--text-muted)", fontSize: 13 }}>
-                Volume × Quality — click any agent to drill down
+                Volume × Quality, click any agent to drill down
               </p>
             </div>
             <Star size={18} style={{ color: "var(--amber)" }} />
@@ -1175,7 +1175,7 @@ export default function AnalyticsPage() {
                       color: "var(--indigo)",
                     }}
                   >
-                    {teamData.team_average != null ? teamData.team_average.toFixed(1) : "—"}
+                    {teamData.team_average != null ? teamData.team_average.toFixed(1) : "-"}
                   </p>
                 </div>
                 <div
@@ -1191,7 +1191,7 @@ export default function AnalyticsPage() {
                       color: "var(--text-secondary)",
                     }}
                   >
-                    {teamData.company_average != null ? teamData.company_average.toFixed(1) : "—"}
+                    {teamData.company_average != null ? teamData.company_average.toFixed(1) : "-"}
                   </p>
                 </div>
               </div>
@@ -1214,7 +1214,7 @@ export default function AnalyticsPage() {
                   }}
                 >
                   {teamData.difference != null && teamData.difference >= 0 ? "+" : ""}
-                  {teamData.difference?.toFixed(1) ?? "—"} vs company
+                  {teamData.difference?.toFixed(1) ?? "-"} vs company
                 </span>
               </div>
 
@@ -1312,7 +1312,7 @@ export default function AnalyticsPage() {
                         fontWeight: 600,
                       }}
                     >
-                      {teamData.top_performer.avg_score?.toFixed(1) ?? "—"}
+                      {teamData.top_performer.avg_score?.toFixed(1) ?? "-"}
                     </span>
                   </div>
                 )}
@@ -1338,7 +1338,7 @@ export default function AnalyticsPage() {
                         fontWeight: 600,
                       }}
                     >
-                      {teamData.bottom_performer.avg_score?.toFixed(1) ?? "—"}
+                      {teamData.bottom_performer.avg_score?.toFixed(1) ?? "-"}
                     </span>
                   </div>
                 )}
@@ -1767,7 +1767,7 @@ export default function AnalyticsPage() {
 
             <p style={{ fontSize: 11, color: "var(--text-muted)" }}>
               Generated: {formatDate(reportData.generated_at)} | Period:{" "}
-              {reportData.period?.start?.slice(0, 10) ?? "—"} → {reportData.period?.end?.slice(0, 10) ?? "—"}
+              {reportData.period?.start?.slice(0, 10) ?? "-"} → {reportData.period?.end?.slice(0, 10) ?? "-"}
             </p>
           </div>
         ) : null}
@@ -1860,13 +1860,13 @@ export default function AnalyticsPage() {
                         <div className="rounded-lg p-2" style={{ background: "var(--bg-elevated)" }}>
                           <p style={{ fontSize: 10, color: "var(--text-muted)" }}>Rank</p>
                           <p style={{ fontFamily: "var(--font-mono)", fontWeight: 600, color: "var(--text-primary)" }}>
-                            {agent.rank ?? "—"}
+                            {agent.rank ?? "-"}
                           </p>
                         </div>
                         <div className="rounded-lg p-2" style={{ background: "var(--bg-elevated)" }}>
                           <p style={{ fontSize: 10, color: "var(--text-muted)" }}>Zone</p>
                           <p style={{ fontSize: 11, color: "var(--text-secondary)" }}>
-                            {q ? QUADRANT_LABELS[q] : "—"}
+                            {q ? QUADRANT_LABELS[q] : "-"}
                           </p>
                         </div>
                       </div>

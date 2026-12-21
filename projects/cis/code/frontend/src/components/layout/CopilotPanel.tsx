@@ -417,7 +417,7 @@ function Section({ title, icon, children }: { title: string; icon: React.ReactNo
 }
 
 function SLATimer() {
-  // Demo SLA countdown — in real app, compute from ticket.sla_deadline
+  // Demo SLA countdown, in real app, compute from ticket.sla_deadline
   const hours = 2;
   const minutes = 34;
   const status = hours < 1 ? "critical" : hours < 4 ? "warning" : "safe";

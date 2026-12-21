@@ -1,5 +1,5 @@
 """
-Call management — live calling (Twilio) + manual upload + AI pipeline.
+Call management, live calling (Twilio) + manual upload + AI pipeline.
 """
 
 from typing import Optional

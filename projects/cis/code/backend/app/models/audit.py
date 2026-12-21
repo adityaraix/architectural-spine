@@ -1,5 +1,5 @@
 """
-Audit models — quality scores for tickets and calls.
+Audit models, quality scores for tickets and calls.
 Every score is explainable with specific evidence references.
 """
 
@@ -32,7 +32,7 @@ class TicketAuditScore(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     resolution_score = Column(Float, nullable=False, default=0)
     closure_score = Column(Float, nullable=False, default=0)
 
-    # Explainability — why each score was given
+    # Explainability, why each score was given
     score_explanations = Column(JSON, nullable=False, default=dict)
     # Example: {"greeting_score": {"score": 80, "reason": "Professional greeting but missed customer name", "evidence": "Hi, how can I help?"}}
 

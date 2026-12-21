@@ -48,7 +48,7 @@ class InputQueue {
  *
  * CCC launches a session through the Agent SDK and owns its stdin, so the phone
  * can send it prompts. Permissions and questions are bridged to the SAME phone
- * card UI via the SDK's `canUseTool` callback — no PermissionRequest hook is
+ * card UI via the SDK's `canUseTool` callback, no PermissionRequest hook is
  * involved (owned sessions load `settingSources: []`, so `canUseTool` is the
  * only permission path and no duplicate cards appear). These sessions are
  * children of the CCC process: they die with it, so nothing is persisted.
@@ -118,7 +118,7 @@ export class OwnedSessionManager extends EventEmitter {
         if (s.state === 'exited' || s.state === 'error' || s.stopping)
             return { ok: false, status: 409, error: 'session has ended' };
         if (this.hasPendingDecision(s)) {
-            return { ok: false, status: 409, error: 'session is waiting on a permission/question — resolve that first' };
+            return { ok: false, status: 409, error: 'session is waiting on a permission/question, resolve that first' };
         }
         if (s.state !== 'idle' || s.inFlight)
             return { ok: false, status: 409, error: 'session is busy' };
@@ -143,7 +143,7 @@ export class OwnedSessionManager extends EventEmitter {
     /**
      * Terminate a session for good (user pressed "Stop session"): close the input
      * stream and abort the current turn. The `consume` loop then ends on its own and
-     * transitions the session to `exited` — that transition is the authoritative
+     * transitions the session to `exited`, that transition is the authoritative
      * signal the dashboard waits for (we never fake an ended state here).
      */
     stop(id, by) {
@@ -151,7 +151,7 @@ export class OwnedSessionManager extends EventEmitter {
         if (!s)
             return { ok: false, status: 404, error: 'unknown owned session' };
         if (s.state === 'exited' || s.state === 'error')
-            return { ok: true }; // already ended — idempotent
+            return { ok: true }; // already ended, idempotent
         s.stopping = true;
         s.exitReason = s.exitReason ?? 'stopped';
         try {
@@ -192,7 +192,7 @@ export class OwnedSessionManager extends EventEmitter {
     /**
      * SDK permission bridge → existing phone card UI. AskUserQuestion becomes a
      * question card (answer returned via updatedInput); every other tool becomes
-     * a permission card (allow/deny). A timeout is a deny — never a silent allow.
+     * a permission card (allow/deny). A timeout is a deny, never a silent allow.
      */
     async bridge(id, toolName, toolInput, signal) {
         const s = this.sessions.get(id);

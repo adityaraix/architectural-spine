@@ -1,5 +1,5 @@
 """
-Knowledge Base model — stores KB articles for agent copilot lookup.
+Knowledge Base model, stores KB articles for agent copilot lookup.
 """
 
 from sqlalchemy import Column, String, Text, Boolean, JSON, Float
@@ -18,7 +18,7 @@ class KnowledgeBaseArticle(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     tags = Column(JSON, default=list)
     is_active = Column(Boolean, default=True)
 
-    # For semantic search — embedding stored as JSON array of floats
+    # For semantic search, embedding stored as JSON array of floats
     embedding = Column(JSON, nullable=True)
 
     # Usage tracking

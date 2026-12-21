@@ -92,7 +92,7 @@ class IntegrationResponse(BaseModel):
     id: str
     company_name: str
     slug: str
-    api_key_prefix: str          # e.g. "sk_live_ab12****" — never return full key
+    api_key_prefix: str          # e.g. "sk_live_ab12****", never return full key
     is_active: bool
     assignment_strategy: str
     widget_theme_color: str
@@ -109,5 +109,5 @@ class IntegrationResponse(BaseModel):
 
 
 class IntegrationWithKeyResponse(IntegrationResponse):
-    """Returned only once at creation — includes the raw API key."""
+    """Returned only once at creation, includes the raw API key."""
     api_key: str                 # shown only at creation time

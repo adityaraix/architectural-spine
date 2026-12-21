@@ -44,11 +44,11 @@
         // Remove the token from the address bar / history regardless of outcome.
         history.replaceState(null, '', '/pair');
         if (res.ok) {
-          el.textContent = 'Paired ✓ — opening dashboard…';
+          el.textContent = 'Paired ✓, opening dashboard…';
           el.className = 'status ok';
           setTimeout(() => (location.href = '/'), 700);
         } else {
-          el.textContent = 'Pairing failed — the token may be stale. Re-open the current pairing URL from the server.';
+          el.textContent = 'Pairing failed, the token may be stale. Re-open the current pairing URL from the server.';
           el.className = 'status err';
         }
       } catch {

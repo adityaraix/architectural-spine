@@ -1,5 +1,5 @@
 """
-Agent Copilot — AI-powered draft generation and smart suggestions.
+Agent Copilot, AI-powered draft generation and smart suggestions.
 Helps agents respond faster with consistent quality.
 """
 

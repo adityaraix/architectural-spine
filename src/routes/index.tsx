@@ -14,7 +14,7 @@ import { socialProfiles } from "@/data/contact";
 import { SITE_URL } from "@/data/site";
 import { pageHead } from "@/lib/seo";
 
-const TITLE = "Aditya Rai — Software Engineer";
+const TITLE = "Aditya Rai, Software Engineer";
 const DESCRIPTION =
   "Software engineer building applications with clean interfaces, solid backends and AI where it helps. Full-stack, FastAPI, Next.js, applied AI and cloud deployment.";
 

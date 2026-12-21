@@ -1,5 +1,5 @@
 """
-Knowledge Gap model — detects missing or outdated KB articles.
+Knowledge Gap model, detects missing or outdated KB articles.
 """
 
 import enum

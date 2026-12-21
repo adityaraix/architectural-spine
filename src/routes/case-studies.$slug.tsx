@@ -16,7 +16,7 @@ export const Route = createFileRoute("/case-studies/$slug")({
   head: ({ loaderData, params }) => {
     const study = loaderData?.study;
     const { meta, links } = pageHead({
-      title: study ? `${study.title}: case study — Aditya Rai` : "Case study — Aditya Rai",
+      title: study ? `${study.title}: case study, Aditya Rai` : "Case study, Aditya Rai",
       description: study?.summary ?? "A project case study by Aditya Rai.",
       path: `/case-studies/${params.slug}`,
       type: "article",

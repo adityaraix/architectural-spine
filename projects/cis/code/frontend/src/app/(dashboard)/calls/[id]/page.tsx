@@ -251,10 +251,10 @@ export default function CallDetailPage() {
             {highRisk && <RiskBadge level="high" size="sm" />}
           </div>
           <h1 className="font-jakarta mt-1 text-lg font-bold" style={{ color: "var(--text-primary)" }}>
-            {call.customer_name ?? "Customer"} — {capitalize(call.call_type || "support")} call
+            {call.customer_name ?? "Customer"}, {capitalize(call.call_type || "support")} call
           </h1>
           <p className="mt-0.5 text-xs" style={{ color: "var(--text-muted)" }}>
-            {call.customer_phone ?? "—"} · {formatDuration(call.duration_seconds || 0)} ·{" "}
+            {call.customer_phone ?? "-"} · {formatDuration(call.duration_seconds || 0)} ·{" "}
             {timeAgo(call.created_at)}
           </p>
         </div>
@@ -502,7 +502,7 @@ export default function CallDetailPage() {
                   const mm = Math.floor(tsec / 60);
                   const ss = Math.floor(tsec % 60);
                   return (
-                    <div key={idx} className="group relative flex-1" title={`${mm}:${ss.toString().padStart(2, "0")} — ${sent}`}>
+                    <div key={idx} className="group relative flex-1" title={`${mm}:${ss.toString().padStart(2, "0")}, ${sent}`}>
                       <motion.div
                         className="w-full rounded-t"
                         style={{ background: c, height: `${Math.max(8, h)}%` }}
@@ -530,7 +530,7 @@ export default function CallDetailPage() {
             {[
               { label: "Customer", value: call.customer_name, icon: <User size={12} /> },
               { label: "Phone", value: call.customer_phone, icon: <Phone size={12} /> },
-              { label: "Agent", value: call.agent_name || "—", icon: <User size={12} /> },
+              { label: "Agent", value: call.agent_name || "-", icon: <User size={12} /> },
               { label: "Type", value: capitalize(call.call_type || "support"), icon: <Phone size={12} /> },
               { label: "Duration", value: formatDuration(call.duration_seconds || 0), icon: <Clock size={12} /> },
               { label: "Date", value: formatDate(call.created_at), icon: <Clock size={12} /> },

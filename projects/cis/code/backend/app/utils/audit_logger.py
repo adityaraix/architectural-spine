@@ -1,5 +1,5 @@
 """
-Audit logging utility — records all significant system actions.
+Audit logging utility, records all significant system actions.
 """
 
 from typing import Optional, Dict, Any

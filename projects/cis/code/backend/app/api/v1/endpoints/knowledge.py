@@ -1,5 +1,5 @@
 """
-Knowledge Base endpoints — gap detection + article management.
+Knowledge Base endpoints, gap detection + article management.
 """
 
 from typing import List, Dict, Any, Optional

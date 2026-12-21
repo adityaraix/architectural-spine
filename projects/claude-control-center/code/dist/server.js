@@ -62,7 +62,7 @@ function resolveClaudeBin() {
     const p = (found.stdout || '').trim();
     return p && existsSync(p) ? p : null;
 }
-/** POSTs that mutate state — subject to the CSRF Origin check. */
+/** POSTs that mutate state, subject to the CSRF Origin check. */
 const STATE_CHANGING_POSTS = new Set([
     '/api/permissions/decide',
     '/api/questions/answer',
@@ -78,7 +78,7 @@ const HOOK_WAIT_DEFAULT_MS = 60_000;
 const HOOK_WAIT_MAX_MS = 240_000;
 const TEST_TTL_MS = 5 * 60_000;
 const MAX_BODY_BYTES = 128 * 1024;
-/** Allowlist of static files — nothing else on disk is ever served. */
+/** Allowlist of static files, nothing else on disk is ever served. */
 const STATIC_FILES = {
     '/': { path: 'index.html', type: 'text/html; charset=utf-8' },
     '/index.html': { path: 'index.html', type: 'text/html; charset=utf-8' },
@@ -91,7 +91,7 @@ const discovery = new ClaudeDiscovery();
 const permissions = new PermissionManager(AUDIT_PATH);
 const questions = new QuestionManager(AUDIT_PATH);
 const registry = new SessionRegistry();
-/** Append a Tier 3B (owned-session) audit line — same log, distinct kind. */
+/** Append a Tier 3B (owned-session) audit line, same log, distinct kind. */
 function auditOwned(event, data) {
     appendFile(AUDIT_PATH, JSON.stringify({ ts: new Date().toISOString(), kind: 'owned', event, ...data }) + '\n').catch((err) => console.error('[audit] owned write failed:', err));
 }
@@ -106,7 +106,7 @@ function broadcast(event, data) {
 /**
  * Monotonic sequence per stream: every emitted payload (SSE or GET) carries a
  * strictly increasing seq, so a client can discard anything older than what it
- * has already applied — a stale event can never resurrect a resolved card.
+ * has already applied, a stale event can never resurrect a resolved card.
  */
 let permSeq = 0;
 let quesSeq = 0;
@@ -165,7 +165,7 @@ function clientAddress(req) {
     return (req.socket.remoteAddress ?? 'unknown').replace(/^::ffff:/, '');
 }
 /**
- * POST /api/permissions/decide — {id, decision: "allow"|"deny"}.
+ * POST /api/permissions/decide, {id, decision: "allow"|"deny"}.
  * The only way a request leaves "pending" other than expiry. Explicit by design.
  */
 async function handleDecide(req, res) {
@@ -184,7 +184,7 @@ async function handleDecide(req, res) {
     sendJson(res, 200, { request: updated });
 }
 /**
- * POST /api/test/permission-request — creates a MOCK pending request so the UI
+ * POST /api/test/permission-request, creates a MOCK pending request so the UI
  * and audit flow can be exercised. Nothing is ever executed from these; they
  * are plain records tagged origin:"test".
  */
@@ -206,14 +206,14 @@ async function handleTestRequest(req, res) {
     sendJson(res, 201, { request });
 }
 /**
- * POST /api/hook/permission-request — ingestion point for a Claude Code
+ * POST /api/hook/permission-request, ingestion point for a Claude Code
  * PermissionRequest (or PreToolUse) hook. Long-polls until the user decides on
  * the dashboard, then answers with the official hook output schema. The two
  * events use different dialects (verified against the 2.1.183 binary and
  * https://code.claude.com/docs/en/hooks.md "PermissionRequest decision control"):
  *   PermissionRequest → {"hookSpecificOutput": {..., "decision": {"behavior": "allow" | "deny", ...}}}
  *   PreToolUse        → {"hookSpecificOutput": {..., "permissionDecision": "allow" | "deny", ...}}
- *   expired/undecided → {}  (no opinion — Claude shows its normal interactive prompt)
+ *   expired/undecided → {}  (no opinion, Claude shows its normal interactive prompt)
  *
  * Receiving an event NEVER causes execution: with no explicit decision the
  * response is always the empty fall-through.
@@ -270,16 +270,16 @@ async function handleHookRequest(req, res, url) {
         });
     }
     else {
-        // Expired or gone: no opinion — the session shows its normal prompt.
+        // Expired or gone: no opinion, the session shows its normal prompt.
         // A timeout is NEVER treated as an approval.
         sendJson(res, 200, {});
     }
 }
-/** Hook wait for questions: longer than permissions — reading options takes time. */
+/** Hook wait for questions: longer than permissions, reading options takes time. */
 const QUESTION_WAIT_DEFAULT_MS = 120_000;
 const QUESTION_WAIT_MAX_MS = 240_000;
 /* ---------- Tier 3A: explicit manual resume ---------- */
-/** Fixed executables — resolved at startup, never influenced by request input. */
+/** Fixed executables, resolved at startup, never influenced by request input. */
 const CLAUDE_BIN = resolveClaudeBin();
 const TERMINAL_BIN = process.env.CCC_TERMINAL_BIN || 'gnome-terminal';
 /** SessionStart must rebind within this window or the attempt is marked failed. */
@@ -290,10 +290,10 @@ function auditResume(event, sessionId, extra = {}) {
     appendFile(AUDIT_PATH, JSON.stringify(entry) + '\n').catch((err) => console.error('[audit] write failed:', err));
 }
 /**
- * POST /api/sessions/resume — body is exactly {sessionId}. The session id must
+ * POST /api/sessions/resume, body is exactly {sessionId}. The session id must
  * be a UUID already known to the registry; every spawn argument is a server-side
  * constant or a validated registry field. Nothing else is accepted from the
- * client — no commands, no paths, no arguments.
+ * client, no commands, no paths, no arguments.
  */
 async function handleResume(req, res) {
     const body = (await readJsonBody(req));
@@ -306,35 +306,35 @@ async function handleResume(req, res) {
     if (!UUID_RE.test(sessionId))
         return refuse(400, 'sessionId must be a UUID');
     if (!CLAUDE_BIN) {
-        return refuse(503, 'Claude Code CLI not found — install it (claude --version) or set CCC_CLAUDE_BIN');
+        return refuse(503, 'Claude Code CLI not found, install it (claude --version) or set CCC_CLAUDE_BIN');
     }
     auditResume('requested', sessionId, { by });
     const record = registry.getRecord(sessionId);
     if (!record)
-        return refuse(404, 'unknown session — not in registry');
+        return refuse(404, 'unknown session, not in registry');
     // Strict fork guard. Only sessions whose END we actually witnessed are
     // resumable: a scan-only "unknown" record could belong to a live process
     // that has never emitted a hook, and cwd is never evidence of liveness.
     if (record.pid !== null && existsSync(`/proc/${record.pid}`)) {
-        return refuse(409, `session is live (PID ${record.pid}) — resume refused`);
+        return refuse(409, `session is live (PID ${record.pid}), resume refused`);
     }
     if (record.state !== 'exited') {
-        return refuse(409, `session state is "${record.state}", not "exited" — cannot prove it ended`);
+        return refuse(409, `session state is "${record.state}", not "exited", cannot prove it ended`);
     }
     if (record.resumeStatus === 'spawning') {
         return refuse(409, 'a resume for this session is already in flight');
     }
     if (!record.transcriptPath || !existsSync(record.transcriptPath)) {
-        return refuse(409, 'transcript no longer exists — nothing to resume');
+        return refuse(409, 'transcript no longer exists, nothing to resume');
     }
     // Downtime guards: the registry may have missed a resume that happened while
     // the CCC server was not running. Refuse when any live process references the
     // session id, or when the transcript changed after the witnessed end.
     if (latest?.processes.some((p) => p.command.includes(sessionId))) {
-        return refuse(409, 'a live process references this session id — resume refused');
+        return refuse(409, 'a live process references this session id, resume refused');
     }
     if (record.endedAt !== null && statSync(record.transcriptPath).mtimeMs > record.endedAt + 15_000) {
-        return refuse(409, 'transcript was modified after the witnessed end — cannot prove the session is free');
+        return refuse(409, 'transcript was modified after the witnessed end, cannot prove the session is free');
     }
     const cwd = record.launchCwd && existsSync(record.launchCwd) && statSync(record.launchCwd).isDirectory()
         ? record.launchCwd
@@ -365,7 +365,7 @@ async function handleResume(req, res) {
     sendJson(res, 202, { status: 'spawning', sessionId });
 }
 /**
- * POST /api/hook/question — ingestion for a PreToolUse hook on AskUserQuestion.
+ * POST /api/hook/question, ingestion for a PreToolUse hook on AskUserQuestion.
  * Long-polls for a dashboard answer, then replies in the official PreToolUse
  * schema with `updatedInput` echoing the original questions plus `answers`.
  * Expiry → {} → the normal terminal dialog appears. Answers are never invented.
@@ -408,7 +408,7 @@ async function handleQuestionHook(req, res, url) {
     }
 }
 /**
- * Auth gate — runs before any route handler and never touches route logic.
+ * Auth gate, runs before any route handler and never touches route logic.
  * Returns true to proceed, or writes a response and returns false.
  *
  * Boundary: loopback (hooks + the local desktop browser) is fully trusted;
@@ -450,7 +450,7 @@ function authorize(req, res, url) {
         res.writeHead(302, { Location: '/pair' }).end();
         return false;
     }
-    sendJson(res, 401, { error: 'authentication required — open /pair' });
+    sendJson(res, 401, { error: 'authentication required, open /pair' });
     return false;
 }
 async function handle(req, res) {
@@ -466,11 +466,11 @@ async function handle(req, res) {
             if (url.pathname === '/api/hook/permission-request')
                 return await handleHookRequest(req, res, url);
             if (url.pathname === '/api/hook/lifecycle-event') {
-                // Fire-and-forget ingest — never blocks the session that sent it.
+                // Fire-and-forget ingest, never blocks the session that sent it.
                 const body = (await readJsonBody(req));
                 registry.ingest(body);
                 // Turn-boundary events prove no permission prompt is open in this
-                // session's terminal — reconcile cards that expired to the terminal.
+                // session's terminal, reconcile cards that expired to the terminal.
                 const ev = body.hook_event_name;
                 const isBoundary = ev === 'UserPromptSubmit' || ev === 'Stop' || ev === 'SessionEnd' || ev === 'SessionStart' ||
                     (ev === 'Notification' && body.notification_type === 'idle_prompt');
@@ -499,7 +499,7 @@ async function handle(req, res) {
             if (url.pathname === '/api/auth/rotate') {
                 // Authenticated (passed the gate): rotate the secret, drop this cookie.
                 auth.rotate();
-                console.log('[auth] secret rotated — all existing cookies invalidated');
+                console.log('[auth] secret rotated, all existing cookies invalidated');
                 printPairing();
                 res.writeHead(200, {
                     'Content-Type': 'application/json; charset=utf-8',
@@ -679,7 +679,7 @@ async function handle(req, res) {
 let pairingIp = null;
 function printPairing() {
     if (!pairingIp) {
-        console.log('[auth] no Tailscale interface — pair from a loopback browser, or set one up to pair a phone');
+        console.log('[auth] no Tailscale interface, pair from a loopback browser, or set one up to pair a phone');
         return;
     }
     console.log('[auth] To pair a phone, open this once (token is in the URL fragment, never sent to the server):');
@@ -706,7 +706,7 @@ async function main() {
         });
         server.on('error', (err) => {
             if (err.code === 'EADDRINUSE') {
-                console.error(`[http] ${address}:${PORT} is already in use — is another instance running?`);
+                console.error(`[http] ${address}:${PORT} is already in use, is another instance running?`);
                 process.exit(1);
             }
             throw err;
@@ -717,10 +717,10 @@ async function main() {
         return server;
     });
     if (tailscaleIp) {
-        console.log(`[net] Tailscale detected — dashboard reachable on your tailnet at http://${tailscaleIp}:${PORT}`);
+        console.log(`[net] Tailscale detected, dashboard reachable on your tailnet at http://${tailscaleIp}:${PORT}`);
     }
     else if (!process.env.HOST) {
-        console.log('[net] no Tailscale interface found — bound to localhost only');
+        console.log('[net] no Tailscale interface found, bound to localhost only');
     }
     console.log(`[audit] permission decisions are logged to ${AUDIT_PATH}`);
     pairingIp = tailscaleIp;

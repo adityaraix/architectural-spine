@@ -18,7 +18,7 @@ export function getBindAddresses() {
     if (override) {
         if (override === '0.0.0.0' || override === '::') {
             console.warn('[net] WARNING: HOST=%s listens on ALL interfaces. The dashboard has no ' +
-                'authentication — only do this on a trusted network.', override);
+                'authentication, only do this on a trusted network.', override);
         }
         return { addresses: [override], tailscaleIp: null };
     }

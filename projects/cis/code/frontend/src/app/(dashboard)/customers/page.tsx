@@ -318,7 +318,7 @@ export default function CustomersPage() {
                   </div>
                 </div>
 
-                {/* Expanded — AI Insights */}
+                {/* Expanded, AI Insights */}
                 <AnimatePresence>
                   {expanded === customer.id && (() => {
                     const churn = churnResults[customer.id];
@@ -335,7 +335,7 @@ export default function CustomersPage() {
                       className="overflow-hidden"
                     >
                       <div className="p-4 flex flex-col gap-3" style={{ borderTop: "1px solid var(--border)" }}>
-                        {/* Action buttons — always visible */}
+                        {/* Action buttons, always visible */}
                         <div className="flex gap-2">
                           <button
                             onClick={(e) => { e.stopPropagation(); setAnalyzingId(customer.id); churnMutation.mutate(customer.id); }}

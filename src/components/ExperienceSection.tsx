@@ -35,7 +35,7 @@ export function ExperienceSection() {
                       <p className="label-mono text-accent-text">{role.rev}</p>
                       <p className="mt-2 text-[16px] font-medium">{role.title}</p>
                       <p className="label-mono mt-2 text-secondary-foreground">
-                        {role.start} — {role.end}
+                        {role.start}, {role.end}
                       </p>
                     </Reveal>
                     <Reveal delayIndex={ri + 1} step={0.06}>

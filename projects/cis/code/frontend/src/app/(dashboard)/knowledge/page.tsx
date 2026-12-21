@@ -252,8 +252,8 @@ export default function KnowledgePage() {
                 }}
               >
                 {analyzeResult.gaps_found > 0
-                  ? `Analysis complete — scanned ${analyzeResult.tickets_analyzed} tickets, found ${analyzeResult.gaps_found} new gap${analyzeResult.gaps_found !== 1 ? "s" : ""}`
-                  : `Analysis complete — scanned ${analyzeResult.tickets_analyzed} ticket${analyzeResult.tickets_analyzed !== 1 ? "s" : ""}. No new gaps detected.`}
+                  ? `Analysis complete, scanned ${analyzeResult.tickets_analyzed} tickets, found ${analyzeResult.gaps_found} new gap${analyzeResult.gaps_found !== 1 ? "s" : ""}`
+                  : `Analysis complete, scanned ${analyzeResult.tickets_analyzed} ticket${analyzeResult.tickets_analyzed !== 1 ? "s" : ""}. No new gaps detected.`}
               </div>
             )}
           </div>

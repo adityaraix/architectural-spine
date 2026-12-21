@@ -25,7 +25,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SigNity NexaAI — Next-Gen Conversation Intelligence",
+  title: "SigNity NexaAI, Next-Gen Conversation Intelligence",
   description: "AI-powered customer support intelligence platform",
 };
 

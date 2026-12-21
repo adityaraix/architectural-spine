@@ -327,11 +327,11 @@ export default function TicketsPage() {
             </AnimatePresence>
           </div>
 
-          {/* Expanded Details Modal — fixed scrim + solid glass card */}
+          {/* Expanded Details Modal, fixed scrim + solid glass card */}
           <AnimatePresence>
             {expandedId && (
               <>
-                {/* Full-screen dark scrim — dims the page without blurring it */}
+                {/* Full-screen dark scrim, dims the page without blurring it */}
                 <motion.div
                   key="scrim"
                   initial={{ opacity: 0 }}
@@ -343,7 +343,7 @@ export default function TicketsPage() {
                   onClick={() => setExpandedId(null)}
                 />
 
-                {/* Modal card — centered, solid enough for clear text */}
+                {/* Modal card, centered, solid enough for clear text */}
                 <motion.div
                   key="modal"
                   initial={{ opacity: 0, scale: 0.93, y: 24 }}
@@ -579,7 +579,7 @@ export default function TicketsPage() {
                               </span>
                             </div>
                           ) : (
-                            <span style={{ color: "var(--text-muted)" }}>—</span>
+                            <span style={{ color: "var(--text-muted)" }}>-</span>
                           )}
                         </td>
                         <td>
@@ -621,7 +621,7 @@ export default function TicketsPage() {
                               </div>
                               <div>
                                 <p className="text-xs font-semibold mb-1" style={{ color: "var(--text-muted)" }}>Detected Intent</p>
-                                <p className="text-sm" style={{ color: "var(--text-primary)" }}>{capitalize(ticket.detected_intent ?? "—")}</p>
+                                <p className="text-sm" style={{ color: "var(--text-primary)" }}>{capitalize(ticket.detected_intent ?? "-")}</p>
                                 {ticket.sla_deadline && (
                                   <>
                                     <p className="text-xs font-semibold mt-2 mb-1" style={{ color: "var(--text-muted)" }}>SLA Deadline</p>

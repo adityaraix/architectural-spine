@@ -1,5 +1,5 @@
 """
-Search & Intelligence endpoints — structured + natural language queries.
+Search & Intelligence endpoints, structured + natural language queries.
 """
 
 from typing import Optional, Dict, Any
