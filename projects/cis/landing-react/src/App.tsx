@@ -305,7 +305,7 @@ function HeroSection() {
           fontFamily: 'Inter, sans-serif', fontSize: 17, color: '#475569', lineHeight: 1.65,
           margin: '0 0 36px', animation: 'fadeUp 0.5s ease 0.2s both',
         }}>
-          A production-style AI Support Intelligence prototype, built for a hackathon to demonstrate to demonstrate modern full-stack architecture, AI-powered workflows, voice intelligence, analytics, and enterprise user experience.
+          A production-style AI Support Intelligence prototype, built for a hackathon to demonstrate modern full-stack architecture, AI-powered workflows, voice intelligence, analytics, and enterprise user experience.
         </p>
 
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', animation: 'fadeUp 0.5s ease 0.3s both' }}>
@@ -325,7 +325,7 @@ function HeroSection() {
         </div>
       </div>
 
-      {/* Right — dark with animation */}
+      {/* Right, dark with animation */}
       <div style={{
         background: 'linear-gradient(120deg, #0f172a 0%, #1e1b4b 100%)',
         display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
@@ -415,7 +415,7 @@ function AboutProject() {
               <div style={{ fontFamily: 'Inter, sans-serif', fontSize: 11, fontWeight: 600, color: '#64748b', letterSpacing: '0.08em', marginBottom: 16 }}>ROLE</div>
               <div style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: 22, color: '#0f172a', marginBottom: 8 }}>Solo Full Stack Developer</div>
               <p style={{ fontFamily: 'Inter, sans-serif', fontSize: 13, color: '#64748b', lineHeight: 1.6, margin: 0 }}>
-                Designed and built every layer — from system architecture and AI pipelines to UI animations.
+                Designed and built every layer, from system architecture and AI pipelines to UI animations.
               </p>
             </div>
           </Reveal>
@@ -647,7 +647,7 @@ function DeepDiveVoice() {
             Integrated Whisper STT for live transcription. Sentiment analysis tracked continuously throughout the call. Compliance flags surface instantly.
           </p>
           <p style={{ fontFamily: 'Inter, sans-serif', fontSize: 15, color: '#64748b', lineHeight: 1.7 }}>
-            No more sampling 5% of calls — every second of every call is analyzed, scored, and archived with a full audit trail. Quality scores guide coaching decisions.
+            No more sampling 5% of calls, every second of every call is analyzed, scored, and archived with a full audit trail. Quality scores guide coaching decisions.
           </p>
           <div style={{ marginTop: 28, display: 'flex', flexDirection: 'column', gap: 12 }}>
             {['Supervisors know call quality before the call ends', 'Compliance violations caught immediately', 'Coaching is data-driven, not subjective'].map(item => (
@@ -799,7 +799,7 @@ function DeepDiveSecurity() {
           <SectionLabel>ENTERPRISE SECURITY</SectionLabel>
           <h2 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: 40, color: '#0f172a', margin: '12px 0 16px', letterSpacing: '-0.01em' }}>Security-minded by design</h2>
           <p style={{ fontFamily: 'Inter, sans-serif', fontSize: 16, color: '#475569', lineHeight: 1.7, marginBottom: 16 }}>
-            Built PII detection and auto-masking into every pipeline — credit card numbers, SSNs, and account data are redacted in real time before storage.
+            Built PII detection and auto-masking into every pipeline, credit card numbers, SSNs, and account data are redacted in real time before storage.
           </p>
           <p style={{ fontFamily: 'Inter, sans-serif', fontSize: 15, color: '#64748b', lineHeight: 1.7 }}>
             Audit logging, role-based access control, and compliance-style reporting are part of the design. This is a prototype and has not been certified against any regulation.
@@ -818,7 +818,7 @@ function DeepDiveSecurity() {
                 { label: 'PII Auto-Masking', sub: 'CC: ****-****-****-1234', mono: true, delay: 100 },
                 { label: 'Privacy-minded design', sub: 'Built with GDPR/CCPA principles in mind (not certified)', delay: 200 },
                 { label: 'Audit Logs (Full Trail)', sub: 'Every access, every change, every view recorded', delay: 300 },
-                { label: 'Role-Based Access Control', sub: 'Admins, supervisors, agents — different permissions', delay: 400 },
+                { label: 'Role-Based Access Control', sub: 'Admins, supervisors, agents, different permissions', delay: 400 },
               ].map(({ label, sub, mono, delay }) => (
                 <div key={label} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateX(-12px)', transition: `all 0.35s ease ${delay + 200}ms` }}>
                   <div style={{ width: 20, height: 20, borderRadius: '50%', background: '#dcfce7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 2 }}>
@@ -1054,7 +1054,7 @@ function DevJourney() {
         <div style={{ textAlign: 'center', marginBottom: 56, opacity: inView ? 1 : 0, transition: 'opacity 0.4s ease' }}>
           <SectionLabel center>PROCESS</SectionLabel>
           <h2 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: 40, color: '#0f172a', margin: '12px 0 16px', letterSpacing: '-0.01em' }}>Development Journey</h2>
-          <p style={{ fontFamily: 'Inter, sans-serif', fontSize: 16, color: '#64748b' }}>From research to production — a structured engineering process</p>
+          <p style={{ fontFamily: 'Inter, sans-serif', fontSize: 16, color: '#64748b' }}>From research to production, a structured engineering process</p>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: 16 }}>
@@ -1081,7 +1081,7 @@ function EngineeringChallenges() {
   const challenges = [
     { challenge: 'Handling real-time transcription', solution: 'Streaming AI processing with WebSocket-based pipeline and chunked audio buffers', accent: '#4f46e5' },
     { challenge: 'Maintaining UI performance', solution: 'Optimized rendering with React.memo, lazy loading, and virtualized lists', accent: '#10b981' },
-    { challenge: 'Knowledge retrieval accuracy', solution: 'Vector search with AI context window — semantic similarity + BM25 hybrid ranking', accent: '#f59e0b' },
+    { challenge: 'Knowledge retrieval accuracy', solution: 'Vector search with AI context window, semantic similarity + BM25 hybrid ranking', accent: '#f59e0b' },
     { challenge: 'Enterprise UI at scale', solution: 'Component-driven architecture with a design token system and shared primitives', accent: '#f43f5e' },
   ]
 
