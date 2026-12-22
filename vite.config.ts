@@ -14,7 +14,7 @@ export default defineConfig(({ command }) => ({
     tanstackStart({ server: { entry: "server" } }),
     viteReact(),
     tailwindcss(),
-    // Nitro only for production builds. Override the target with NITRO_PRESET.
-    ...(command === "build" ? [nitro({ preset: process.env["NITRO_PRESET"] ?? "cloudflare-module" })] : []),
+    // Nitro only for production builds. Target is Vercel when building there, otherwise Cloudflare; override with NITRO_PRESET.
+    ...(command === "build" ? [nitro({ preset: process.env["NITRO_PRESET"] ?? (process.env["VERCEL"] ? "vercel" : "cloudflare-module") })] : []),
   ],
 }));
