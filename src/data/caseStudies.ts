@@ -183,7 +183,7 @@ export const caseStudies: CaseStudy[] = [
     },
     decisions: [
       {
-        title: "Hooks fail open",
+        title: "Hooks step aside when the server is unavailable",
         body: "If the server is down, slow or errors, the forwarder prints nothing and exits 0, so Claude Code shows its normal terminal prompt. Nothing is ever approved automatically, and answers are never invented. A broken dashboard therefore costs convenience, not safety.",
       },
       {
@@ -211,7 +211,6 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     differently: [
-      "The shipped repository contains only compiled JavaScript. I would keep the TypeScript source in the repository so the code can be reviewed and rebuilt.",
       "The README is out of date: it still says the dashboard is read-only with no authentication and no runtime dependencies. I would bring it in line with the code.",
       "There are no tests, and no push notifications. A phone has to have the page open to be alerted, so a service worker would close that gap.",
       "It is Linux-only (/proc, systemd, gnome-terminal for resume). Supporting macOS would need different discovery and service code.",
@@ -220,12 +219,7 @@ export const caseStudies: CaseStudy[] = [
     stack: [
       {
         group: "Server",
-        items: [
-          "Node.js ≥ 20",
-          "TypeScript (compiled)",
-          "node:http",
-          "@anthropic-ai/claude-agent-sdk",
-        ],
+        items: ["Node.js ≥ 20", "TypeScript", "node:http", "@anthropic-ai/claude-agent-sdk"],
       },
       { group: "Client", items: ["Vanilla HTML, CSS and JS", "Server-Sent Events"] },
       { group: "Ops", items: ["systemd user service", "Tailscale", "JSONL audit log"] },
@@ -244,7 +238,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     built: [
       "A FastAPI backend and Next.js dashboard covering tickets, calls, customers, a knowledge base, compliance, SLA and churn alerts, analytics and an admin area.",
-      "Thirteen LLM-backed features: ticket and call audits, intent, sentiment, compliance checks, reply drafting, coaching, natural-language search, routing, churn, pattern detection, quality reports and knowledge-gap detection.",
+      "LLM-backed features: ticket and call audits, intent, sentiment, compliance checks, reply drafting, coaching, natural-language search, routing, churn, pattern detection, quality reports and knowledge-gap detection.",
       "A browser softphone using the Twilio Voice SDK. Calls are recorded, then a background pipeline transcribes, audits, scores sentiment and summarises them.",
       "A WebSocket live-chat channel and an embeddable chat widget, with a masked copy of each message stored for PII.",
       "Role-based access (admin, supervisor, agent, viewer) with JWT auth, and per-company API keys for webhook ingestion.",
@@ -382,14 +376,14 @@ export const caseStudies: CaseStudy[] = [
       ],
       inWords: [
         "The Next.js app talks to the FastAPI backend over HTTP and WebSocket. Twilio calls the backend's webhooks, and the backend stores data in PostgreSQL.",
-        "After a call, a Celery worker (with Redis as its broker) fetches the recording, sends it to speech-to-text, then runs audit, sentiment and summary steps.",
-        "Every LLM call goes through one orchestrator that tries configured models in priority order and falls back to the next on failure.",
+        "After a call, the API downloads the recording and queues a Celery task (with Redis as its broker) that runs speech-to-text, then audit, sentiment and summary steps.",
+        "Text LLM calls go through one orchestrator that tries configured models in priority order and falls back to the next on failure. Speech-to-text is called separately.",
       ],
     },
     decisions: [
       {
         title: "One LLM layer with database-configured priority and failover",
-        body: "All thirteen AI features call a single client and orchestrator. Models and their priority live in a database table, an admin screen can reorder and test them, and a failing provider falls through to the next. Anthropic, OpenAI, Groq and Ollama are supported, with Claude Haiku first and GPT-4o Mini second in the seeded configuration. Prompts are kept together in one file.",
+        body: "The AI text features call a single client and orchestrator. Models and their priority live in a database table, an admin screen can reorder and test them, and a failing provider falls through to the next. Anthropic, OpenAI, Groq and Ollama are supported, with Claude Haiku first and GPT-4o Mini second in the seeded configuration. Prompts are kept together in one file.",
         todo: "TODO(Aditya): why this design (resilience, cost, free local models)? The code does not say.",
       },
       {
@@ -399,7 +393,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Recorded calls processed in the background, not streamed",
-        body: "Calls are recorded dual-channel, then a Celery task with retries and a time limit runs transcription, audit, sentiment and summary. Transcription is batch, not live. Speaker labels come from a simple gap heuristic, and the source says a real diarization model would be used in production.",
+        body: "Calls are recorded dual-channel, then a Celery task with retries and a time limit runs transcription, audit, sentiment and summary. Transcription is batch, not live. Speakers are not separated yet: a simple gap heuristic exists in the code but the pipeline does not call it.",
       },
       {
         title: "Lightweight PII masking",
@@ -416,7 +410,7 @@ export const caseStudies: CaseStudy[] = [
       "The sentiment heatmap on the dashboard renders hard-coded sample data. I would drive it from the real analyses.",
       "Public registration accepts a role in the request, so anyone can register as admin. I would lock that down. CORS is open to all origins and the rate limiter is never applied to a route.",
       "Platform settings are held in memory and lost on restart. I would move them to the database.",
-      "There are no tests and no CI. The AI features especially need evaluation sets.",
+      "There are backend tests but no CI to run them, and the AI features still need evaluation sets.",
       "The landing page's testimonials, statistics and compliance badge are static sample content, not real customers. I would label them as sample content.",
       "TODO(Aditya): add anything else you would change.",
     ],

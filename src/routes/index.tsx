@@ -1,15 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { ScrollLine } from "@/components/ScrollLine";
-import { WorkSection } from "@/components/WorkSection";
-import { CapabilitiesGrid } from "@/components/CapabilitiesGrid";
-import { ExperienceSection } from "@/components/ExperienceSection";
-import { AboutSection } from "@/components/AboutSection";
-import { CTASection } from "@/components/CTASection";
-import { Footer } from "@/components/Footer";
-import { DraftingBackground } from "@/components/DraftingBackground";
+import { Header } from "@/components/layout/Header";
+import { Hero } from "@/components/sections/Hero";
+import { ScrollLine } from "@/components/layout/ScrollLine";
+import { WorkSection } from "@/components/sections/WorkSection";
+import { CapabilitiesGrid } from "@/components/sections/CapabilitiesGrid";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { AboutSection } from "@/components/sections/AboutSection";
+import { CTASection } from "@/components/sections/CTASection";
+import { Footer } from "@/components/layout/Footer";
+import { SkipLink } from "@/components/shared/SkipLink";
+import { DraftingBackground } from "@/components/layout/DraftingBackground";
 import { socialProfiles } from "@/data/contact";
 import { SITE_URL } from "@/data/site";
 import { pageHead } from "@/lib/seo";
@@ -46,12 +47,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
-      <a
-        href="#main"
-        className="label-mono sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-hairline focus:bg-background focus:px-4 focus:py-2"
-      >
-        Skip to content
-      </a>
+      <SkipLink />
       <DraftingBackground />
       <div className="relative z-10">
         <Header />

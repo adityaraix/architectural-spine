@@ -1,7 +1,13 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { DraftingBackground } from "@/components/DraftingBackground";
-import { Diagram } from "@/components/Diagram";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { DraftingBackground } from "@/components/layout/DraftingBackground";
+import { Block, List, Paragraphs, Todo } from "@/components/case-study/blocks";
+import { publicItems, SHOW_TODOS } from "@/components/case-study/todos";
+import { Diagram } from "@/components/case-study/Diagram";
+import { SheetEnd } from "@/components/shared/SheetEnd";
+import { SkipLink } from "@/components/shared/SkipLink";
+import { textLinkClass } from "@/components/shared/styles";
+import { ProjectLinks } from "@/components/work/ProjectLinks";
+import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { caseStudies, getCaseStudy, type CaseStudy } from "@/data/caseStudies";
 import { projects } from "@/data/projects";
 import { contactLinks } from "@/data/contact";
@@ -26,65 +32,6 @@ export const Route = createFileRoute("/case-studies/$slug")({
   component: CaseStudyPage,
 });
 
-/** Visible marker for text that still needs the author's input. */
-function Todo({ children }: { children: string }) {
-  return (
-    <p className="label-mono mt-3 border border-dashed border-line-mid px-3 py-2 text-secondary-foreground">
-      {children}
-    </p>
-  );
-}
-
-const isTodo = (t: string) => t.startsWith("TODO(Aditya)");
-
-function Block({ label, id, children }: { label: string; id: string; children: React.ReactNode }) {
-  return (
-    <section aria-labelledby={id} className="py-10 md:py-12">
-      <h2 id={id} className="label-mono border-t border-hairline pt-6 text-secondary-foreground">
-        {label}
-      </h2>
-      <div className="mt-6">{children}</div>
-    </section>
-  );
-}
-
-function Paragraphs({ items }: { items: string[] }) {
-  return (
-    <div className="max-w-[720px] space-y-4">
-      {items.map((t) =>
-        isTodo(t) ? (
-          <Todo key={t}>{t}</Todo>
-        ) : (
-          <p key={t} className="text-[15px] leading-[1.7] text-secondary-foreground md:text-[17px]">
-            {t}
-          </p>
-        ),
-      )}
-    </div>
-  );
-}
-
-function List({ items }: { items: string[] }) {
-  return (
-    <ul className="max-w-[720px] space-y-4">
-      {items.map((t) =>
-        isTodo(t) ? (
-          <li key={t}>
-            <Todo>{t}</Todo>
-          </li>
-        ) : (
-          <li
-            key={t}
-            className="border-l border-line-mid pl-4 text-[15px] leading-[1.7] text-secondary-foreground md:text-[16px]"
-          >
-            {t}
-          </li>
-        ),
-      )}
-    </ul>
-  );
-}
-
 function CaseStudyPage() {
   const { study } = Route.useLoaderData() as { study: CaseStudy };
   const project = projects.find((p) => p.caseStudy === study.slug);
@@ -92,6 +39,7 @@ function CaseStudyPage() {
 
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
+      <SkipLink />
       <DraftingBackground />
       <div className="relative z-10">
         <header className="border-b border-hairline">
@@ -113,7 +61,7 @@ function CaseStudyPage() {
             <span className="border border-hairline px-2 py-0.5 text-secondary-foreground">
               {study.badge}
             </span>
-            <span>Role: Solo, design to deployment</span>
+            {project && <span>Role: {project.role}</span>}
           </p>
           <h1 className="mt-4 max-w-[860px] text-[32px] leading-[1.15] md:text-[44px]">
             {study.title}
@@ -121,41 +69,7 @@ function CaseStudyPage() {
           <p className="mt-6 max-w-[720px] text-[18px] leading-[1.45] text-secondary-foreground md:text-[22px]">
             {study.summary}
           </p>
-          {project && (
-            <p className="mt-6 flex flex-wrap gap-x-6">
-              <a
-                href={project.links.landing}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="label-mono inline-flex min-h-11 items-center gap-2 text-foreground underline-offset-4 hover:text-accent-text hover:underline"
-              >
-                View landing page <span aria-hidden="true">↗</span>
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              {project.links.source && (
-                <a
-                  href={project.links.source}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="label-mono inline-flex min-h-11 items-center gap-2 text-foreground underline-offset-4 hover:text-accent-text hover:underline"
-                >
-                  Source code <span aria-hidden="true">↗</span>
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              )}
-              {project.links.demo && (
-                <a
-                  href={project.links.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="label-mono inline-flex min-h-11 items-center gap-2 text-foreground underline-offset-4 hover:text-accent-text hover:underline"
-                >
-                  Live demo <span aria-hidden="true">↗</span>
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              )}
-            </p>
-          )}
+          {project && <ProjectLinks project={project} className="mt-6 flex flex-wrap gap-x-6" />}
 
           <Block label="Problem" id="problem">
             <Paragraphs items={study.problem} />
@@ -177,14 +91,16 @@ function CaseStudyPage() {
                   <p className="mt-3 text-[14px] leading-[1.7] text-secondary-foreground md:text-[15px]">
                     {d.body}
                   </p>
-                  {d.todo && <Todo>{d.todo}</Todo>}
+                  {SHOW_TODOS && d.todo && <Todo>{d.todo}</Todo>}
                 </li>
               ))}
             </ol>
           </Block>
-          <Block label="What I'd do differently" id="differently">
-            <List items={study.differently} />
-          </Block>
+          {publicItems(study.differently).length > 0 && (
+            <Block label="What I'd do differently" id="differently">
+              <List items={study.differently} />
+            </Block>
+          )}
           <Block label="Stack" id="stack">
             <dl className="grid max-w-[900px] gap-6 md:grid-cols-3">
               {study.stack.map((g) => (
@@ -210,17 +126,14 @@ function CaseStudyPage() {
                   <Link
                     to="/case-studies/$slug"
                     params={{ slug: o.slug }}
-                    className="label-mono inline-flex min-h-11 items-center gap-2 text-foreground underline-offset-4 hover:text-accent-text hover:underline"
+                    className={textLinkClass}
                   >
                     Next: {o.title} <span aria-hidden="true">→</span>
                   </Link>
                 </li>
               ))}
               <li>
-                <a
-                  href={contactLinks[0]?.url}
-                  className="label-mono inline-flex min-h-11 items-center gap-2 text-foreground underline-offset-4 hover:text-accent-text hover:underline"
-                >
+                <a href={contactLinks[0]?.url} className={textLinkClass}>
                   Get in touch <span aria-hidden="true">→</span>
                 </a>
               </li>
@@ -235,14 +148,7 @@ function CaseStudyPage() {
             </ul>
           </nav>
         </main>
-        <p
-          aria-hidden="true"
-          className="label-mono mx-auto flex max-w-[1200px] items-center gap-4 border-t border-hairline px-4 py-4 text-tertiary-foreground md:px-8"
-        >
-          <span className="h-px flex-1 bg-line-soft" />
-          <span>End of sheet</span>
-          <span className="h-px flex-1 bg-line-soft" />
-        </p>
+        <SheetEnd className="max-w-[1200px] border-t border-hairline md:px-8" />
       </div>
     </div>
   );

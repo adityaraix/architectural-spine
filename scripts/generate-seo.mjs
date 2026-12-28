@@ -17,7 +17,11 @@ function fromDotenv(name) {
 const site = (process.env.VITE_SITE_URL || fromDotenv("VITE_SITE_URL") || "")
   .trim()
   .replace(/\/+$/, "");
-const paths = ["/", "/case-studies/claude-control-center", "/case-studies/compass"];
+// Read the case study slugs from the data file, so a new case study cannot be forgotten here.
+const studies = readFileSync("src/data/caseStudies.ts", "utf8");
+const slugs = [...studies.matchAll(/^\s*slug: "([a-z0-9-]+)",$/gm)].map((m) => m[1]);
+if (slugs.length === 0) throw new Error("generate-seo: no case study slugs found");
+const paths = ["/", ...slugs.map((slug) => `/case-studies/${slug}`)];
 
 let robots = "User-agent: *\nAllow: /\n";
 if (site) {

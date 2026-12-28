@@ -1,33 +1,32 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 export type Mode = "light" | "dark";
 
 const STORAGE_KEY = "ar-theme";
 
+/** The `data-mode` attribute on <html> is the single source of truth for the theme. */
 function readMode(): Mode {
-  if (typeof document === "undefined") return "dark";
-  const attr = document.documentElement.getAttribute("data-mode");
-  return attr === "light" ? "light" : "dark";
+  return document.documentElement.getAttribute("data-mode") === "light" ? "light" : "dark";
 }
 
-export function useTheme() {
-  const [mode, setMode] = useState<Mode>("dark");
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributeFilter: ["data-mode"] });
+  return () => observer.disconnect();
+}
 
-  useEffect(() => {
-    setMode(readMode());
-  }, []);
+/** Every caller reads the same attribute, so all theme toggles on a page stay in step. */
+export function useTheme() {
+  const mode = useSyncExternalStore<Mode>(subscribe, readMode, () => "dark");
 
   const toggle = useCallback(() => {
-    setMode((prev) => {
-      const next: Mode = prev === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-mode", next);
-      try {
-        localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        /* storage unavailable */
-      }
-      return next;
-    });
+    const next: Mode = readMode() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-mode", next);
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      /* storage unavailable */
+    }
   }, []);
 
   return { mode, toggle };

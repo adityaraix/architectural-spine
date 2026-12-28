@@ -1,5 +1,8 @@
 # Architectural Spine
 
+How the code is organised: [ARCHITECTURE.md](ARCHITECTURE.md). The long brief further down is the
+original design specification, not a description of the current code.
+
 ## Setup, contact form and deployment
 
 ```bash
@@ -7,6 +10,7 @@ npm install
 cp .env.example .env     # then fill in the values below
 npm run dev              # http://localhost:3000 (port may differ)
 npm run build            # runs scripts/generate-seo.mjs first (robots.txt, sitemap.xml)
+npm test                 # unit tests
 ```
 
 ### Environment variables
@@ -24,7 +28,7 @@ npm run build            # runs scripts/generate-seo.mjs first (robots.txt, site
 
 ### The contact form (built-in, no third-party form service)
 
-The form posts to this site's own endpoint, `src/routes/api.contact.ts`, which validates the message and emails it to you through Resend's HTTP API. Nothing is stored. Resend's free tier (about 3,000 emails/month, 100/day at time of writing; check current terms) is far more than a portfolio needs, and you can swap the provider by editing that one file.
+The form posts to this site's own endpoint, `src/routes/api.contact.ts`, which hands off to `src/services/contact/`: it validates the message and emails it to you through Gmail or Resend. Nothing is stored. Resend's free tier (about 3,000 emails/month, 100/day at time of writing; check current terms) is far more than a portfolio needs, and you can swap the provider by editing `mailer.server.ts`.
 
 1. Create a Resend account, then **API Keys → Create** and copy the key.
 2. Set `RESEND_API_KEY`, `CONTACT_TO` (your inbox) and `VITE_FORM_ENDPOINT=/api/contact` in your host's environment settings, then rebuild and deploy.

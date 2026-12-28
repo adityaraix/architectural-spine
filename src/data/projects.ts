@@ -45,7 +45,7 @@ export const projects: Project[] = [
     badge: "Hackathon project",
     role: ROLE,
     technologies: ["Next.js", "FastAPI", "PostgreSQL", "Redis", "Twilio"],
-    fact: "Thirteen LLM-backed analyses run through one failover layer that is configured in the database and can fall back across Claude Haiku, GPT-4o Mini, Groq and Ollama.",
+    fact: "The AI text features share one failover layer, configured in the database: Claude Haiku is tried first, with GPT-4o Mini as the fallback.",
     image: {
       src: projectCis,
       alt: "Compass landing page: an enterprise AI support platform with a call waveform and sentiment analysis card",
@@ -64,7 +64,7 @@ export const projects: Project[] = [
     badge: "Personal tool",
     role: ROLE,
     technologies: ["Node.js", "TypeScript", "Server-Sent Events", "systemd", "Claude Agent SDK"],
-    fact: "The permission hooks fail open: if the dashboard is down or slow, Claude Code falls back to its normal terminal prompt and nothing is approved automatically.",
+    fact: "If the dashboard is down or slow, the permission hooks step aside: Claude Code shows its normal terminal prompt and nothing is approved automatically.",
     image: {
       src: projectClaudeControlCenter,
       alt: "Claude Control Center landing page: a session dashboard with a permission request on a phone",
@@ -86,8 +86,8 @@ export const projects: Project[] = [
       "Human resource management for employees, attendance, leave, projects and tickets.",
     badge: "Freelance project",
     role: ROLE,
-    technologies: ["NestJS", "Prisma", "PostgreSQL", "React", "TanStack Query"],
-    fact: "Leave is credited by a monthly scheduled job with year-end carry-forward, and each request goes through a multi-level approval chain with an audit log.",
+    technologies: ["NestJS", "Prisma", "PostgreSQL", "React", "TypeScript"],
+    fact: "Leave is credited by a monthly scheduled job with year-end carry-forward, and requests move through a role-based approval chain with an audit trail.",
     image: {
       src: projectGatigrid,
       alt: "GatiGrid HRMS landing page headline: run your whole workforce from one place",
@@ -105,7 +105,7 @@ export const projects: Project[] = [
     badge: "Personal / learning project",
     role: ROLE,
     technologies: ["Next.js", "Fastify", "Prisma", "PostgreSQL", "TypeScript"],
-    fact: "The topic map rejects any link that would create a cycle, and the AI layer only proposes changes that you approve before they are saved.",
+    fact: "Adding a prerequisite that would create a loop is rejected, and AI-suggested topics and links wait for your approval before they are saved.",
     image: {
       src: projectWaypoint,
       alt: "Waypoint landing page headline: there is no finish line, just what is next",
