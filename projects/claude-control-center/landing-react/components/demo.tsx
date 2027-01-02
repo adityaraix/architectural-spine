@@ -3,19 +3,15 @@
 import { clock, STATE_LABEL, useSim } from '@/lib/sim';
 import { RequestCard } from './request-card';
 
-/** A full, working copy of the dashboard. Everything on it is simulated in the browser. */
+/** A simulated dashboard. Nothing on it talks to a real computer. */
 export function Demo() {
-  const { state, request, resume, setAuto, reset } = useSim();
+  const { state, request, setAuto, reset } = useSim();
   const { sessions, requests, audit, auto, last } = state;
 
   return (
-    <section className="sec aub" id="demo" aria-labelledby="demo-title">
+    <div className="sim" role="group" aria-label="Simulated dashboard">
       <div className="wrap">
-        <div className="sec-head">
-          <span className="eyebrow">Try it</span>
-          <h2 id="demo-title">This is what you see.</h2>
-          <p className="lead">A working copy of the dashboard. Nothing real runs, but every button does what it would do.</p>
-        </div>
+        <p className="p-label">Simulation · example projects and commands · nothing real runs</p>
 
         <div className="app">
           <div className="app-bar">
@@ -71,9 +67,6 @@ export function Demo() {
                       Opened in
                     </th>
                     <th scope="col">Status</th>
-                    <th scope="col">
-                      <span className="sr">Action</span>
-                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -83,13 +76,6 @@ export function Demo() {
                       <td className="m hs">{s.source}</td>
                       <td>
                         <span className={`state ${s.state}`}>{STATE_LABEL[s.state]}</span>
-                      </td>
-                      <td className="act">
-                        {s.state === 'exited' && (
-                          <button type="button" className="link" onClick={() => resume(s.id)}>
-                            Resume
-                          </button>
-                        )}
                       </td>
                     </tr>
                   ))}
@@ -119,6 +105,6 @@ export function Demo() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

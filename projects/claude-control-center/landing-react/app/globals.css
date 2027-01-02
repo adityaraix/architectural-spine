@@ -354,3 +354,23 @@ body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-a
   html { scroll-behavior: auto; }
   .wire.lit .pkt { left: calc(50% - 5px); }
 }
+
+/* skip link, comparison table */
+.skip { position: fixed; top: 8px; left: 8px; z-index: 70; transform: translateY(-150%); background: var(--cream); color: var(--ink); padding: 10px 14px; font: 700 14px var(--mono); }
+.skip:focus { transform: none; }
+.compare { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; background: var(--ink); }
+.compare th, .compare td { border: 1px solid var(--line-2); padding: 14px; text-align: left; vertical-align: top; }
+.compare thead th { font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); }
+.compare th a { color: var(--clay); display: inline-block; padding: 4px 0; }
+.compare .ours { background: var(--aub-2); }
+.checked { margin-top: 14px; font: 14px var(--mono); color: var(--text-2); }
+.sim .p-label { display: block; margin-bottom: 12px; color: var(--clay); }
+.foot a { display: inline-block; padding: 4px 0; }
+.btn.primary { text-align: center; }
+@media (max-width: 860px) {
+  .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; }
+  .compare thead { display: none; }
+  .compare tr { border: 1px solid var(--line-2); margin-bottom: 14px; }
+  .compare th, .compare td { border: 0; padding: 10px 14px; }
+  .compare td::before { content: attr(data-label); display: block; font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); }
+}

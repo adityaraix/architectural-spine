@@ -41,14 +41,16 @@ export const projects: Project[] = [
     id: "cis",
     drawing: "DWG-01",
     title: "Compass, AI Support Intelligence",
-    description: "Support platform with AI-assisted replies, voice calls and analytics.",
-    badge: "Hackathon project",
-    role: ROLE,
+    description:
+      "Keeps support tickets, chats and calls in one place and drafts replies for agents.",
+    badge: "Hackathon prototype",
+    // TODO(Aditya): state your exact role in the team.
+    role: "Team project",
     technologies: ["Next.js", "FastAPI", "PostgreSQL", "Redis", "Twilio"],
-    fact: "The AI text features share one failover layer, configured in the database: Claude Haiku is tried first, with GPT-4o Mini as the fallback.",
+    fact: "The AI writes a draft reply only when an agent asks, and a person decides whether to send it.",
     image: {
       src: projectCis,
-      alt: "Compass landing page: an enterprise AI support platform with a call waveform and sentiment analysis card",
+      alt: "Compass landing page: get a draft reply for any support ticket, with an example made of sample data",
       width: 1280,
       height: 720,
     },
@@ -60,14 +62,14 @@ export const projects: Project[] = [
     drawing: "DWG-02",
     title: "Claude Control Center",
     description:
-      "Local dashboard that shows every Claude Code session and lets you approve its requests from your phone.",
+      "Answer Claude Code's permission requests from your phone. A small tool that runs on your own Linux computer.",
     badge: "Personal tool",
     role: ROLE,
     technologies: ["Node.js", "TypeScript", "Server-Sent Events", "systemd", "Claude Agent SDK"],
     fact: "If the dashboard is down or slow, the permission hooks step aside: Claude Code shows its normal terminal prompt and nothing is approved automatically.",
     image: {
       src: projectClaudeControlCenter,
-      alt: "Claude Control Center landing page: a session dashboard with a permission request on a phone",
+      alt: "Claude Control Center landing page: answer Claude Code from your phone, shown as a simulation",
       width: 1280,
       height: 720,
     },
@@ -83,14 +85,15 @@ export const projects: Project[] = [
     drawing: "DWG-03",
     title: "GatiGrid HRMS",
     description:
-      "Human resource management for employees, attendance, leave, projects and tickets.",
+      "Staff clock in and request leave, and managers approve, in one system. No payroll.",
     badge: "Freelance project",
-    role: ROLE,
+    // TODO(Aditya): the project README credits other contributors. State your share.
+    role: "Developer",
     technologies: ["NestJS", "Prisma", "PostgreSQL", "React", "TypeScript"],
-    fact: "Leave is credited by a monthly scheduled job with year-end carry-forward, and requests move through a role-based approval chain with an audit trail.",
+    fact: "A leave request goes to the employee's manager and then to HR, and each approval or rejection is recorded.",
     image: {
       src: projectGatigrid,
-      alt: "GatiGrid HRMS landing page headline: run your whole workforce from one place",
+      alt: "GatiGrid HRMS landing page headline: attendance and leave for your team, in one place",
       width: 1280,
       height: 720,
     },
@@ -101,14 +104,15 @@ export const projects: Project[] = [
     drawing: "DWG-04",
     title: "Waypoint",
     description:
-      "A learning system for building good roadmaps: a map of topics, notes, practice and an optional AI study layer.",
-    badge: "Personal / learning project",
-    role: ROLE,
+      "Map what you want to learn and get suggestions for what to do today. Optional AI help.",
+    badge: "Learning project",
+    // The Docker setup has never been run, so "deployment" is not claimed.
+    role: "Solo project",
     technologies: ["Next.js", "Fastify", "Prisma", "PostgreSQL", "TypeScript"],
     fact: "Adding a prerequisite that would create a loop is rejected, and AI-suggested topics and links wait for your approval before they are saved.",
     image: {
       src: projectWaypoint,
-      alt: "Waypoint landing page headline: there is no finish line, just what is next",
+      alt: "Waypoint landing page headline: know what to learn next",
       width: 1280,
       height: 720,
     },

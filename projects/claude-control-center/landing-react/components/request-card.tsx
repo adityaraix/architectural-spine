@@ -1,22 +1,6 @@
 'use client';
 
-import { useNow, useSim, WAIT_MS, type Device, type Request } from '@/lib/sim';
-
-export function Countdown({ expiresAt }: { expiresAt: number | null }) {
-  const now = useNow();
-  const left = expiresAt && now ? Math.max(0, expiresAt - now) : WAIT_MS;
-  const secs = Math.ceil(left / 1000);
-  return (
-    <div className="countdown">
-      <div className="meter" aria-hidden="true">
-        <span style={{ transform: `scaleX(${left / WAIT_MS})` }} />
-      </div>
-      <span className="secs" aria-label={`${secs} seconds left`}>
-        {secs}s
-      </span>
-    </div>
-  );
-}
+import { useSim, type Device, type Request } from '@/lib/sim';
 
 /** One pending request, with the actions that answer it. Used on the phone and in the dashboard. */
 export function RequestCard({ request, device }: { request: Request; device: Device }) {
@@ -38,7 +22,6 @@ export function RequestCard({ request, device }: { request: Request; device: Dev
           ))}
         </div>
       )}
-      <Countdown expiresAt={request.expiresAt} />
       {isQuestion ? (
         <div className="req-opts">
           {request.options?.map((o) => (

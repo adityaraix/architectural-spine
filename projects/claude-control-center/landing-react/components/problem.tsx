@@ -1,64 +1,68 @@
-'use client';
+// Read from each product's own page on 2 January 2027.
+const OTHERS = [
+  {
+    name: 'Claude Remote Control',
+    url: 'https://code.claude.com/docs/en/remote-control',
+    good: "Anthropic's own feature. Continue a session from a phone, tablet or browser, approve requests and get notifications.",
+    price: 'Included with paid Claude plans (Pro is $20 a month, or $17 paid yearly). Does not work with API keys. Session text is stored on Anthropic servers.',
+    pick: 'You have a paid Claude plan. It is the better choice for most people.',
+  },
+  {
+    name: 'CloudCLI UI',
+    url: 'https://github.com/siteboon/claudecodeui',
+    good: 'Free, open-source (anyone can read the code). Finds your sessions, shows the chat, files and code changes, and also works with other AI coding tools.',
+    price: 'Free if you run it yourself. Their hosted version starts at €7 a month.',
+    pick: 'You want the full chat and files in a browser.',
+  },
+  {
+    name: 'Happy',
+    url: 'https://github.com/slopus/happy',
+    good: 'Free, open-source apps for iPhone and Android with encrypted syncing, for several AI coding tools.',
+    price: 'Code is free to use (MIT licence). App prices are not stated on its page.',
+    pick: 'You want a real phone app.',
+  },
+];
 
-import { useState } from 'react';
-
-/** Without / with, side by side. The toggle swaps which side is lit, so the difference is felt, not just read. */
 export function Problem() {
-  const [withIt, setWithIt] = useState(false);
   return (
-    <section className="sec" aria-labelledby="problem-title">
+    <section className="sec aub" id="compare" aria-labelledby="compare-title">
       <div className="wrap">
         <div className="sec-head">
-          <span className="eyebrow">The problem</span>
-          <h2 id="problem-title">Claude stops and waits. Often while you are away.</h2>
+          <span className="eyebrow">Compare</span>
+          <h2 id="compare-title">Already using something else?</h2>
+          <p className="lead">The products below are more finished. Control Center is a small tool I built for my own computer.</p>
         </div>
-
-        <div className="switch" role="group" aria-label="Compare">
-          <button type="button" aria-pressed={!withIt} onClick={() => setWithIt(false)}>
-            Without it
-          </button>
-          <button type="button" aria-pressed={withIt} onClick={() => setWithIt(true)}>
-            With Claude Control Center
-          </button>
-        </div>
-
-        <div className="versus" data-with={withIt ? 'true' : 'false'}>
-          <div className="side without">
-            <span className="tag">Without it</span>
-            <h3>Work stalls at a prompt nobody sees.</h3>
-            <p>Before Claude runs something risky, it asks first. That is good. But if you have stepped away, the session just sits there until you come back.</p>
-            <div className="mini-term" aria-label="A terminal waiting for an answer">
-              <div>
-                <span className="t-user">you@ubuntu</span>:<span className="t-path">~/infra</span>$ claude
-              </div>
-              <div className="t-dim">… reading files, writing the release script</div>
-              <div>
-                <span className="t-warn">?</span> Allow Bash: git push --force origin main <span className="t-dim">(y/n)</span> <span className="cursor" />
-              </div>
-              <div className="t-dim stall">⏸ waiting 47 minutes</div>
-            </div>
-          </div>
-          <div className="side with">
-            <span className="tag">With Claude Control Center</span>
-            <h3>The question comes to you.</h3>
-            <p>The same request appears on your phone with the exact command and a warning for anything risky. Tap Allow or Deny, and Claude carries on.</p>
-            <ol className="timeline">
-              <li>
-                <time>11:48:02</time> Claude asks to force-push
-              </li>
-              <li>
-                <time>11:48:03</time> Your phone shows the request
-              </li>
-              <li>
-                <time>11:48:11</time> You tap <b className="c-green">Allow</b>
-              </li>
-              <li>
-                <time>11:48:11</time> Claude continues
-              </li>
-            </ol>
-            <p className="small">No answer in time? Nothing happens. Claude asks in the terminal as it normally would.</p>
-          </div>
-        </div>
+        <table className="compare">
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">What it does well</th>
+              <th scope="col">Price and limits</th>
+              <th scope="col">Choose it if</th>
+            </tr>
+          </thead>
+          <tbody>
+            {OTHERS.map((o) => (
+              <tr key={o.name}>
+                <th scope="row">
+                  <a href={o.url} target="_blank" rel="noreferrer">
+                    {o.name}
+                  </a>
+                </th>
+                <td data-label="Does well">{o.good}</td>
+                <td data-label="Price and limits">{o.price}</td>
+                <td data-label="Choose it if">{o.pick}</td>
+              </tr>
+            ))}
+            <tr className="ours">
+              <th scope="row">Control Center</th>
+              <td data-label="Does well">Different: a small dashboard on your own computer that your phone reaches directly. No extra online service in between.</td>
+              <td data-label="Price and limits">Not sold. Linux only. No push notifications. Claude Code still needs its own plan or key.</td>
+              <td data-label="Choose it if">You use Linux and want a simple approve-or-deny screen you can read and change.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p className="checked">Checked on 2 January 2027 on the linked pages. These can change.</p>
       </div>
     </section>
   );

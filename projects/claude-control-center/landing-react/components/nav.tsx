@@ -3,14 +3,13 @@
 import { useEffect, useState } from 'react';
 import { Mark, MenuIcon } from './icons';
 import { PORTFOLIO_URL } from '@/lib/links';
-import { GitHubButton } from './link-buttons';
 
 const LINKS = [
   { id: 'how', label: 'How it works' },
-  { id: 'features', label: 'Features' },
-  { id: 'demo', label: 'Try it' },
-  { id: 'privacy', label: 'Privacy' },
-  { id: 'install', label: 'Install' },
+  { id: 'benefits', label: 'What you get' },
+  { id: 'compare', label: 'Compare' },
+  { id: 'questions', label: 'Questions' },
+  { id: 'try', label: 'Try it' },
 ];
 
 export function Nav() {
@@ -57,7 +56,6 @@ export function Nav() {
           <a className="back-link" href={PORTFOLIO_URL} aria-label="Back to portfolio">
             <span aria-hidden="true">← </span>Portfolio
           </a>
-          <GitHubButton small label="GitHub" />
           <button type="button" className="btn sm icon nav-toggle" aria-expanded={open} aria-controls="nav-links" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen((o) => !o)}>
             <MenuIcon open={open} />
           </button>

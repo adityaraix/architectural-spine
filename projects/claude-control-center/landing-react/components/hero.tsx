@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { STATE_LABEL, useSim } from '@/lib/sim';
-import { DownloadButton, GitHubButton } from './link-buttons';
+import { CopyRequestButton } from './link-buttons';
 import { RequestCard } from './request-card';
 
 function PhoneClock() {
@@ -107,31 +107,18 @@ export function Hero() {
     <section className="hero grid-bg" id="top">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <span className="eyebrow">For Claude Code users</span>
           <h1>
-            Approve Claude <span>from anywhere.</span>
+            Answer Claude Code <span>from your phone.</span>
           </h1>
           <p className="lead">
-            Claude Code pauses when it needs your permission. Claude Control Center sends that question to your phone, so you can answer without going back to your desk.
+            This is for people who use Claude Code, an AI helper that writes code on your computer. When it stops to ask permission and you have walked away, you can say yes or no from your phone.
           </p>
           <div className="btns">
-            <DownloadButton />
-            <GitHubButton />
+            <CopyRequestButton />
           </div>
           <p className="hint">
-            <span className="kbd">Try it</span> The phone on the right works. Tap Allow or Deny.
+            <span className="kbd">Simulation</span> The screens use example names. Tap Allow or Deny to try it.
           </p>
-          <ul className="specs" aria-label="At a glance">
-            <li>
-              <b>Free</b> and local
-            </li>
-            <li>
-              <b>Linux</b> · Node 20+
-            </li>
-            <li>
-              <b>Phone</b> over Tailscale
-            </li>
-          </ul>
         </div>
         <Stage />
       </div>

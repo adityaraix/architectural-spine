@@ -1,23 +1,22 @@
 const QUESTIONS = [
-  { q: 'What is Claude Code?', a: "Claude Code is Anthropic's coding assistant that works in your terminal and editor. It can read code, run commands and make changes, and it asks before doing anything that needs permission." },
-  { q: 'Do I need to install an app on my phone?', a: 'No. Your phone opens the dashboard in its browser. You pair it once with a private link, and it stays signed in.' },
-  { q: 'What is Tailscale, and do I need it?', a: 'Tailscale is a free private network between your own devices. You need it only to reach the dashboard from your phone. On the same computer, just open 127.0.0.1:8600.' },
-  { q: 'Which systems does it run on?', a: 'Linux with Node.js 20 or newer. It uses systemd user services to run in the background.' },
-  { q: 'Can it approve things without me?', a: "No. It never approves on its own. If you don't answer, the request expires and Claude asks in the terminal." },
-  { q: 'Can it read my code or chats?', a: 'No. It reads which Claude processes are running and the folder they were started in. Conversation text is stripped before anything leaves a hook.' },
+  { q: 'Do I need an app on my phone?', a: 'No. Your phone opens a web page. To reach your computer it uses Tailscale, a private network between your own devices. You pair the phone once with a private link.' },
+  { q: 'Will my phone buzz when the page is closed?', a: 'No. There are no push notifications, so keep the page open.' },
+  { q: 'Can it approve things without me?', a: 'No. If you do not answer a request from your terminal within about a minute, Claude Code asks in the terminal as usual. For tasks started from the dashboard, no answer counts as "no".' },
+  { q: 'What can it see?', a: 'The commands and file names Claude asks about, and for tasks started from the dashboard, Claude’s replies. Claude Code itself still sends your work to Anthropic as it always does.' },
+  { q: 'Which computers does it run on?', a: 'Linux with Node.js 20 or newer. It runs in the background as a systemd user service (a small program that starts when you log in).' },
 ];
 
 export function Faq() {
   return (
-    <section className="sec" id="faq" aria-labelledby="faq-title">
+    <section className="sec aub" id="questions" aria-labelledby="questions-title">
       <div className="wrap">
         <div className="sec-head">
           <span className="eyebrow">Questions</span>
-          <h2 id="faq-title">Good to know.</h2>
+          <h2 id="questions-title">Good to know.</h2>
         </div>
         <div className="faq">
-          {QUESTIONS.map((x, i) => (
-            <details key={x.q} open={i === 0}>
+          {QUESTIONS.map((x) => (
+            <details key={x.q}>
               <summary>{x.q}</summary>
               <p>{x.a}</p>
             </details>

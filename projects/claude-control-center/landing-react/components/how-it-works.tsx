@@ -40,8 +40,8 @@ export function HowItWorks() {
       <div className="wrap">
         <div className="sec-head">
           <span className="eyebrow">How it works</span>
-          <h2 id="how-title">Three parts, all of them yours.</h2>
-          <p className="lead">Nothing goes through a cloud service. Your phone talks straight to your own computer.</p>
+          <h2 id="how-title">Three steps.</h2>
+          <p className="lead">Control Center adds no online service of its own. Your phone connects straight to your computer.</p>
         </div>
 
         <div className="flow" data-step={at ?? 'none'}>

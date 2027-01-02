@@ -1,24 +1,32 @@
-import { VERSION } from '@/lib/links';
-import { DownloadButton, GitHubButton } from './link-buttons';
+import { PORTFOLIO_URL, VERSION } from '@/lib/links';
+import { Demo } from './demo';
+import { CopyRequestButton, PortfolioContactButton } from './link-buttons';
 
-export function Closing() {
+export function TryIt() {
   return (
-    <>
-      <section className="cta grid-bg" aria-labelledby="cta-title">
-        <div className="wrap cta-row">
-          <h2 id="cta-title">Let Claude keep working while you are away.</h2>
+    <section className="sec" id="try" aria-labelledby="try-title">
+      <div className="wrap">
+        <div className="sec-head">
+          <span className="eyebrow">Try it</span>
+          <h2 id="try-title">Play with the simulation, or ask for a copy.</h2>
           <div className="btns">
-            <DownloadButton />
-            <GitHubButton />
+            <CopyRequestButton />
+            <PortfolioContactButton />
           </div>
         </div>
-      </section>
-      <footer className="foot">
-        <div className="wrap foot-row">
-          <span>claude-control-center {VERSION} · Personal tool</span>
-          <span>Everything interactive on this page is a simulation. Names and commands are examples.</span>
-        </div>
-      </footer>
-    </>
+      </div>
+      <Demo />
+    </section>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="foot">
+      <div className="wrap foot-row">
+        <span>claude-control-center {VERSION} · Personal tool by Aditya Rai</span>
+        <a href={PORTFOLIO_URL}>Back to portfolio</a>
+      </div>
+    </footer>
   );
 }

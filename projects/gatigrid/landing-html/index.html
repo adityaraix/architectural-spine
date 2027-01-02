@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>GatiGrid HRMS, Manage your whole workforce in one place</title>
-<meta name="description" content="GatiGrid HRMS: employees, attendance, leave, projects and tickets in one simple platform. A freelance project." />
+<title>GatiGrid HRMS, attendance and leave for your team</title>
+<meta name="description" content="A freelance project: staff clock in and ask for leave, managers approve, all in one system. No payroll." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="GatiGrid HRMS, Manage your whole workforce in one place" />
-<meta property="og:description" content="GatiGrid HRMS: employees, attendance, leave, projects and tickets in one simple platform. A freelance project." />
+<meta property="og:title" content="GatiGrid HRMS, attendance and leave for your team" />
+<meta property="og:description" content="A freelance project: staff clock in and ask for leave, managers approve, all in one system. No payroll." />
 <script>
   // Where "Back to portfolio" goes. TODO(Aditya): set final domain (e.g. 'https://your-domain.com/'). '/' works while served from the same origin.
   const PORTFOLIO_URL = '/';
@@ -152,9 +152,9 @@
   .copy{border-top:1px solid #232b38;padding-top:22px;display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;flex-wrap:wrap;gap:8px}
 
   /* Reveal */
-  .rv{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
-  .rv.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+  .js .rv{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
+  .js .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
   /* Responsive */
   @media(max-width:980px){
@@ -171,9 +171,39 @@
     h1{font-size:38px}h2{font-size:32px}section{padding:72px 0}
     .g3,.g4,.steps{grid-template-columns:1fr}
   }
+  /* skip link, comparison, questions, technical details */
+  nav{background:rgba(248,250,252,.95);border-color:var(--line)}
+  .skip{position:fixed;top:8px;left:8px;z-index:60;transform:translateY(-150%);background:var(--ink);color:#fff;padding:10px 14px;border-radius:6px;font-size:14px}
+  .skip:focus{transform:none}
+  summary:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+  .cta .btn:focus-visible{outline-color:#00d1c0}
+  table{width:100%;border-collapse:collapse;margin-top:40px;font-size:14px;background:#fff}
+  th,td{border:1px solid var(--line);padding:14px;text-align:left;vertical-align:top}
+  thead th{background:var(--soft);font-size:12px;letter-spacing:.04em}
+  tbody th a{color:#007a70;text-decoration:underline;display:inline-block;padding:3px 0}
+  tr.ours{background:#e6faf8}
+  .note{font-size:13px;color:var(--muted);margin-top:14px}
+  .faq{max-width:760px;margin:40px auto 0;text-align:left}
+  details{border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:12px}
+  summary{cursor:pointer;padding:18px 20px;font-weight:600;font-size:15px}
+  details p{padding:0 20px 18px;color:var(--slate);font-size:15px}
+  .card.status{max-width:720px;margin:32px auto 0;border-left:3px solid var(--amber);text-align:left}
+  .card.status:hover,.card.plain:hover{transform:none;box-shadow:none}
+  .tech{max-width:760px;margin-top:32px}
+  .tech div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .tech dt{font-family:var(--mono)}.tech dd{color:var(--slate)}
+  .foot a,.copy a{padding:3px 0}.copy a{text-decoration:underline}
+  @media(max-width:860px){
+    table,tbody,tr,th,td{display:block}thead{display:none}
+    tr{border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden}
+    th,td{border:0;padding:10px 14px}
+    td:before{content:attr(data-label);display:block;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase}
+  }
+  @media(max-width:480px){.wrap{padding:0 20px}.hero-l{padding:104px 20px 48px}.hero-r{padding:48px 20px}.tech div{grid-template-columns:1fr;gap:4px}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <nav id="nav">
   <div class="wrap">
@@ -188,241 +218,162 @@
     <a href="/" id="backLink" class="back" aria-label="Back to portfolio"><span aria-hidden="true">← </span>Back<span class="long"> to portfolio</span></a>
     <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="links">☰</button>
     <div class="links" id="links">
-      <a href="#overview">Overview</a>
-      <a href="#features">Features</a>
-      <a href="#workflows">Workflows</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#setup">Setup</a>
+      <a href="#how">How it works</a>
+      <a href="#features">What you get</a>
+      <a href="#compare">Compare</a>
+      <a href="#questions">Questions</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
 </nav>
 
-<!-- Hero -->
+<main id="main">
 <header class="hero" id="overview">
   <div class="hero-l">
-    <div class="badge"><i></i>HUMAN RESOURCE MANAGEMENT SYSTEM</div>
-    <h1>Run your whole workforce from <em>one simple place.</em></h1>
-    <p>GatiGrid HRMS brings employees, attendance, leave, projects and support tickets together, with role-based access for every team.</p>
+    <h1>Attendance and leave for your team, <em>in one place.</em></h1>
+    <p>GatiGrid is for small companies that track people in spreadsheets and chat messages. Staff clock in and ask for time off, and managers say yes or no in one system.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="#features">Explore Features</a>
-      <a class="btn btn-secondary" href="#setup">Get Started</a>
-    </div>
-    <div class="tags">
-      <span class="tag">NestJS</span><span class="tag">React 18</span><span class="tag">PostgreSQL</span><span class="tag">TypeScript</span><span class="tag">Role-based access</span>
+      <a class="btn btn-primary" href="mailto:adityarai.rai21@gmail.com?subject=GatiGrid%20walkthrough">Ask for a walkthrough</a>
     </div>
   </div>
   <div class="hero-r" id="heroR">
-    <div class="panel" aria-label="Product preview">
-      <div class="ph">TODAY AT A GLANCE</div>
-      <div class="row"><span>Attendance</span><span class="pill g">Checked in</span></div>
-      <div class="row"><span>Leave requests</span><span class="pill a">Pending approval</span></div>
-      <div class="row"><span>Project updates</span><span class="pill i">Daily log</span></div>
-      <div class="row"><span>Support tickets</span><span class="pill g">Tracked</span></div>
+    <div class="panel">
+      <div class="ph">EXAMPLE SCREEN · MADE-UP DATA</div>
+      <div class="row"><span>Attendance</span><span class="pill g">Clocked in</span></div>
+      <div class="row"><span>Leave request</span><span class="pill a">Waiting for manager</span></div>
+      <div class="row"><span>Project update</span><span class="pill i">Written today</span></div>
+      <div class="row"><span>Help ticket</span><span class="pill g">Open</span></div>
       <div class="bar"><span></span></div>
-      <small>Sample preview of the dashboard</small>
+      <small>A drawing of the idea, not a live screen</small>
     </div>
   </div>
 </header>
 
-<!-- About -->
-<section class="about" style="background:#fff">
+<section id="how" style="background:#fff">
   <div class="wrap">
     <div class="rv">
-      <div class="label">About</div>
-      <h2>What is GatiGrid?</h2>
-      <p class="lead">A complete HR platform for modern teams, built with a NestJS backend and a React frontend.</p>
+      <div class="label">How it works</div>
+      <h2>Three steps</h2>
     </div>
-    <div class="grid g3">
-      <div class="card rv"><h3>One system</h3><p>Stop juggling spreadsheets and chat threads. Everything about your people lives in a single platform.</p></div>
-      <div class="card rv"><h3>Built for every role</h3><p>Admin, HR, Manager and Employee each get a dashboard and permissions that fit their work.</p></div>
-      <div class="card rv"><h3>Secure by default</h3><p>JWT authentication with refresh tokens, rate limiting, email verification and audit logging.</p></div>
+    <div class="steps" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <div class="step rv"><h3>Invite your team</h3><p>An admin or HR person sends each person an email invitation.</p></div>
+      <div class="step rv"><h3>Staff record their day</h3><p>They clock in and out, log breaks and ask for leave.</p></div>
+      <div class="step rv"><h3>Managers approve</h3><p>A leave request goes to the manager, then to HR.</p></div>
     </div>
   </div>
 </section>
 
-<!-- Features -->
-<section class="dark" id="features">
+<section id="features">
   <div class="wrap">
     <div class="center rv">
-      <div class="label">Features</div>
-      <h2>Everything HR needs</h2>
-      <p class="lead">Core modules for daily operations, plus tools that save time.</p>
+      <div class="label">What you get</div>
+      <h2>Fewer spreadsheets and chat threads</h2>
     </div>
     <div class="grid g3">
-      <div class="card rv"><div class="ic">👥</div><h3>Employee Management</h3><p>Complete employee lifecycle from invitation to offboarding.</p></div>
-      <div class="card rv"><div class="ic">⏱️</div><h3>Attendance Tracking</h3><p>Session-based tracking for work, break and lunch, with multiple check-ins a day.</p></div>
-      <div class="card rv"><div class="ic">🌴</div><h3>Leave Management</h3><p>Configurable policies, approval workflows and real-time balances.</p></div>
-      <div class="card rv"><div class="ic">🏢</div><h3>Departments</h3><p>Model your organisation structure and keep teams organised.</p></div>
-      <div class="card rv"><div class="ic">📋</div><h3>Projects</h3><p>Track projects with daily updates from your team.</p></div>
-      <div class="card rv"><div class="ic">🎫</div><h3>Ticket System</h3><p>Internal support and issue tracking in the same place.</p></div>
-      <div class="card rv"><div class="ic">📊</div><h3>Dashboard Analytics</h3><p>Role-based dashboards with insights for each user.</p></div>
-      <div class="card rv"><div class="ic">📅</div><h3>Holiday Calendar</h3><p>Company holidays with bulk import and automatic attendance marking.</p></div>
-      <div class="card rv"><div class="ic">✉️</div><h3>Email Notifications</h3><p>Automated emails for invitations, verification and password reset.</p></div>
-      <div class="card rv"><div class="ic">📁</div><h3>CSV Import / Export</h3><p>Move data in and out in bulk.</p></div>
-      <div class="card rv"><div class="ic">🧾</div><h3>Audit Logging</h3><p>A complete record of activity across the platform.</p></div>
-      <div class="card rv"><div class="ic">⚙️</div><h3>Company Settings</h3><p>Configure policies and preferences to match how you work.</p></div>
+      <div class="card rv"><h3>Know who is working</h3><p>Clock in and out several times a day, with breaks and lunch.</p></div>
+      <div class="card rv"><h3>Leave that has a trail</h3><p>Each request shows whether it is waiting, approved or rejected.</p></div>
+      <div class="card rv"><h3>One holiday list</h3><p>Add company holidays, load a ready-made list of Indian holidays, or import a file.</p></div>
+      <div class="card rv"><h3>Daily project notes</h3><p>Team members write what they did on each project.</p></div>
+      <div class="card rv"><h3>Help requests in one place</h3><p>Staff raise a ticket, and HR or managers reply to it.</p></div>
+      <div class="card rv"><h3>A view for each job</h3><p>Admins, HR, managers and staff each get their own home screen.</p></div>
     </div>
   </div>
 </section>
 
-<!-- Roles -->
-<section>
+<section id="compare" style="background:#fff">
+  <div class="wrap">
+    <div class="rv">
+      <div class="label">Compare</div>
+      <h2>Already using something else?</h2>
+      <p class="lead">For a real company, the products below are the safer choice. They are finished and supported.</p>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Product</th><th scope="col">What it does well</th><th scope="col">Price</th><th scope="col">Choose it if</th></tr></thead>
+      <tbody>
+          <tr><th scope="row"><a href="https://www.zoho.com/people/zohopeople-pricing.html" target="_blank" rel="noopener">Zoho People</a></th><td data-label="Does well">Employee records and leave in a free plan. More in paid plans.</td><td data-label="Price">Free for up to 53 users. Paid prices were not shown on its page.</td><td data-label="Choose it if">You want a hosted tool and can start free.</td></tr>
+          <tr><th scope="row"><a href="https://github.com/frappe/hrms" target="_blank" rel="noopener">Frappe HR</a></th><td data-label="Does well">Open-source (anyone can read and run the code). Leave, attendance, holidays and payroll.</td><td data-label="Price">Free to run yourself. A paid hosted option exists.</td><td data-label="Choose it if">You want free software with payroll.</td></tr>
+          <tr><th scope="row"><a href="https://www.orangehrm.com/pricing" target="_blank" rel="noopener">OrangeHRM</a></th><td data-label="Does well">Free open-source starter with records, leave and time tracking. Paid plan adds more.</td><td data-label="Price">Starter is free. Paid price per employee was not shown.</td><td data-label="Choose it if">You want a long-standing HR system.</td></tr>
+          <tr><th scope="row"><a href="https://www.keka.com/pricing" target="_blank" rel="noopener">Keka</a></th><td data-label="Does well">Payroll, attendance, leave and many extras such as a help desk.</td><td data-label="Price">Prices were not shown on its page.</td><td data-label="Choose it if">You need payroll run for you.</td></tr>
+          <tr class="ours"><th scope="row">GatiGrid</th><td data-label="Does well">Different: attendance, leave, daily project notes and help tickets in one small system. No payroll.</td><td data-label="Price">Not sold as a product.</td><td data-label="Choose it if">You want custom HR software built around how your company works.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Checked on 2 January 2027 on the linked pages. Prices and features can change.</p>
+  </div>
+</section>
+
+<section id="status">
   <div class="wrap center">
-    <div class="rv">
-      <div class="label">Access</div>
-      <h2>The right access for everyone</h2>
-      <p class="lead">Role-based access control keeps data visible only to the people who need it.</p>
-    </div>
-    <div class="roles rv">
-      <span class="role"><b>Super Admin</b> · Platform level</span>
-      <span class="role"><b>Admin</b> · Company level</span>
-      <span class="role"><b>HR</b> · People management</span>
-      <span class="role"><b>Manager</b> · Team management</span>
-      <span class="role"><b>Employee</b> · Self-service</span>
+    <div class="label">Where this project stands</div>
+    <h2>A freelance project</h2>
+    <div class="card plain status"><p>The main daily tasks work: invitations, clock-in, leave approval, holidays, project notes and tickets. It is not a finished product, and it has no automated tests.</p></div>
+  </div>
+</section>
+
+<section id="questions" style="background:#fff">
+  <div class="wrap center">
+    <div class="label">Questions</div>
+    <h2>Common questions</h2>
+    <div class="faq">
+      <details><summary>Does it do payroll?</summary><p>No. There are no salaries, payslips or tax calculations.</p></details>
+      <details><summary>Can my company use it today?</summary><p>Not as it is. Some screens are unfinished and there are known security gaps that need fixing first.</p></details>
+      <details><summary>What does not work yet?</summary><p>The leave form on the employee home screen sends nothing (use the Leave page). Editing a project fails. Some dashboard figures are placeholders.</p></details>
+      <details><summary>Will it email my team?</summary><p>Only for invitations, email checks and password resets. It does not email about leave or help tickets.</p></details>
+      <details><summary>Is there a record of who did what?</summary><p>Only for leave approvals and rejections. There is no full activity log.</p></details>
     </div>
   </div>
 </section>
 
-<!-- Workflows -->
-<section id="workflows" style="background:#fff">
+<section class="cta" id="contact">
   <div class="wrap">
-    <div class="rv">
-      <div class="label">Workflows</div>
-      <h2>From invitation to day-to-day</h2>
-      <p class="lead">A simple employee lifecycle that works the same way every time.</p>
-    </div>
-    <div class="steps">
-      <div class="step rv"><h3>Invite</h3><p>HR or Admin invites an employee by email.</p></div>
-      <div class="step rv"><h3>Onboard</h3><p>The employee accepts and completes their profile.</p></div>
-      <div class="step rv"><h3>Daily work</h3><p>Attendance, leave requests and project updates.</p></div>
-      <div class="step rv"><h3>Review &amp; exit</h3><p>Regular reviews and a structured offboarding process.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- Architecture -->
-<section class="dark" id="architecture">
-  <div class="wrap">
-    <div class="center rv">
-      <div class="label">Architecture</div>
-      <h2>Simple, modern stack</h2>
-      <p class="lead">A typed React frontend talking to a NestJS API backed by PostgreSQL.</p>
-    </div>
-    <div class="arch rv">
-      <div class="node"><h3>Frontend</h3><p>React 18, Vite, TailwindCSS, Shadcn/ui</p><code>localhost:8080</code></div>
-      <div class="arrow">→</div>
-      <div class="node"><h3>Backend API</h3><p>NestJS, JWT auth, Swagger docs</p><code>localhost:3000/api/docs</code></div>
-      <div class="arrow">→</div>
-      <div class="node"><h3>Database</h3><p>PostgreSQL via Prisma ORM</p><code>prisma migrate dev</code></div>
-    </div>
-  </div>
-</section>
-
-<!-- Tech stack -->
-<section>
-  <div class="wrap">
-    <div class="rv">
-      <div class="label">Technology</div>
-      <h2>Built with</h2>
-    </div>
-    <div class="stack">
-      <div class="card rv"><h3>Backend</h3><div class="chips"><span class="chip">NestJS</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">JWT</span><span class="chip">Swagger</span><span class="chip">NodeMailer</span></div></div>
-      <div class="card rv"><h3>Frontend</h3><div class="chips"><span class="chip">React 18</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">TailwindCSS</span><span class="chip">Shadcn/ui</span><span class="chip">TanStack Query</span><span class="chip">React Hook Form</span><span class="chip">Framer Motion</span></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- Setup -->
-<section class="setup" id="setup" style="background:#fff">
-  <div class="wrap">
-    <div class="rv">
-      <div class="label">Get started</div>
-      <h2>Up and running in minutes</h2>
-      <p class="lead">Requires Node.js 18+, PostgreSQL 12+ and Git.</p>
-    </div>
-    <div class="grid g2">
-      <div class="rv"><h3>1. Backend</h3>
-<pre><span class="c"># from the project root</span>
-cd backend
-npm install
-cp .env.example .env
-npx prisma migrate dev
-npx prisma generate
-npm run start:dev</pre></div>
-      <div class="rv"><h3>2. Frontend</h3>
-<pre><span class="c"># in a second terminal</span>
-cd frontend
-npm install
-cp .env.example .env
-npm run dev</pre></div>
-    </div>
-    <p class="lead rv" style="margin-top:24px;font-size:14px">After setup, create your first admin through the company registration flow. Full details are in the README.</p>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta">
-  <div class="wrap rv">
-    <h2>Ready to simplify HR?</h2>
-    <p>Set up your company, invite your team, and start managing people in one place.</p>
+    <h2>Want to see it?</h2>
+    <p>There is no public demo. Write to me and I will walk you through it.</p>
     <div class="actions" style="justify-content:center">
-      <a class="btn btn-primary" href="#setup">Get Started</a>
-      <a class="btn btn-secondary" href="#contact">Contact</a>
+      <a class="btn btn-primary" href="mailto:adityarai.rai21@gmail.com?subject=GatiGrid%20walkthrough">Email adityarai.rai21@gmail.com</a>
+      <a class="btn btn-secondary" href="/#contact" id="contactLink">Use the portfolio contact section</a>
     </div>
   </div>
 </section>
 
-<!-- Contact -->
-<section id="contact">
-  <div class="wrap contact">
-    <div class="rv">
-      <div class="label">Contact</div>
-      <h2>Questions or feedback?</h2>
-      <p class="lead">Send a note using the form. This page is a showcase, so the form does not send anything.</p>
-    </div>
-    <div class="rv">
-      <form id="form">
-        <div><label for="n">NAME</label><input id="n" required placeholder="Your name" /></div>
-        <div><label for="e">EMAIL</label><input id="e" type="email" required placeholder="you@company.com" /></div>
-        <div><label for="m">MESSAGE</label><textarea id="m" rows="4" required placeholder="How can we help?"></textarea></div>
-        <button class="btn btn-primary" type="submit">Send message</button>
-      </form>
-      <div class="thanks card" id="thanks"><h3>Thanks, this is a demo</h3><p>Nothing was sent or stored. This form is for display only.</p></div>
-    </div>
+<section id="details">
+  <div class="wrap">
+    <div class="label">For developers</div>
+    <h2>Technical details</h2>
+    <dl class="tech">
+      <div><dt>Screens</dt><dd>React 18, TypeScript, Vite, Tailwind CSS</dd></div>
+      <div><dt>Server</dt><dd>NestJS (a Node.js framework), with sign-in tokens (JWT)</dd></div>
+      <div><dt>Data</dt><dd>PostgreSQL (database), reached through Prisma</dd></div>
+      <div><dt>Email</dt><dd>Sent through an SMTP mail account</dd></div>
+    </dl>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
-    <div class="foot">
-      <div><div class="logo" style="color:#f8fafc;margin-bottom:10px"><b>GatiGrid HRMS</b></div><p style="max-width:280px">Human resource management for modern teams.</p></div>
-      <div><b>PRODUCT</b><a href="#features">Features</a><a href="#workflows">Workflows</a><a href="#architecture">Architecture</a></div>
-      <div><b>RESOURCES</b><a href="#setup">Setup guide</a><a href="#contact">Contact</a></div>
-    </div>
-    <div class="copy"><span>© 2026 GatiGrid HRMS · Freelance project</span><span>Built with NestJS &amp; React</span></div>
+    <div class="copy" style="border:0;padding:0"><span>GatiGrid HRMS · Freelance project</span><a href="/" id="footBack">Back to portfolio</a></div>
   </div>
 </footer>
 
 <script>
+  document.documentElement.classList.add('js');
+  const base=PORTFOLIO_URL.replace(/\/$/,'');
+  document.getElementById('backLink').href=PORTFOLIO_URL;
+  document.getElementById('footBack').href=PORTFOLIO_URL;
+  document.getElementById('contactLink').href=base+'/#contact';
   // Sticky nav style
   const nav=document.getElementById('nav');
   addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
   // Mobile menu
-  const links=document.getElementById('links');
-  document.getElementById('backLink').href=PORTFOLIO_URL;
-  const menuBtn=document.getElementById('menuBtn');
-  menuBtn.onclick=()=>menuBtn.setAttribute('aria-expanded',links.classList.toggle('open'));
-  links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}});
+  const links=document.getElementById('links'), menuBtn=document.getElementById('menuBtn');
+  const setMenu=open=>{links.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open)};
+  menuBtn.onclick=()=>setMenu(!links.classList.contains('open'));
+  links.addEventListener('click',e=>{if(e.target.tagName==='A')setMenu(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   // Reveal on scroll
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   // Hero bar animation
   addEventListener('load',()=>document.getElementById('heroR').classList.add('loaded'));
-  // Contact form (front-end only)
-  document.getElementById('form').addEventListener('submit',e=>{
-    e.preventDefault();e.target.style.display='none';document.getElementById('thanks').style.display='block';
-  });
 </script>
 </body>
 </html>

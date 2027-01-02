@@ -12,10 +12,10 @@ const ICON =
 
 export const metadata: Metadata = {
   title: 'Claude Control Center',
-  description: 'Watch every Claude Code session on your computer and approve its requests from your phone. Runs locally and stays private.',
+  description: 'Answer Claude Code permission requests from your phone. A personal tool for Linux.',
   openGraph: {
     title: 'Claude Control Center',
-    description: 'Watch every Claude Code session on your computer and approve its requests from your phone. A personal tool that runs locally.',
+    description: 'Answer Claude Code permission requests from your phone. A personal tool for Linux.',
     type: 'website',
   },
   icons: { icon: ICON },

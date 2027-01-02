@@ -7,128 +7,122 @@
   --font-mono: 'JetBrains Mono', monospace;
 }
 
-* {
-  scrollbar-width: none;
-}
-*::-webkit-scrollbar {
-  display: none;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
 @keyframes waveBar {
   0%, 100% { transform: scaleY(0.3); }
   50% { transform: scaleY(1); }
 }
-
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+@layer components {
+  html { scroll-behavior: smooth; }
+  body { background: #f8fafc; color: #0f172a; font-family: var(--font-sans); overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
+  section[id] { scroll-margin-top: 72px; }
 
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.92); }
-  to { opacity: 1; transform: scale(1); }
-}
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+  .cta a:focus-visible, .footer a:focus-visible, .hero-demo a:focus-visible { outline-color: #a5b4fc; }
+  .skip { position: fixed; top: 8px; left: 8px; z-index: 60; transform: translateY(-150%); background: #0f172a; color: #fff; padding: 10px 14px; border-radius: 6px; font-size: 14px; }
+  .skip:focus { transform: none; }
 
-@keyframes slideRight {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(0); }
-}
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(248, 250, 252, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0; }
+  .nav-row { max-width: 1280px; margin: 0 auto; min-height: 72px; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-name { font-family: var(--font-display); font-size: 20px; }
+  .back-link { margin-left: 12px; padding: 12px 0 12px 14px; border-left: 1px solid #cbd5e1; font-size: 13px; color: #475569; white-space: nowrap; }
+  .menu { display: flex; gap: 22px; font-size: 13px; color: #475569; }
+  .menu a:hover { color: #0f172a; }
+  .menu-button { display: none; min-width: 64px; height: 44px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; cursor: pointer; }
 
-@keyframes slideFromRight {
-  from { opacity: 0; transform: translateX(40px); }
-  to { opacity: 1; transform: translateX(0); }
-}
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100vh - 72px); }
+  .hero-text { display: flex; flex-direction: column; justify-content: center; padding: 72px 60px 72px 40px; max-width: 640px; margin-left: auto; animation: fadeUp 0.5s ease both; }
+  .hero h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.12; margin: 0 0 24px; }
+  .hero h1 em { color: #4f46e5; }
+  .hero-text p { font-size: 18px; line-height: 1.65; color: #475569; margin: 0 0 32px; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 14px 28px; border-radius: 6px; background: #0f172a; color: #fff; font-size: 14px; font-weight: 600; border: 1px solid #0f172a; overflow-wrap: anywhere; }
+  .btn:hover { background: #4f46e5; border-color: #4f46e5; }
+  .btn.light { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
+  .btn.light:hover { background: #a5b4fc; border-color: #a5b4fc; }
+  .btn.outline { background: transparent; border-color: #64748b; color: #f8fafc; }
+  .btn.outline:hover { border-color: #a5b4fc; color: #a5b4fc; }
 
-@keyframes pulse-ring {
-  0%, 100% { transform: scale(1); opacity: 0.6; }
-  50% { transform: scale(1.15); opacity: 0; }
-}
+  .hero-demo { background: linear-gradient(120deg, #0f172a 0%, #1e1b4b 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 40px 20px; color: #e2e8f0; }
+  .pill { font-size: 12px; color: #c7d2fe; background: rgba(79, 70, 229, 0.15); border: 1px solid rgba(79, 70, 229, 0.4); border-radius: 20px; padding: 6px 14px; }
+  .waveform { display: flex; align-items: center; gap: 3px; height: 48px; }
+  .waveform span { width: 4px; height: 100%; border-radius: 2px; background: #818cf8; animation: waveBar ease-in-out infinite; }
+  .demo-card { width: min(360px, 100%); background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 20px; font-size: 14px; line-height: 1.6; }
+  .demo-card p { margin: 4px 0 16px; }
+  .demo-card p:last-child { margin-bottom: 0; color: #a5b4fc; }
+  .demo-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #94a3b8; }
+  .demo-label.accent { color: #a5b4fc; }
 
-@keyframes countdown {
-  from { opacity: 1; }
-  to { opacity: 0.7; }
-}
+  .section { padding: 88px 40px; }
+  .section.white { background: #fff; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .section-head { text-align: center; margin-bottom: 44px; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #4f46e5; }
+  .section h2, .cta h2 { font-size: clamp(30px, 4vw, 40px); margin: 12px 0; }
+  .section-head p { color: #475569; font-size: 17px; max-width: 620px; margin: 0 auto; }
 
-@keyframes particleFlow {
-  0% { transform: translate(0, 0) scale(1); opacity: 0.9; }
-  100% { transform: translate(var(--tx), var(--ty)) scale(0.3); opacity: 0; }
-}
+  .grid { display: grid; gap: 20px; list-style: none; padding: 0; margin: 0; }
+  .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 26px; }
+  .section.light .card { background: #fff; }
+  .card.top { border-top: 3px solid #4f46e5; }
+  .card.side { border-left: 4px solid #4f46e5; }
+  .card h3 { font-size: 22px; margin: 0 0 8px; }
+  .card p, p.card { font-size: 15px; line-height: 1.65; color: #475569; margin: 0; }
+  .card.status { max-width: 680px; margin: 0 auto; }
+  .step-number { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: #4f46e5; margin-bottom: 10px; }
 
-@keyframes barFill {
-  from { width: 0%; }
-}
+  .compare { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; text-align: left; }
+  .compare th, .compare td { border: 1px solid #e2e8f0; padding: 14px; vertical-align: top; text-align: left; }
+  .compare thead th { background: #f1f5f9; font-size: 12px; letter-spacing: 0.04em; }
+  .compare th a { color: #4f46e5; text-decoration: underline; }
+  .compare .ours { background: #ede9fe; }
+  .note { font-size: 13px; color: #64748b; margin-top: 14px; }
 
-@keyframes gaugeFill {
-  from { stroke-dashoffset: 251; }
-}
+  .faq { max-width: 760px; margin: 0 auto; }
+  .faq details { border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; margin-bottom: 12px; }
+  .faq summary { cursor: pointer; padding: 18px 20px; font-weight: 600; font-size: 15px; }
+  .faq p { padding: 0 20px 18px; margin: 0; color: #475569; font-size: 15px; line-height: 1.65; }
 
-@keyframes counterUp {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+  .cta { background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); color: #f8fafc; text-align: center; padding: 88px 24px; }
+  .cta p { color: #cbd5e1; margin: 0 0 30px; font-size: 17px; }
+  .cta .actions { justify-content: center; }
 
-@keyframes checkSweep {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0% 0 0); }
-}
+  .tech { max-width: 760px; margin: 0 auto; }
+  .tech div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+  .tech dt { font-family: var(--font-mono); font-weight: 500; }
+  .tech dd { margin: 0; color: #475569; }
 
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
+  .footer { background: #0f172a; color: #94a3b8; font-size: 13px; padding: 32px 40px; }
+  .footer-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .footer-links { display: flex; gap: 20px; }
+  .footer a:hover { color: #a5b4fc; }
 
-/*
-  The page was drawn for desktop with inline styles. These rules let its grids, padding and full-height
-  hero give way on small screens, so nothing runs past the edge of the screen. Added for the portfolio.
-*/
-@media (max-width: 860px) {
-  body [style*='grid-template-columns'] {
-    grid-template-columns: minmax(0, 1fr) !important;
+  @media (max-width: 860px) {
+    .nav-row, .section, .footer { padding-left: 20px; padding-right: 20px; }
+    .menu-button { display: block; }
+    .menu { display: none; width: 100%; flex-direction: column; gap: 0; padding-bottom: 12px; font-size: 15px; }
+    .menu.open { display: flex; }
+    .menu a { padding: 13px 0; border-bottom: 1px solid #e2e8f0; color: #0f172a; }
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: auto; }
+    .hero-text { padding: 56px 20px; }
+    .section { padding-top: 64px; padding-bottom: 64px; }
+    .grid.three { grid-template-columns: minmax(0, 1fr); }
+    .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; }
+    .compare thead { display: none; }
+    .compare tr { border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 14px; overflow: hidden; }
+    .compare th, .compare td { border: 0; padding: 10px 14px; }
+    .compare td::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase; }
   }
-  body [style*='repeat(4'] {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-  body [style*='min-height: 100vh'] {
-    min-height: auto !important;
-  }
-  body [style*='padding: 100px 40px'] {
-    padding: 64px 20px !important;
-  }
-  body [style*='padding: 80px 60px 80px 40px'] {
-    padding: 56px 20px !important;
-  }
-  body [style*='padding: 56px 40px 32px'] {
-    padding: 48px 20px 28px !important;
-  }
-  body img,
-  body svg {
-    max-width: 100%;
-  }
-}
 
-/* Scroll-reveal cards start 24px to the side before they fade in. Never let that make the page scroll sideways. */
-html,
-body {
-  overflow-x: clip;
-}
-
-/* Visible keyboard focus (inline styles remove the default outline on form fields). */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid #4f46e5 !important;
-  outline-offset: 2px;
-}
-footer a:focus-visible {
-  outline-color: #a5b4fc !important;
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 }

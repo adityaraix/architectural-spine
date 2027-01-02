@@ -1,41 +1,20 @@
-import type { ReactNode } from 'react';
-import { DOWNLOAD_URL, REPO_URL, VERSION } from '@/lib/links';
-import { DownloadIcon, GitHubIcon } from './icons';
+import { CONTACT_EMAIL, PORTFOLIO_CONTACT_URL } from '@/lib/links';
 
-// A button only renders as an external link when its URL is set. Nothing links nowhere.
-function ExternalLink({ url, className, children }: { url: string; className: string; children: ReactNode }) {
+const MAIL = `mailto:${CONTACT_EMAIL}?subject=Claude%20Control%20Center`;
+
+/** There is no public download, so the main button asks for a copy. */
+export function CopyRequestButton() {
   return (
-    <a className={className} href={url} target="_blank" rel="noopener noreferrer">
-      {children}
+    <a className="btn primary" href={MAIL}>
+      Ask me for a copy
     </a>
   );
 }
 
-export function DownloadButton({ small = false, hideIfMissing = false }: { small?: boolean; hideIfMissing?: boolean }) {
-  const className = `btn primary${small ? ' sm' : ''}`;
-  if (DOWNLOAD_URL) {
-    return (
-      <ExternalLink url={DOWNLOAD_URL} className={className}>
-        <DownloadIcon />
-        Download v{VERSION}
-      </ExternalLink>
-    );
-  }
-  // No hosted download yet: point at the working in-page demo instead.
-  if (hideIfMissing) return null;
+export function PortfolioContactButton() {
   return (
-    <a className={className} href="#demo">
-      Try the demo
+    <a className="btn" href={PORTFOLIO_CONTACT_URL}>
+      Use the portfolio contact section
     </a>
-  );
-}
-
-export function GitHubButton({ small = false, label = 'View on GitHub' }: { small?: boolean; label?: string }) {
-  if (!REPO_URL) return null;
-  return (
-    <ExternalLink url={REPO_URL} className={`btn${small ? ' sm' : ''}`}>
-      <GitHubIcon />
-      {label}
-    </ExternalLink>
   );
 }

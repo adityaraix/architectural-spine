@@ -1,5 +1,4 @@
-import { Closing } from '@/components/closing';
-import { Demo } from '@/components/demo';
+import { Footer, TryIt } from '@/components/closing';
 import { Faq } from '@/components/faq';
 import { Features } from '@/components/features';
 import { Hero } from '@/components/hero';
@@ -15,18 +14,21 @@ export default function Page() {
   return (
     <ToastProvider>
       <SimProvider>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
         <Nav />
-        <main>
+        <main id="main">
           <Hero />
-          <Problem />
           <HowItWorks />
           <Features />
-          <Demo />
+          <Problem />
           <Privacy />
-          <Install />
           <Faq />
+          <TryIt />
+          <Install />
         </main>
-        <Closing />
+        <Footer />
       </SimProvider>
     </ToastProvider>
   );
